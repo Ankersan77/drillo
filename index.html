@@ -907,7 +907,7 @@ function draw(){
 const ro=new ResizeObserver(()=>draw());ro.observe(svg);
 const mq=matchMedia("(prefers-color-scheme: dark)");mq.addEventListener?.("change",draw);
 new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
-svg.addEventListener("click",e=>{const a=e.target.closest("a[data-id]");if(!a)return;e.preventDefault();const el=document.getElementById("stop-"+a.dataset.id);document.querySelectorAll(".stop.hl").forEach(x=>x.classList.remove("hl"));el.classList.add("hl");el.scrollIntoView({behavior:"smooth",block:"start"})});
+
 
 }
 </script>
