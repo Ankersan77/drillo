@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+
+<html lang="da">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Herfra gik verden</title>
+<meta content="En personlig byvandring gennem København fra 1950 til 1975, lavet som en lille hjemmeside med kort, rute, historiske fotos og arkitektur. Øverst står seks huse på række som en interaktiv stregtegning, og hvert hus fører til sit kapitel. Ligner et udstillingskatalog eller et byvandringshæfte på kalket papir med matterede fotografier." name="claude:search"/>
+<meta content="En byvandring gennem seks hjem i København fra 1950 til i dag, med kort, gamle fotografier og historien om hver adresse." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&amp;family=Hanken+Grotesk:wght@400&amp;family=Caveat:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+/* Hallmark · shape: Long Document, chaptered, with one map · genre: editorial · theme: Atelier (deal 3/3, seed personal-city-walk-gift-1ea6·22d9a05f·2026-12-21·r0) · redesign: full
+ * hero: Stage · nav: masthead, wordmark left, chapters right · footer: colophon · imagery: photographs (archive prints) · signature: six homes in a row as a Hairline figure that lifts the one under the pointer
+ * axes: light/roman-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, the long chapters, set as a quiet document under ruled heads so the length reads as a catalogue, not a wall */
+@import url("./tokens.css");
+@import url("./base.css");
+:root {
+  --font-display: "Newsreader", Georgia, serif; --container: 1240px;
+  --map-park: oklch(89% 0.028 128); --map-water: oklch(88% 0.025 232); --map-shore: oklch(62% 0.045 240);
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --fibre: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.85 0.12' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0 0.33 0 0 0 0.12 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+}
+html { scroll-behavior: smooth; }
+body { color: var(--color-ink-2); line-height: 1.6; }
+h1, h2 { font-weight: var(--display-weight); color: var(--color-ink); }
+h3 { font-weight: var(--serif-small); color: var(--color-ink); }
+a { text-decoration-color: var(--color-accent); }
+a:hover { color: var(--color-ink); text-decoration-thickness: 2px; }
+a:active { color: var(--color-accent); }
+.wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.btn { white-space: nowrap; display: inline-flex; align-items: center; min-height: 52px; border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-pill); padding: 0 var(--space-lg); color: var(--color-ink); background: transparent; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.btn:hover { background: var(--color-ink); color: var(--color-paper); }
+.btn:active { background: var(--color-ink-2); color: var(--color-paper); }
+.link { white-space: nowrap; color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.2em; }
+.stock { position: relative; border-radius: 2px; background: var(--fibre) 0 0 / 220px, linear-gradient(160deg, var(--card-lit), var(--color-card) 55%, var(--card-shade)); box-shadow: var(--shadow-card), inset 1px 1px 0 var(--lit); text-shadow: 0 1px 0 var(--lit); }
+.stock::before { content: ""; position: absolute; inset: 0.875rem; border: var(--rule-hair) solid var(--color-card-edge); pointer-events: none; }
+.ruled { border-top: var(--rule-head) solid var(--color-ink); }
+.ruled > * + * { border-top: var(--rule-hair) solid var(--color-rule); }
+.dropcap::first-letter { float: left; font: var(--serif-small) 3.3em/0.8 var(--font-display); padding: 0.1em 0.1em 0 0; color: var(--color-accent); }
+.pencil { color: var(--color-pencil); font-size: var(--text-sm); }
+.pencil .link { white-space: normal; }
+.pencil i { display: inline-block; width: 3.5em; border-bottom: var(--rule-hair) solid var(--color-pencil); margin-right: var(--space-2xs); }
+@media (prefers-reduced-motion: no-preference) { .fade { animation: fade var(--dur-long) var(--ease-out) both; } @keyframes fade { from { opacity: 0; } } }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+<style>
+.air { position: relative; isolation: isolate; background: var(--color-paper) url("img/air.webp") center / cover no-repeat; }
+.air::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); background-size: 180px; opacity: 0.16; mix-blend-mode: multiply; pointer-events: none; z-index: -1; }
+.mast { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.mast .wrap { display: flex; align-items: center; gap: var(--space-lg); min-height: 64px; }
+.mast .mark { font: var(--serif-small) var(--text-lg)/1 var(--font-display); color: var(--color-ink); text-decoration: none; flex: none; }
+.mast nav { display: flex; gap: var(--space-2xs); overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+.mast nav a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-sm); font-size: var(--text-sm); color: var(--color-ink-2); text-decoration: none; border-radius: var(--radius-pill); }
+.mast nav a:hover { color: var(--color-ink); background: var(--color-paper-2); }
+.mast nav a:active { background: var(--color-paper-3); }
+@media (max-width: 48rem) { .mast .wrap { flex-wrap: wrap; gap: 0; padding-block: var(--space-xs); } .mast nav { margin-left: calc(var(--space-sm) * -1); width: 100%; } }
+.hero { display: grid; align-items: center; padding-block: var(--space-3xl) var(--space-2xl); }
+.hero .wrap { display: block; }
+.gaden-sec { padding-block: var(--space-3xl) 0; border-top: var(--rule-head) solid var(--color-ink); }
+.gaden-sec .street { max-width: 820px; margin: 0 auto; }
+.gaden-sec + .styles { border-top: 0; }
+.hero h1 { font-size: var(--text-display); letter-spacing: var(--tracking-statement); line-height: 1.02; max-width: 16ch; }
+.hero .lead { margin-top: var(--space-lg); color: var(--color-ink-2); max-width: 30ch; }
+.hero .hand { margin-top: var(--space-xs); font: 500 clamp(4rem, 7vw + 1rem, 8rem)/0.9 "Caveat", "Segoe Print", "Bradley Hand", cursive; color: var(--color-accent); transform: rotate(-3deg); transform-origin: 0 50%; }
+.hero .hand + .lead { margin-top: var(--space-md); }
+.hero .acts { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; margin-top: var(--space-xl); }
+.street { padding: var(--space-lg) var(--space-xl) var(--space-lg); overflow: hidden; }
+#stage { margin: -11% 0 -9%; position: relative; z-index: 0; }
+.street .homes { margin-top: 0; }
+#stage { --hl-plate: var(--color-card); --hl-mid: var(--color-muted); --hl-edge: var(--color-ink-2); --hl-hi: var(--color-accent); --hl-lo: var(--color-rule); --hairline-stroke: 1; cursor: pointer; }
+.label { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs) var(--space-md); align-items: baseline; margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-card-edge); position: relative; }
+.label b { font-weight: 400; color: var(--color-ink); }
+.label span { color: var(--color-muted); font-size: var(--text-sm); }
+.label output { font: var(--serif-small) var(--text-lg)/1.2 var(--font-display); color: var(--color-ink); grid-column: 1 / -1; min-height: 1.2em; }
+.street { position: relative; }
+.hbox { position: absolute; z-index: var(--z-raised); width: min(15rem, calc(100% - 16px)); padding: var(--space-sm) var(--space-md) var(--space-md); background: var(--color-paper); border: var(--rule-hair) solid var(--color-ink); font-size: var(--text-sm); line-height: 1.45; color: var(--color-ink-2); }
+.hbox[hidden] { display: none; }
+.hbox b { display: block; font: var(--serif-small) var(--text-lg)/1.25 var(--font-display); color: var(--color-ink); padding-right: var(--space-lg); }
+.hbox span { display: block; color: var(--color-accent); margin-top: var(--space-2xs); }
+.hbox p { margin: var(--space-xs) 0; }
+.hbox::after { content: ""; position: absolute; left: var(--tip, 50%); bottom: -7px; width: 12px; height: 12px; background: var(--color-paper); border-right: var(--rule-hair) solid var(--color-ink); border-bottom: var(--rule-hair) solid var(--color-ink); transform: translateX(-50%) rotate(45deg); }
+.hbox-x { position: absolute; top: 2px; right: 2px; width: 40px; height: 40px; border: 0; background: none; color: var(--color-muted); font-size: var(--text-lg); cursor: pointer; border-radius: var(--radius-pill); }
+.hbox-x:hover { color: var(--color-ink); background: var(--color-paper-2); }
+.hbox-x:active { background: var(--color-paper-3); }
+.walkbtn { min-height: 44px; justify-self: start; margin-top: var(--space-xs); position: relative; }
+.homes { list-style: none; margin: var(--space-sm) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); font-size: var(--text-sm); position: relative; }
+.homes a { color: var(--color-ink-2); }
+@media (max-width: 60rem) { .hero { min-height: 0; } .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } .street { padding: var(--space-lg); } }
+</style>
+<header class="mast"><div class="wrap">
+<a class="mark" href="#top">Herfra gik verden</a>
+<nav aria-label="Kapitler">
+<a href="#ruten">Ruten</a><a href="#oesterbro">Østerbro</a><a href="#haven">Haven</a><a href="#husum">Brønshøj</a><a href="#egne">Egne adresser</a><a href="#hjem">Hjem</a><a href="#tid">Tidslinje</a><a href="#husene">Husene</a><a href="#fotos">Fotos</a>
+</nav>
+</div></header>
+<div class="air">
+<section class="hero" id="top"><div class="wrap">
+<div class="fade">
+<h1 data-ek="t1">Byvandring</h1>
+<p class="hand" data-ek="t0">Tour de Drillo</p>
+<p class="lead" data-ek="t2">En tur gennem dine steder</p>
+</div>
+<div class="hero-route" id="ruten">
+<p class="intro" data-ek="t12">Vi starter på Onsbjerget, skal hele vejen fra lejligheden i Thomas Laubs Gade, over weekenderne i Vennelyst, til Brønshøj, Nørre Bro, Frederiksberg og til sidst hjem igen. Mellem kvartererne kører vi, men vi skal ud og kigge os om, hist og her... Jeg har forberedt lidt lokal historiske og så er røverhistorierne op til dig.... og så er der frokost på Cafe Lindevang når vi bliver sultne </p>
+<div class="mapcard stock"><svg aria-label="Kort over København med ruten og de ti stop" id="map" role="img"></svg></div>
+<div class="facts">
+<div><b data-ek="g0a">2 gåture</b><span data-ek="g0b">Østerbro og Brønshøj. </span></div>
+<div><b data-ek="f2a">Frokost</b><span data-ek="f2b">På Cafe Lindevang</span></div>
+<div><b data-ek="g1a">Ja ja, og Bil</b><span data-ek="g1b">For resten af turen</span></div>
+</div>
+</div>
+</div></section>
+</div>
+<style>
+.route { padding-block: var(--space-2xl); border-top: var(--rule-head) solid var(--color-ink); }
+.route .top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl); align-items: end; margin-bottom: var(--space-xl); }
+.route h2 { max-width: 12ch; }
+.route .top p { max-width: 52ch; }
+.hero-route { margin-top: var(--space-2xl); }
+.hero-route .intro { max-width: 60ch; margin-bottom: var(--space-lg); font-size: var(--text-lead); line-height: 1.5; }
+.route { padding-top: var(--space-lg); border-top: 0; }
+.hero-route .facts { margin-top: var(--space-lg); }
+.hero-route .facts div { background: var(--color-paper); }
+.mapcard { padding: var(--space-md); }
+#map { width: 100%; height: auto; position: relative; }
+#map text { font-family: var(--font-body); }
+#map a { cursor: pointer; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); margin-top: var(--space-xl); }
+.facts div { background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); padding: var(--space-lg) var(--space-md); min-width: 0; }
+.facts b { display: block; font: var(--statement-weight) var(--text-2xl)/1.1 var(--font-display); color: var(--color-ink); }
+.facts span { display: block; margin-top: var(--space-2xs, 4px); font-size: var(--text-sm); color: var(--color-muted); }
+.facts { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.facts b span, .facts b * { display: inline; margin: 0; font: inherit !important; color: inherit !important; }
+@media (max-width: 40rem) { .facts { gap: var(--space-xs); } .facts div { padding: var(--space-sm) var(--space-xs); } .facts b { font-size: var(--text-lg); overflow-wrap: anywhere; } .facts span { font-size: var(--text-xs); } }
+.go { display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-xl); align-items: center; }
+@media (max-width: 60rem) { .route .top { grid-template-columns: minmax(0, 1fr); } .facts { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<style>.w { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }</style>
+<style>
+figure:not(.film) > img { cursor: zoom-in; }
+html:has(.lb[open]) { overflow: hidden; }
+.lb { --pad-y: var(--space-2xl); --pad-x: var(--space-2xl); position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: color-mix(in oklab, var(--color-ink) 95%, transparent); color: var(--color-paper); overflow: hidden; }
+.lb::backdrop { background: transparent; }
+.lb-view { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; touch-action: none; cursor: zoom-in; }
+.lb.zoomed .lb-view { cursor: grab; }
+.lb-view img { max-width: calc(100vw - 2 * var(--pad-x)); max-height: calc(100dvh - 2 * var(--pad-y) - var(--space-xl)); width: auto; height: auto; user-select: none; -webkit-user-drag: none; will-change: transform; }
+.lb-bar { position: absolute; top: var(--space-sm); left: var(--space-sm); right: var(--space-sm); display: flex; align-items: center; gap: var(--space-xs); pointer-events: none; }
+.lb-bar > * { pointer-events: auto; }
+.lb-n { margin-right: auto; padding-left: var(--space-xs); font-size: var(--text-sm); color: var(--color-paper-3); font-variant-numeric: tabular-nums; }
+.lb button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: var(--rule-hair) solid color-mix(in oklab, var(--color-paper) 40%, transparent); border-radius: var(--radius-pill); background: color-mix(in oklab, var(--color-ink) 70%, transparent); color: var(--color-paper); font-size: var(--text-xl); line-height: 1; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.lb button:hover { background: var(--color-paper); color: var(--color-ink); }
+.lb button:active { background: var(--color-paper-2); color: var(--color-ink); }
+.lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); }
+.lb-prev { left: var(--space-sm); } .lb-next { right: var(--space-sm); }
+.lb.single .lb-prev, .lb.single .lb-next { display: none; }
+.lb-cap { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; max-width: none; padding: var(--space-sm) var(--gutter) var(--space-md); text-align: center; font-size: var(--text-sm); color: var(--color-paper-2); background: color-mix(in oklab, var(--color-ink) 70%, transparent); pointer-events: none; }
+.lb-cap:empty { display: none; }
+@media (max-width: 40rem) { .lb { --pad-x: var(--space-xs); --pad-y: var(--space-3xl); } .lb-prev, .lb-next { top: auto; bottom: var(--space-3xl); transform: none; } }
+</style>
+<script>
+(() => {
+  const d = document.createElement('dialog');
+  d.className = 'lb';
+  d.setAttribute('aria-label', 'Billede i fuld størrelse');
+  const arrow = p => '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="' + p + '" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>';
+  d.innerHTML = '<div class="lb-view"><img alt="" draggable="false"></div><p class="lb-cap"></p><button type="button" class="lb-prev" aria-label="Forrige billede">' + arrow('M15 5l-7 7 7 7') + '</button><button type="button" class="lb-next" aria-label="Næste billede">' + arrow('M9 5l7 7-7 7') + '</button><div class="lb-bar"><span class="lb-n"></span><button type="button" class="lb-out" aria-label="Zoom ud">−</button><button type="button" class="lb-in" aria-label="Zoom ind">+</button><button type="button" class="lb-x" aria-label="Luk">×</button></div>';
+  const add = () => document.body.append(d);
+  document.body ? add() : document.addEventListener('DOMContentLoaded', add);
+  const v = d.querySelector('.lb-view'), im = v.querySelector('img'), cap = d.querySelector('.lb-cap'), n = d.querySelector('.lb-n');
+  let list = [], i = 0, s = 1, tx = 0, ty = 0;
+  const apply = () => { im.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')'; d.classList.toggle('zoomed', s > 1); };
+  const zoomAt = (s2, px, py) => {
+    s2 = Math.min(6, Math.max(1, s2));
+    const r = v.getBoundingClientRect();
+    px -= r.left + r.width / 2; py -= r.top + r.height / 2;
+    tx = px - (s2 / s) * (px - tx); ty = py - (s2 / s) * (py - ty); s = s2;
+    if (s === 1) tx = ty = 0;
+    apply();
+  };
+  const mid = () => { const r = v.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  const show = k => {
+    i = (k + list.length) % list.length;
+    const src = list[i];
+    im.src = src.currentSrc || src.src; im.alt = src.alt;
+    const fc = src.closest('figure').querySelector('figcaption');
+    cap.textContent = fc ? fc.textContent.trim() : '';
+    n.textContent = list.length > 1 ? (i + 1) + ' / ' + list.length : '';
+    d.classList.toggle('single', list.length < 2);
+    s = 1; tx = ty = 0; apply();
+  };
+  document.addEventListener('click', e => {
+    const t = e.target.closest && e.target.closest('figure:not(.film) > img');
+    if (!t || d.contains(t)) return;
+    const box = t.closest('.ctrack') || t.closest('figure');
+    list = [...box.querySelectorAll('figure > img')];
+    show(Math.max(0, list.indexOf(t)));
+    d.showModal();
+  });
+  d.querySelector('.lb-x').onclick = () => d.close();
+  d.querySelector('.lb-prev').onclick = () => show(i - 1);
+  d.querySelector('.lb-next').onclick = () => show(i + 1);
+  d.querySelector('.lb-in').onclick = () => zoomAt(s * 1.6, ...mid());
+  d.querySelector('.lb-out').onclick = () => zoomAt(s / 1.6, ...mid());
+  d.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') show(i - 1);
+    else if (e.key === 'ArrowRight') show(i + 1);
+    else if (e.key === '+' || e.key === '=') zoomAt(s * 1.6, ...mid());
+    else if (e.key === '-') zoomAt(s / 1.6, ...mid());
+  });
+  v.addEventListener('wheel', e => { e.preventDefault(); zoomAt(s * Math.exp(-e.deltaY * 0.002), e.clientX, e.clientY); }, { passive: false });
+  const P = new Map(); let moved = false, pinched = false, sx = 0, tapT = 0;
+  v.addEventListener('pointerdown', e => {
+    v.setPointerCapture(e.pointerId);
+    if (P.size === 0) { moved = false; pinched = false; sx = e.clientX; }
+    P.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  });
+  v.addEventListener('pointermove', e => {
+    const p = P.get(e.pointerId); if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y;
+    if (Math.abs(e.clientX - sx) + Math.abs(dy) > 4) moved = true;
+    if (P.size === 2) {
+      const [a, b] = [...P.values()];
+      const d0 = Math.hypot(a.x - b.x, a.y - b.y);
+      p.x = e.clientX; p.y = e.clientY;
+      const d1 = Math.hypot(a.x - b.x, a.y - b.y);
+      pinched = true;
+      if (d0 > 0) zoomAt(s * d1 / d0, (a.x + b.x) / 2, (a.y + b.y) / 2);
+      return;
+    }
+    p.x = e.clientX; p.y = e.clientY;
+    if (s > 1) { tx += dx; ty += dy; apply(); }
+  });
+  const end = e => {
+    if (!P.has(e.pointerId)) return;
+    P.delete(e.pointerId);
+    if (e.type !== 'pointerup' || P.size) return;
+    if (!moved) {
+      const now = Date.now();
+      if (now - tapT < 320) { zoomAt(s > 1 ? 1 : 2.5, e.clientX, e.clientY); tapT = 0; } else tapT = now;
+    } else if (s === 1 && !pinched && list.length > 1) {
+      const dx = e.clientX - sx;
+      if (Math.abs(dx) > 60) show(i + (dx < 0 ? 1 : -1));
+    }
+  };
+  v.addEventListener('pointerup', end);
+  v.addEventListener('pointercancel', end);
+})();
+</script>
+<style>
+.styles { padding-block: var(--space-3xl) var(--space-2xl); border-top: var(--rule-head) solid var(--color-ink); }
+.styles h2 { max-width: 14ch; }
+.styles .lede { max-width: 60ch; margin: var(--space-lg) 0 var(--space-2xl); font-size: var(--text-lead); line-height: 1.5; }
+.styles > .w > p:last-child { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); max-width: 70ch; }
+.sr, .tickrow { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, 14rem); gap: var(--space-xs) var(--space-lg); align-items: center; }
+.sr { padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.sr:first-of-type { border-top: var(--rule-hair) solid var(--color-ink); }
+.sn b { display: block; font: var(--serif-small) var(--text-xl)/1.2 var(--font-display); color: var(--color-ink); }
+.sn span, .se { font-size: var(--text-sm); color: var(--color-muted); }
+.track { position: relative; height: 12px; border-block: var(--rule-hair) solid var(--color-rule); }
+.track i { position: absolute; top: 2px; bottom: 2px; background: var(--color-ink-2); }
+.track em { position: absolute; top: -8px; bottom: -8px; border-inline: var(--rule-hair) solid var(--color-accent); background: color-mix(in oklab, var(--color-accent) 10%, transparent); }
+.ticks { position: relative; height: var(--space-lg); font-size: var(--text-xs); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.ticks span { position: absolute; transform: translateX(-50%); }
+.leg { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-md); }
+.leg i { display: inline-block; width: var(--space-lg); height: var(--space-sm); border-inline: var(--rule-hair) solid var(--color-accent); background: color-mix(in oklab, var(--color-accent) 10%, transparent); vertical-align: -1px; margin-right: var(--space-xs); }
+@media (max-width: 48rem) { .sr, .tickrow { grid-template-columns: minmax(0, 1fr); } .tickrow > div:first-child, .tickrow > div:last-child { display: none; } }
+
+.chap { padding-block: var(--section-gap-s) 0; }
+.chap > .w > header > div { display: flex; flex-direction: column-reverse; }
+.chap .yrs { margin: var(--space-sm) 0 0; }
+.chap > .w > header { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-lg) var(--space-2xl); align-items: end; padding-bottom: var(--space-xl); border-bottom: var(--rule-head) solid var(--color-ink); }
+.chap .yrs { font: var(--serif-small) var(--text-lg)/1.3 var(--font-display); font-style: italic; color: var(--color-accent); margin-bottom: var(--space-xs); }
+.chap h2 { font-size: var(--text-display-s); letter-spacing: var(--tracking-statement); }
+.chap header p { color: var(--color-ink-2); max-width: 46ch; }
+.era { margin: var(--space-2xl) 0 var(--space-lg); padding: var(--space-xl) var(--space-2xl); }
+.era h3 { font-size: var(--text-2xl); margin-bottom: var(--space-md); position: relative; }
+.era p { max-width: 68ch; position: relative; }
+.era p + p { margin-top: var(--space-md); }
+.era figure { margin: var(--space-xl) 0 0; max-width: 820px; position: relative; }
+@media (max-width: 48rem) { .chap > .w > header { grid-template-columns: minmax(0, 1fr); } .era { padding: var(--space-lg); } }
+
+.stop { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 var(--space-lg); padding-block: var(--space-2xl); border-bottom: var(--rule-hair) solid var(--color-rule); scroll-margin-top: var(--space-3xl); transition: background-color var(--dur-long) var(--ease-out); }
+.stop .n { width: 52px; height: 52px; border-radius: 50%; border: var(--rule-hair) solid var(--color-ink); display: grid; place-items: center; font: var(--serif-small) var(--text-xl)/1 var(--font-display); color: var(--color-ink); background: var(--color-paper); position: sticky; top: var(--space-3xl); font-variant-numeric: lining-nums; }
+.stop.home .n { background: var(--color-ink); color: var(--color-paper); }
+.stop.hl { background: color-mix(in oklab, var(--color-accent) 7%, transparent); }
+.stop h3 { font-size: var(--text-3xl); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) 0; margin: var(--space-sm) 0 var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
+.meta > span:not(.walk) + span::before, .meta > span + a::before { content: ""; display: inline-block; width: 1px; height: 0.9em; background: var(--color-rule); margin: 0 var(--space-sm); vertical-align: -0.1em; }
+.meta a { color: var(--color-ink); cursor: pointer; text-decoration: underline; text-decoration-color: var(--color-accent); }
+.meta a[data-q] { display: none; }
+.walk { display: inline-flex; align-items: center; min-height: 24px; padding: 0 var(--space-xs); margin-right: var(--space-sm); border: var(--rule-hair) solid var(--color-accent); border-radius: var(--radius-pill); color: var(--color-accent); font-size: var(--text-xs); }
+.fam { font: var(--serif-small) var(--text-xl)/1.4 var(--font-display); font-style: italic; color: var(--color-ink); max-width: 44ch; margin: 0 0 var(--space-xl); text-indent: -0.4em; }
+.body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-md) var(--space-2xl); align-items: start; }
+.body.one { grid-template-columns: minmax(0, 1fr); }
+.txt p { max-width: 66ch; }
+.txt > * + * { margin-top: var(--space-md); }
+.txt h5 { font: var(--serif-small) var(--text-xl)/1.25 var(--font-display); color: var(--color-ink); margin-top: var(--space-xl); }
+figure { margin: 0 0 var(--space-xl); }
+figure img { width: 100%; background: var(--color-paper-2); filter: sepia(0.22) saturate(0.85) contrast(0.96); box-shadow: var(--shadow-card); }
+figcaption { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-sm); line-height: 1.5; max-width: 60ch; }
+figcaption b { color: var(--color-ink); font-weight: 400; }
+.port { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--space-md); align-items: end; }
+.port figcaption { margin: 0; }
+
+.adr { margin: 0 0 var(--space-xl); border-top: var(--rule-head) solid var(--color-ink); border-bottom: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-md); }
+.adr h4, .arch h4 { margin: 0 0 var(--space-sm); font: var(--serif-small) var(--text-lg)/1.3 var(--font-display); color: var(--color-ink); }
+.arch h4 span { display: block; font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-accent); margin-top: var(--space-2xs); }
+.adr dl { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: 0; margin: 0; font-size: var(--text-sm); }
+.adr dt, .adr dd { padding-block: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); }
+.adr dt:first-of-type, .adr dd:first-of-type { border-top: 0; }
+.adr dt { color: var(--color-ink); }
+.adr dd { margin: 0; color: var(--color-ink-2); }
+@media (max-width: 32rem) { .adr dl { grid-template-columns: minmax(0, 1fr); } .adr dd { border-top: 0; padding-top: 0; } }
+.arch { margin: var(--space-xl) 0; padding: var(--space-xl); }
+.arch > * { position: relative; }
+.arch p + p { margin-top: var(--space-sm); }
+.arch .lk { margin-top: var(--space-lg); color: var(--color-ink); }
+.arch .lk b { font-weight: 400; }
+.arch ul { margin: var(--space-xs) 0 0; padding: 0; list-style: none; }
+.arch li { padding: var(--space-xs) 0 var(--space-xs) var(--space-lg); border-top: var(--rule-hair) solid var(--color-card-edge); font-size: var(--text-sm); }
+.arch li::before { content: ""; position: absolute; margin-left: calc(var(--space-lg) * -1); margin-top: 0.6em; width: var(--space-sm); height: 1px; background: var(--color-accent); }
+@media (max-width: 60rem) { .body { grid-template-columns: minmax(0, 1fr); } .stop { grid-template-columns: 44px minmax(0, 1fr); gap: 0 var(--space-md); } .stop .n { width: 40px; height: 40px; font-size: var(--text-lg); } .arch { padding: var(--space-lg); } }
+</style>
+<!-- START -->
+<section class="chap" id="start"><div class="w">
+<article class="stop home" id="stop-0">
+<div class="n">S</div>
+<div>
+<h3 data-ek="t16">Onsbjerg Allé 37</h3>
+<div class="meta"><span>Start om morgenen</span><span>Hjem igen, ca. 8,5 km</span><a data-q="Onsbjerg Allé 37, 2860 Søborg">Vis på kort</a></div>
+<div class="body one"><div class="txt read">
+<p data-ek="t18">Vi starter og slutter på Onsbjerget... jeg kommer og henter dig og så skal vi en tur gene,  første stop er en baggård på Østerbro og et København med sporvogne, små lejligheder og cykler overalt.</p>
+<p data-ek="t19">Ruten følger livet i rækkefølge. Undervejs er der fakta om hvert sted og om tiden dengang, og billeder fra dengang. Resten skal guiden selv fortælle. Om huset her kan I læse til sidst, når I kommer hjem.</p>
+</div></div>
+</div>
+</article>
+</div></section>
+<!-- ØSTERBRO -->
+<style>
+.chap { padding-block: 0; }
+.chap-hero { position: relative; isolation: isolate; overflow: hidden; min-height: max(30rem, min(88svh, 52rem)); display: grid; align-items: end; background: var(--color-ink); color: var(--color-paper); margin-bottom: var(--space-2xl); }
+.ch-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); z-index: -2; filter: grayscale(1) sepia(0.28) contrast(1.06) brightness(0.92); transform-origin: 50% 50%; will-change: transform; }
+.chap-hero.color .ch-img { filter: sepia(0.18) saturate(0.95) contrast(1.02); }
+.chap-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in oklab, var(--color-ink) 92%, transparent) 0%, color-mix(in oklab, var(--color-ink) 55%, transparent) 38%, color-mix(in oklab, var(--color-ink) 8%, transparent) 72%), var(--grain); background-size: auto, 180px; }
+@media (prefers-reduced-motion: no-preference) { .ch-img { animation: kenburns 42s var(--ease-in-out) infinite alternate; } }
+@keyframes kenburns { from { transform: scale(1.04) translate(0, 0); } to { transform: scale(1.16) translate(var(--kx, -2%), var(--ky, -2%)); } }
+.ch-text { padding-block: var(--space-3xl) var(--space-2xl); }
+#haven .ch-text { padding-bottom: var(--space-md); }
+.ch-credit { display: none !important; }
+.ch-text .w > div:first-child { display: flex; flex-direction: column-reverse; }
+.chap .chap-hero h2 { color: var(--color-paper); font-size: var(--text-display); letter-spacing: var(--tracking-statement); max-width: 14ch; }
+.chap .chap-hero .yrs { font: italic var(--serif-small) var(--text-lg)/1.3 var(--font-display); color: var(--color-paper-3); margin-top: var(--space-sm); }
+.chap .chap-hero p { color: var(--color-paper-2); max-width: 52ch; margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.5; }
+.ch-film { display: inline-flex; align-items: center; min-height: 48px; margin-top: var(--space-lg); padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-paper); border-radius: var(--radius-pill); color: var(--color-paper); text-decoration: none; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.ch-film:hover { background: var(--color-paper); color: var(--color-ink); }
+.ch-film:active { background: var(--color-paper-2); color: var(--color-ink); }
+.ch-credit { position: absolute; right: var(--gutter); bottom: var(--space-sm); margin: 0; font-size: var(--text-xs); color: var(--color-paper-3); opacity: 0.8; max-width: 40ch; text-align: right; }
+.chap .chap-hero .ch-credit { font-size: var(--text-xs); line-height: 1.4; margin: 0; max-width: 46ch; color: var(--color-paper-3); }
+@media (max-width: 48rem) { .chap-hero { min-height: max(26rem, 72svh); } .ch-credit { position: static; text-align: left; padding: 0 var(--gutter) var(--space-sm); grid-row: 2; } }
+</style>
+<style>
+.lead { margin: var(--space-md) 0 var(--space-xl); }
+.lead img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--color-paper-2); filter: sepia(0.2) saturate(0.9) contrast(0.97); box-shadow: var(--shadow-card); }
+.lead.family img { aspect-ratio: auto; filter: none; }
+.lead figcaption { margin-top: var(--space-xs); font-size: var(--text-xs); }
+.sv { margin: calc(var(--space-lg) * -1) 0 var(--space-xl); font-size: var(--text-sm); }
+.sv .link { white-space: normal; }
+.js .reveal { opacity: 0; transform: translateY(var(--space-lg)) scale(0.985); transition: opacity var(--dur-long) var(--ease-out), transform 900ms var(--ease-out); }
+.js .reveal.in { opacity: 1; transform: none; }
+.mapcard { position: relative; }
+.maptip { position: absolute; z-index: var(--z-tooltip); width: max-content; max-width: 16rem; background: var(--color-paper); border: var(--rule-hair) solid var(--color-ink); pointer-events: none; }
+.js .maptip { opacity: 0; transform: translateY(6px); transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
+.js .maptip.on { opacity: 1; transform: none; }
+.maptip img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; filter: sepia(0.2) saturate(0.9); }
+.maptip div { padding: var(--space-xs) var(--space-sm) var(--space-sm); }
+.maptip b { display: block; font: var(--serif-small) var(--text-lg)/1.2 var(--font-display); color: var(--color-ink); }
+.maptip span { display: block; font-size: var(--text-sm); color: var(--color-ink-2); margin-top: var(--space-3xs); }
+.mast { --prog: 0; }
+.mast::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--color-accent); transform: scaleX(var(--prog)); transform-origin: 0 50%; }
+.mast nav a.done { color: var(--color-muted); }
+.mast nav a[aria-current="true"] { color: var(--color-ink); background: var(--color-paper-2); }
+</style>
+<style>
+.chap-hero video.ch-img { animation: none; filter: sepia(0.15) saturate(0.95) contrast(1.04); }
+.film { margin: 0 0 var(--space-xl); scroll-margin-top: var(--space-3xl); }
+.film video { width: 100%; aspect-ratio: 512 / 352; background: var(--color-ink); box-shadow: var(--shadow-card); display: block; }
+.film figcaption { margin-top: var(--space-xs); }
+</style>
+<section class="chap" id="oesterbro">
+<header class="chap-hero" style="--pos:50% 70%;--kx:-3%;--ky:-2%">
+<video aria-hidden="true" autoplay="" class="ch-img ch-vid" loop="" muted="" playsinline="" poster="film/oesterbro-poster.jpg" preload="metadata"><source src="film/oesterbro-loop.mp4" type="video/mp4"/></video>
+<div class="ch-text"><div class="w">
+<div><div class="yrs" data-ek="t341">1950 til ca. 1959</div><h2 data-ek="t20">Vi starter på Østerbro</h2></div>
+<p data-ek="t21">Lejlighed i Thomas Laubs Gade, småbørnsstue i Otto Mallings Gade, farmors salon i Reersøgade og mormor og morfar i Masnedøgade. Hele familien inden for gåafstand.</p>
+</div></div>
+</header>
+<div class="w">
+<div class="era read stock">
+<h3 data-ek="t23">Byen dengang</h3>
+<p data-ek="t24">I 1950’erne var det stadig et arbejdende kvarter. Wessel &amp; Vetts store væveri lå på Landskronagade og lukkede først i 1950’erne. Hertz' skofabrik på Jagtvej havde op mod 400 ansatte, og i Masnedøgade lavede Nestlé dåsesmør. Sporvognene krydsede hinanden ved Vibenshus Runddel, hvor også Galle &amp; Jessens chokoladefabrik lå med sin skorsten med de springende frøer.</p>
+</div>
+<article class="stop" id="stop-1">
+<div class="n">1</div>
+<div>
+<h3 data-ek="t25">Thomas Laubs Gade 10</h3>
+<div class="meta"><span class="walk" data-ek="mstop-1-1">Gåtur starter</span><span data-ek="mstop-1-2">Hjemmet 1950 til ca. 1959</span><a data-q="Thomas Laubs Gade 10, 2100 København Ø">Vis på kort</a></div>
+<div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="To børn på fortovet ved et gadehjørne på Østerbro i 1950’erne, med en kolonialhandel og en parfumeforretning i baggrunden" loading="lazy" src="img/fam-thomas-laubs-gade.jpg"/><figcaption data-ek="t26">Familiefoto fra Thomas Laubs Gade, 1950’erne.</figcaption></figure><figure>
+<img alt="Thomas Laubs Gade i dag med ejendomme i røde mursten over en hvid stueetage" loading="lazy" src="img/thomas-laubs-gade-i-dag.jpg"/>
+<figcaption data-ek="t53">Thomas Laubs Gade i dag.</figcaption>
+</figure><figure><img alt="Luftfoto over Kildevældsparken, Sankt Kjelds Plads og Østerbro i 1953" loading="lazy" src="img/kildevaeldsparken-luftfoto-1953.jpg"/><figcaption data-ek="ny1"><b>Kildevældsparken fra luften, 21. april 1953.</b> Med Sankt Kjelds Plads og Østerbro, mens du boede i Thomas Laubs Gade.</figcaption></figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
+<p class="fam" data-ek="t27">Th. Laubs Gade 10, gennem porten … inde i gården legede I  !</p>
+<div class="body">
+<div class="txt">
+<div class="adr"><h4 data-ek="t28">Adressens historie</h4><dl>
+<dt data-ek="t29">Gaden anlagt</dt><dd data-ek="t30">Omkring 1900</dd>
+<dt data-ek="t31">Første navn</dt><dd data-ek="t32">Mariegade, efter Maria i Bibelen. Nabogaden Marthagade er opkaldt efter hendes søster.</dd>
+<dt data-ek="t33">Nyt navn</dt><dd data-ek="t34">Thomas Laubs Gade fra 1930, fordi Mariegade blev forvekslet med Marievej i Hellerup</dd>
+<dt data-ek="t35">Forhuset</dt><dd data-ek="t36">Bygget 1906, i mursten</dd>
+<dt data-ek="t37">Baghuset</dt><dd data-ek="t38">Bygget 1910</dd>
+<dt data-ek="t39">Grunden</dt><dd data-ek="t40">617 m², med servitutter tilbage til 1902</dd>
+</dl></div>
+<p data-ek="t41">Nr. 10 er en klassisk københavnsk ejendom med forhus ud til gaden, en port og et baghus. Forhuset er fra 1906 og baghuset fra 1910, og mellem dem ligger den gård, din søster husker. Det var her, man legede, når man var gået gennem porten.</p>
+<p data-ek="t42">Da huset blev bygget, hed gaden Mariegade. Den fik først sit nuværende navn i 1930, så da du blev født, havde den kun heddet Thomas Laubs Gade i 20 år. Thomas Laub (1852 til 1927) var organist og komponist og skrev især kirkemusik, sange og folkeviser.</p>
+</div>
+<div>
+</div>
+</div>
+</div>
+</article>
+<article class="stop" id="stop-2">
+<div class="n">2</div>
+<div>
+<h3 data-ek="t54">Otto Mallings Gade</h3>
+<div class="meta"><span data-ek="mstop-2-1">Småbørnsstuen</span><span data-ek="mstop-2-2">ca. 500 m til fods</span><a data-q="Otto Mallings Gade, 2100 København Ø">Vis på kort</a></div>
+<div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="Otto Mallings Gade i dag med lange rækker af røde murstensblokke fra 1920’erne" loading="lazy" src="img/otto-mallings-gade-i-dag.jpg"/><figcaption data-ek="t55">Otto Mallings Gade i dag.</figcaption></figure><figure><img alt="Portræt af komponisten Otto Malling som ældre mand med hvidt fuldskæg" loading="lazy" src="img/otto-malling.jpg"/><figcaption data-ek="om0">Otto Malling (1848 til 1915), som gaden er opkaldt efter.</figcaption></figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
+<p class="fam" data-ek="t56">Du gik i småbørnsstuen i Otto Mallings Gade... og ELSKEDE det :) </p>
+<div class="body">
+<div class="txt">
+<div class="adr"><h4 data-ek="t57">Adressens historie</h4><dl>
+<dt data-ek="t58">Gaden anlagt</dt><dd data-ek="t59">Midten af 1920’erne</dd>
+<dt data-ek="t60">Opkaldt efter</dt><dd data-ek="t61">Otto Malling (1848 til 1915), komponist og organist ved flere københavnske kirker</dd>
+<dt data-ek="t62">Kvarteret</dt><dd data-ek="t63">Bygget ud i 1920’erne og 30’erne mellem Lyngbyvej og Kildevæld</dd>
+</dl></div>
+<h5 data-ek="om1">Hvem var Otto Malling?</h5>
+<figure class="port"><img alt="Portræt af komponisten Otto Malling som ældre mand med hvidt fuldskæg" loading="lazy" src="img/otto-malling.jpg"/><figcaption data-ek="om3"><b>Otto Malling</b><br/>1848 til 1915<br/>Organist og komponist</figcaption></figure>
+<p data-ek="om2">Otto Malling blev født i København i 1848 og lærte musik hos J.P.E. Hartmann og Niels W. Gade. Han var komponist, men mest kendt som organist og beundret for sine improvisationer. I 1900 overtog han orglet i Vor Frue Kirke efter Hartmann, og fra 1899 til sin død i 1915 var han direktør for Musikkonservatoriet.</p>
+<p data-ek="t64">Gaden er en af de yngste i kvarteret. Den blev anlagt i midten af 1920’erne, da området ved Lyngbyvej og Bryggervangen blev bebygget i årene efter 1. verdenskrig. Befolkningen voksede så hurtigt, at kvarteret fik brug for sin egen kirke, og det blev Kildevældskirken.</p>
+</div>
+<div>
+<p class="pencil" data-ek="t74"><a class="link" href="https://kbhbilleder.dk/s%C3%B8g?q=Otto%20Mallings%20Gade" rel="noopener" target="_blank">Fotos af Otto Mallings Gade i Københavns billedarkiv</a></p>
+</div>
+</div>
+</div>
+</article>
+<article class="stop" id="stop-3">
+<div class="n">3</div>
+<div>
+<h3 data-ek="t75">Reersøgade</h3>
+<div class="meta"><span data-ek="mstop-3-1">Farmors frisørsalon</span><span data-ek="mstop-3-2">ca. 700 m til fods</span><a data-q="Reersøgade, 2100 København Ø">Vis på kort</a></div>
+<div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="Ny etageejendom i Reersøgade i 1923 med butikker i stueetagen" loading="lazy" src="img/reersoegade-1923-b.jpg"/><figcaption data-ek="t76">Reersøgade, 1923, med butikkerne i stueetagen.</figcaption></figure><figure>
+<img alt="Gul sporvogn på linje 6 ved hjørnet af Jagtvej og Reersøgade i juni 1968, med ejendomme med tårne og spir bagved" loading="lazy" src="img/jagtvej-reersoegade-1968.jpg"/>
+<figcaption data-ek="t102"><b>Jagtvej ved Reersøgade, juni 1968.</b> Linje 6 kører forbi hjørnet, hvor Reersøgade begynder.</figcaption>
+</figure><figure>
+<img alt="Hjørnet af Reersøgade og Tåsingegade i 1923 med en ny treetagers ejendom og en mand med cykel" loading="lazy" src="img/reersoegade-1923-a.jpg"/>
+<figcaption data-ek="t103"><b>Hjørnet af Tåsingegade, 1923.</b> De røde murstensblokke med tegltag fra 1920’erne, som stadig præger gaden.</figcaption>
+</figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
+<p class="fam" data-ek="t77">”Farmor havde frisørsalon i Reersøgade.”</p>
+<div class="body">
+<div class="txt">
+<div class="adr"><h4 data-ek="t78">Adressens historie</h4><dl>
+<dt data-ek="t79">Før gaden</dt><dd data-ek="t80">Jorden hørte til landstedet Christiansminde</dd>
+<dt data-ek="t81">Gaden anlagt</dt><dd data-ek="t82">Den sydlige del mod Jagtvej omkring 1915</dd>
+<dt data-ek="t83">Første navn</dt><dd data-ek="t84">Vibenshusgade, indtil 1930</dd>
+<dt data-ek="t85">Navnet</dt><dd data-ek="t86">Efter Reersø, en halvø ved Storebælt mellem Korsør og Kalundborg</dd>
+<dt data-ek="t87">Husene</dt><dd data-ek="t88">Bygget i begyndelsen af 1920’erne af Arbejdernes Andelsboligforening, tegnet af Rolf Schroeder</dd>
+</dl></div>
+<p data-ek="t89">Nu er I i ø-gaderne, hvor gaderne har navn efter danske øer som Masnedø, Drejø, Skarø, Fanø, Samsø og Tåsinge. Reersø er faktisk ikke en ø, men en halvø. Gaden hed Vibenshusgade indtil 1930. Den blev omdøbt, så den ikke kunne forveksles med Vibenshus Runddel, der fik sit navn samtidig.</p>
+<p data-ek="t90">Karréerne langs gaden blev bygget i begyndelsen af 1920’erne af Arbejdernes Andelsboligforening. Byggeriet fortsætter i Tåsingegade og Skarøgade. Ved hjørnet af Jagtvej ligger Østerbro Bibliotek, som kommunen byggede i 1919. Det var kvarterets bibliotek, da du var barn.</p>
+<p data-ek="t91">Ved hjørnet af Jagtvej lå Københavns Kommunes kørselsafdeling. Omkring 1960, kort efter at familien var flyttet, blev den revet ned, og her blev Øbrohus bygget: et kollektivhus med 200 lejligheder, restaurant og gæsteværelser, tegnet af Svenn Eske Kristensen. Ved siden af kom højhuset Østerpark med 12 etager i 1972.</p>
+<h5 data-ek="t100">Kvarteret i dag</h5>
+<p data-ek="t101">Området hedder nu Klimakvarteret. I april 2026 godkendte kommunen, at Reersøgade skal laves om til et grønt byrum med træer, plantebede og flere steder at sidde. Arbejdet med de første gader er i gang, så I går måske gennem en byggeplads.</p>
+</div>
+<div>
+</div>
+</div>
+</div>
+</article>
+<article class="stop" id="stop-4">
+<div class="n">4</div>
+<div>
+<h3 data-ek="t104">Masnedøgade 33</h3>
+<div class="meta"><span data-ek="mstop-4-1">Mormor og morfar</span><span data-ek="mstop-4-2">ca. 400 m til fods</span><span data-ek="mstop-4-3">gåturen slutter</span><a data-q="Masnedøgade, 2100 København Ø">Vis på kort</a></div>
+<div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="Masnedøgade i dag med ældre etageejendomme til venstre og Garvergården til højre" loading="lazy" src="img/masnedoegade-i-dag.jpg"/><figcaption data-ek="t105">Masnedøgade i dag. Nr. 33 er revet ned.</figcaption></figure><figure>
+<img alt="Udsigt fra Masnedøgade over et lille hus og Jagtvejs træer i sne, med etageejendomme bagved" loading="lazy" src="img/jagtvej-fra-masnedoegade.jpg"/>
+<figcaption data-ek="t130"><b>Udsigt fra Masnedøgade, ca. 1907.</b> Taget fra gaden, der dengang hed Agersøgade, ud over Jagtvej i sne. Bygningen bagved kaldte de lokale ”slottet” på grund af den pyntede facade.</figcaption>
+</figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
+<p class="fam" data-ek="t106">”Vores mormors og morfars adresse hed Masnedøgade 33 i stuen, men huset er revet ned … Ole arbejdede på Emil Meyers renseri, hvor vores morfar var mellemleder.”</p>
+<div class="body">
+<div class="txt">
+<div class="adr"><h4 data-ek="t107">Adressens historie</h4><dl>
+<dt data-ek="t108">Gaden anlagt</dt><dd data-ek="t109">Omkring 1910</dd>
+<dt data-ek="t110">Første navn</dt><dd data-ek="t111">Agersøgade, indtil 1943. Et stykke af gaden hed Max Müllers Vej indtil 1922.</dd>
+<dt data-ek="t112">Navnet</dt><dd data-ek="t113">Fra 1943 Masnedøgade, efter øen mellem Sjælland og Falster, fordi Agersøgade blev forvekslet med Arresøgade</dd>
+<dt data-ek="t114">Nr. 33</dt><dd data-ek="t115">Revet ned. Adressen findes ikke længere.</dd>
+<dt data-ek="t116">Naboer i 1950’erne</dt><dd data-ek="t117">Hertz' skofabrik, Nestlé i nr. 20 og Ærfa ærmebladsfabrik i nr. 11</dd>
+</dl></div>
+<p data-ek="t118">Indtil 1943 hed gaden Agersøgade. Hvis der findes gamle breve eller papirer fra mormor og morfar fra før krigen, står der måske Agersøgade på dem.</p>
+<p data-ek="t119">Masnedøgade var en industrigade. I nr. 20 lavede Nestlé Nordisk dåsesmør, i nr. 11 lå Ærfa ærmebladsfabrik i 1950’erne, og hele blokken op mod Jagtvej og Østerbrogade var Hertz' garveri og skofabrik. Den var flyttet hertil i 1875 og havde op mod 400 ansatte i 1950’erne. Skofabrikken lukkede i 1972, og i 1986 til 88 tegnede Vandkunsten boligbebyggelsen Garvergården på grunden, med omkring 70 lejligheder. En af fabrikkens bygninger er bevaret i den nye bebyggelse.</p>
+<p data-ek="t120">Karréen på hjørnet af Jagtvej, Drejøgade og Masnedøgade har siden fået en fælles gårdhave, ligesom mange Østerbro-gårde, hvor skure og plankeværker er skiftet ud med græs og legepladser.</p>
+<h5 data-ek="t128">Renserierne</h5>
+<p data-ek="t129"><b>Emil Meyer &amp; Co.</b> var et af Københavns kendte renserier. Omkring 1950 beskrev firmaet sig selv som farveri, dekatering og tøjrensningsetablissement. Det blev grundlagt i 1869 af Lorentz Meyer, og i 1871 kom hans bror Emil ind i virksomheden. Det er hans navn, firmaet brugte, helt til det blev overtaget af Butler i 1995. I 1945 blev det et aktieselskab med Emmerik Meyer som direktør, og butikken lå i Hovedvagtsgade i indre by.</p>
+</div>
+</div>
+</div>
+</article>
+</div></section>
+<!-- HAVEN -->
+<section class="chap" id="haven">
+<header class="chap-hero" style="--pos:50% 40%;--kx:2%;--ky:-2%">
+<img alt="Det brædklædte havehus i kolonihaven med store sprossede vinduer, plankeværk, græs og en ung frugttræ foran" class="ch-img" loading="lazy" src="img/h-kolonihaven-farve.jpg"/>
+<div class="ch-text"><div class="w">
+<div><div class="yrs" data-ek="t342">Søndage og sommer</div><h2 data-ek="t131">Vennelyst</h2></div>
+<p data-ek="t132">Kolonihaven var familiens landsted, lige uden for voldene.</p>
+</div></div>
+</header>
+<div class="w">
+<article class="stop" id="stop-5">
+<div class="n">5</div>
+<div>
+<h3 data-ek="t134">HF Vennelyst, have nr. 32</h3>
+<div class="meta"><span data-ek="mstop-5-1">Kløvermarksvej, Amager</span><a data-q="Haveforeningen Vennelyst, Kløvermarksvej, 2300 København S">Vis på kort</a></div>
+<div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="Familiens kolonihavehus i træ med sprossede vinduer, hæk, plæne og et ungt træ" loading="lazy" src="img/fam-kolonihaven.jpg"/><figcaption data-ek="t135">Familiefoto fra kolonihaven i Vennelyst.</figcaption></figure><figure><img alt="Dreng i badebukser løber jublende gennem vandsprederen på plænen, mens en pige ser på" loading="lazy" src="img/vennelyst-vandsprederen-1.jpg"/><figcaption data-ek="vl1">Gennem vandsprederen i kolonihaven.</figcaption></figure><figure><img alt="Dreng sidder på en skammel lige over vandsprederen, omgivet af vandsprøjt" loading="lazy" src="img/vennelyst-vandsprederen-2.jpg"/><figcaption data-ek="vl2">På skamlen over vandsprederen.</figcaption></figure><figure>
+<img alt="Kløvermarken med blomstrende græs og Christianshavns tårne i horisonten omkring 1950" loading="lazy" src="img/amager-fra-kloevermarken.jpg"/>
+<figcaption data-ek="t157">Udsigten fra Kløvermarken, ca. 1950.</figcaption>
+</figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
+<p class="fam" data-ek="t137">”HF Vennelyst nr. 32.”</p>
+<div class="body">
+<div class="txt">
+<div class="adr"><h4 data-ek="t138">Adressens historie</h4><dl>
+<dt data-ek="t139">Grundlagt</dt><dd data-ek="t140">1892, som den første kolonihaveforening i københavnsområdet</dd>
+<dt data-ek="t141">Navnet</dt><dd data-ek="t142">Efter restaurationen Vennelyst på Amagerbrogade, som haverne lå bag ved</dd>
+<dt data-ek="t143">Størrelse</dt><dd data-ek="t144">Omkring 300 små haver mellem Christianshavns Vold og Kløvermarksvej</dd>
+<dt data-ek="t145">Naboen</dt><dd data-ek="t146">Kløvermarken, der har været militær fælled, flyveplads, flygtningelejr og boldbaner</dd>
+</dl></div>
+<p data-ek="t147">I slutningen af 1800-tallet boede københavnerne tæt i små lejligheder i brokvartererne. Derfor blev der anlagt havekolonier i byens udkant, hvor arbejderfamilier kunne dyrke grøntsager til husholdningen og have et sted at være i fritiden. Vennelyst var den første. Den tog sit navn fra restaurationen Vennelyst, der lå ved Amagerbrogade, og haverne lå bag den, langs Kløvermarksvej.</p>
+<p data-ek="t148">I dag kommer der mange turister for at se de små og meget forskellige havehuse. Det mest kendte har en forgyldt kuppel med en halvmåne på toppen. Det blev bygget af bagermester Johan Peter Nielsen til en have ved Godthåbsvej og flyttet hertil i 1940’erne. Det stod her altså allerede, da du var barn.</p>
+</div>
+<div>
+</div>
+</div>
+</div>
+</article>
+</div></section>
+<!-- HUSUM -->
+<section class="chap" id="husum">
+<header class="chap-hero color" style="--pos:50% 60%;--kx:-2%;--ky:-1%">
+<img alt="Gul sporvogn på linje 5 ved Frederikssundsvej og Sonnerupvej i marts 1970 med en kvinde, der krydser gaden" class="ch-img" loading="lazy" src="img/sonnerupvej-linje5-1970.jpg"/>
+<div class="ch-text"><div class="w">
+<div><div class="yrs" data-ek="t343">Ca. 1959 </div><h2 data-ek="t158">Brønshøj</h2></div>
+<p data-ek="t159">Fra baggården på Østerbro til villavejen ude vestpå, hvor HP og Brønshøj og min mor ventede  :)</p>
+</div></div>
+</header>
+<div class="w">
+<div class="era read stock">
+<h3 data-ek="t161">Byen dengang</h3>
+<p data-ek="t162">Brønshøj er en af de ældste landsbyer omkring København. Den nævnes første gang i 1186 i et brev fra paven til Absalon, og Brønshøj Kirke er fra samme tid. Den er den eneste kirke fra romansk tid i København i dag. Landsbyen lå på byens højeste punkt, rundt om torvet, gadekæret og Rytterskolen fra 1723. I 1901 kom Brønshøj ind under Københavns Kommune, og markerne blev til villaveje. Der blev bygget mest fra 1910 til 1940, og mange af villaerne på Sonnerupvej er fra de år. Brønshøj Vandtårn kom til i 1928 til 1930 og blev kvarterets vartegn.</p>
+<p data-ek="t163">Da I flyttede hertil omkring 1959, var Brønshøj et villakvarter fuld af børnefamilier. Sporvognen på linje 5 kørte ad Frederikssundsvej forbi Brønshøj Torv, og Utterslev Mose lå lige nord for kvarteret.</p>
+</div>
+<article class="stop" id="stop-6">
+<div class="n">6</div>
+<div>
+<h3 data-ek="t164">Sonnerupvej 88</h3>
+<div class="meta"><span data-ek="mstop-6-1">Ca. 1959 til flytningen hjemmefra</span><a data-q="Sonnerupvej 88, 2700 Brønshøj">Vis på kort</a></div>
+<div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="En dreng i mørk sweater og shorts på trappen foran et gult pudset hus med sprosser og blyindfattet vindue" loading="lazy" src="img/fam-sonnerupvej.jpg"/><figcaption data-ek="t165">Familiefoto fra Sonnerupvej.</figcaption></figure><figure>
+<img alt="Luftfoto fra 1956 over Sonnerupvej og Frederikssundsvej" loading="lazy" src="img/sonnerupvej-luftfoto-1956.jpg"/>
+<figcaption data-ek="t190">Sonnerupvej fra luften, 1956.</figcaption>
+</figure><figure>
+<img alt="Gul sporvogn linje 11 holder ved Husum Torv med ventesal i rødt træ" loading="lazy" src="img/husum-torv-11.jpg"/>
+<figcaption data-ek="t191"><b>Husum Torv, 1954 til 58.</b> Linje 11 ved endestationen, med den røde ventesal og uret. Linjen blev nedlagt i 1958, lige før I flyttede hertil.</figcaption>
+</figure><figure>
+<img alt="Sporvogn linje 7 kører ind på Husum Torv mellem butikker" loading="lazy" src="img/husum-torv-7.jpg"/>
+<figcaption data-ek="t192"><b>Husum Torv, 1965 til 67.</b> Linje 7 med reklame for Zigeunerhallen og Prater. Bag den ses Handelsbanken, der havde haft filial i Husum siden 1935.</figcaption>
+</figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
+<p class="fam" data-ek="t167">Fra baggård til villavej. Her boede du, til du flyttede hjemmefra, og senere kom du tilbage til vejen.</p>
+<div class="body">
+<div class="txt">
+<div class="adr"><h4 data-ek="t168">Adressens historie</h4><dl>
+<dt data-ek="t169">Jorden</dt><dd data-ek="t170">Brønshøj landsbys gamle marker, udstykket til villagrunde efter indlemmelsen i København i 1901</dd>
+<dt data-ek="t171">Kvarteret</dt><dd data-ek="t172">Villaveje ved Frederikssundsvej og Brønshøj Torv, mest bygget fra 1910 til 1940</dd>
+<dt data-ek="t173">Huset</dt><dd data-ek="t174">Fritliggende villa bygget i 1927, med tegltag</dd>
+<dt data-ek="t175">Størrelse</dt><dd data-ek="t176">170 m² bolig på en grund på 575 m²</dd>
+<dt data-ek="t180">Naboer</dt><dd data-ek="t181">Brønshøj Vandtårn fra 1928 til 30 og Utterslev Mose med boldbanerne ved Rådvadsvej</dd>
+</dl></div>
+<p data-ek="t177">Sonnerupvej hører til Brønshøj, en af de ældste landsbyer omkring København. Da Brønshøj kom med i København i 1901, blev bøndernes marker solgt fra som villagrunde, og fra 1910 til 1940 voksede villavejene frem rundt om den gamle landsby. Nr. 88 blev bygget midt i de år, og året efter begyndte byggeriet af Brønshøj Vandtårn i nærheden.</p>
+<p data-ek="t178">Huset på Sonnerupvej 88 blev bygget i 1927. Det var over 30 år gammelt, da I flyttede ind. Flytningen fra en lejlighed på Østerbro til en villa i Brønshøj var typisk for tiden. I 1950’erne flyttede mange familier fra brokvartererne ud til forstæderne, hvor der var have, lys og luft, og en vej, hvor børnene kunne lege.</p>
+<p data-ek="t179">For enden af vejen kørte sporvognen på linje 5 ad Frederikssundsvej forbi Brønshøj Torv og ind mod byen. Mod nord lå Utterslev Mose, hvor Brønshøj Boldklub havde sine baner ved Rådvadsvej.</p>
+</div>
+<div>
+</div>
+</div>
+</div>
+</article>
+<article class="stop" id="stop-bk">
+<div class="n">BK</div>
+<div>
+<h3 data-ek="bk0">Brønshøj Boldklub</h3>
+<div class="meta"><span data-ek="bk1">Fra omkring 1960</span><span data-ek="bk2">Rådvadsvej i mosen og Tingbjerg</span></div>
+<div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="Mål med gult net foran tribunen på Tingbjerg Idrætspark" loading="lazy" src="img/tingbjerg-idraetspark.jpg"/><figcaption data-ek="bk3">Tingbjerg Idrætspark, klubbens hjemmebane i dag.</figcaption></figure><figure><img alt="Den overdækkede tribune med gule og sorte sæder på Tingbjerg Idrætspark" loading="lazy" src="img/tingbjerg-tribune.jpg"/><figcaption data-ek="bk4">Tribunen i Tingbjerg, 2005.</figcaption></figure><figure><img alt="Holdene hilser på hinanden på midten af banen i Tingbjerg i forårssol, set fra tribunen" loading="lazy" src="img/bk-tingbjerg-2019.jpg"/><figcaption data-ek="bk21">Kampstart i Tingbjerg, april 2019.</figcaption></figure><figure><img alt="To smilende på tribunen med kampprogrammet til Brønshøj mod IF Lyseng" loading="lazy" src="img/bk-kampprogram-2025.jpg" style="object-position:50% 75%"/><figcaption data-ek="bk22">Brønshøj mod IF Lyseng, 27. september 2025.</figcaption></figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
+<p class="fam" data-ek="bk5">Du spillede i Brønshøj Boldklub fra omkring 1960.</p>
+<div class="body one"><div class="txt read">
+<div class="adr"><h4 data-ek="bk6">Klubbens baner</h4><dl>
+<dt data-ek="bk7">Stiftet</dt><dd data-ek="bk8">15. maj 1919</dd>
+<dt data-ek="bk9">Første bane</dt><dd data-ek="bk10">På hjørnet af Husumvej, Slotsherrensvej og Tølløsevej. Spillerne klædte om i nogle kloakrør, som kommunen havde glemt.</dd>
+<dt data-ek="bk11">Fra 1932</dt><dd data-ek="bk12">En opfyldt mosegrund ved Rådvadsvej i Utterslev Mose, med et klubhus på 72 m² fra 1933. Det blev bygget om i 1955 og igen i 1964.</dd>
+<dt data-ek="bk13">Tingbjerg</dt><dd data-ek="bk14">Ungdomsholdene flyttede derud omkring 1972, seniorerne fulgte i 1977. Hjemmekampene blev spillet i Vanløse Idrætspark indtil 1990.</dd>
+<dt data-ek="bk15">Nyt klubhus</dt><dd data-ek="bk16">1998, i Tingbjerg</dd>
+</dl></div>
+<p data-ek="bk17">Omkring 1960 var Brønshøj midt i det, klubben selv kalder hvepsenes guldalder, fra 1945 til 1969. I 1961 vandt holdet 2. division, og fra 1962 til 1964 spillede Brønshøj for første gang i landets bedste række. Dengang lå banerne nede i mosen ved Rådvadsvej, på jord der var fyldt op i 1930’erne.</p>
+<p data-ek="bk18"><b>Kig efter:</b> græsarealet ved Rådvadsvej og Engsvinget i Utterslev Mose, og tribunen i Tingbjerg Idrætspark.</p>
+<p class="pencil" data-ek="bk19"><a class="link" href="https://kbhbilleder.dk/kbharkiv/219025" rel="noopener" target="_blank">Fodbold på græsarealet ved Rådvadsvej, september 1956, i Københavns billedarkiv</a></p>
+<p class="pencil" data-ek="bk20"><a class="link" href="https://kbhbilleder.dk/kbharkiv/196467" rel="noopener" target="_blank">Boldbanen ved Rådvadsvej i Københavns billedarkiv</a></p>
+</div></div>
+</div>
+</article>
+</div></section>
+<!-- EGNE -->
+<section class="chap" id="egne">
+<header class="chap-hero" style="--pos:50% 55%;--kx:2%;--ky:-2%">
+<video aria-hidden="true" autoplay="" class="ch-img ch-vid" loop="" muted="" playsinline="" poster="film/noerre-alle-poster.jpg" preload="metadata"><source src="film/noerre-alle-loop.mp4" type="video/mp4"/></video>
+<div class="ch-text"><div class="w">
+<div><div class="yrs" data-ek="t344">Jeres første lejlighed </div><h2 data-ek="t195">Nørre Allé</h2></div>
+<p data-ek="t196">Det var en tid, hvor København forandrede sig hurtigt. Sporvognene forsvandt, universitetet voksede, og nye centre og højhuse skød op.</p>
+</div></div>
+</header>
+<div class="w">
+<article class="stop" id="stop-8">
+<div class="n">7</div>
+<div>
+<h3 data-ek="t198">Nørre Allé</h3>
+<div class="meta"><span data-ek="mstop-8-1">Første lejlighed efter Husum</span><span data-ek="mstop-8-2">kør ca. 7 km fra Sonnerupvej</span><a data-q="Nørre Allé, 2200 København N">Vis på kort</a></div>
+<div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="Nørre Allé i dag med gule etageejendomme og unge træer langs vejen" loading="lazy" src="img/noerre-alle-i-dag.jpg"/><figcaption data-ek="t199">Nørre Allé i dag.</figcaption></figure><figure>
+<img alt="Udsigt i 1961 fra et tag ved Fredrik Bajers Plads over krydset ved Nørre Allé med byens tårne i horisonten" loading="lazy" src="img/fr-bajers-plads-1961.jpg"/>
+<figcaption data-ek="t221"><b>Fredrik Bajers Plads, 1961.</b> Krydset ved Nørre Allé set oppefra, få år før du flyttede ind på alléen.</figcaption>
+</figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
+<div class="body">
+<div class="txt">
+<div class="adr"><h4 data-ek="t201">Adressens historie</h4><dl>
+<dt data-ek="t202">Vejen</dt><dd data-ek="t203">Forbindelse fra Nørreport til Vibenshus siden 1600-tallet. Anlagt som allé fra midten af 1700-tallet.</dd>
+<dt data-ek="t204">Navnet</dt><dd data-ek="t205">Kendt fra 1810</dd>
+<dt data-ek="t206">Træerne</dt><dd data-ek="t207">Siges at være flyttet hertil fra Kongens Nytorv</dd>
+<dt data-ek="t208">Fællederne</dt><dd data-ek="t209">Alléen delte de åbne græsarealer i Nørre Fælled og Blegdamsfælleden</dd>
+</dl></div>
+<p data-ek="t210">Nørre Allé er en af byens ældste veje uden for voldene. Den var forbindelsesvej til fællederne, de store åbne græsarealer uden for byen. En af de første bygninger var skolen på Nørre Allé 7 fra 1857, over for Sankt Johannes Kirke. Den hed først Skolen på Blegdammen og senere Nørre Allés Skole, og i dag huser den Verdenskulturcentret. I 1878 kom Håndværkerforeningens boliger for ældre medlemmer, Alderstrøst.</p>
+<h5 data-ek="t211">Universitetet rykker ind</h5>
+<p data-ek="t212">På den anden side voksede Københavns Universitet. Fra slutningen af 1930’erne flyttede naturvidenskaberne ud på Nørre Fælled til en campus, som arkitekten Kaj Gottlob planlagde efter amerikansk forbillede. H.C. Ørsted Institutet langs Nørre Allé blev bygget i 1955 til 62, og Zoologisk Centralinstitut i 1961 til 66. I 1970 begyndte byggeriet af det store Panum Institut på det gamle Blegdamshospitals grund, og det stod først færdigt i 1986. Når du boede her, lå du altså tæt på en byggeplads, der varede i 16 år.</p>
+<p data-ek="t220">I de år forsvandt sporvognene fra byen. Den sidste linje blev nedlagt 22. april 1972, og fra da af kørte København med bus.</p>
+</div>
+<div>
+</div>
+</div>
+</div>
+</article>
+<article class="stop" id="stop-9">
+<div class="n">8</div>
+<div>
+<h3 data-ek="t223">Sonnerupvej 91A</h3>
+<div class="meta"><span data-ek="mstop-9-1">Tilbage til Brønshøj</span><span data-ek="mstop-9-2">kør ca. 6,5 km</span><a data-q="Sonnerupvej 91A, 2700 Brønshøj">Vis på kort</a></div>
+<div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="Gul sporvogn på linje 7 ved Frederikssundsvej og Sonnerupvej i marts 1970" loading="lazy" src="img/sonnerupvej-linje7-1970.jpg"/><figcaption data-ek="t224">For enden af Sonnerupvej, 14. marts 1970.</figcaption></figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
+<p class="fam" data-ek="t226">Efter Nørre Allé gik turen tilbage til Brønshøj igen, til genboen, skråt over for farmor og farfar på nr. 88.</p>
+<div class="body one"><div class="txt read">
+<div class="adr"><h4 data-ek="t227">Adressens historie</h4><dl>
+<dt data-ek="t228">I dag</dt><dd data-ek="t229">To huse på adressen: 91A og 91B</dd>
+<dt data-ek="t230">91A</dt><dd data-ek="t231">Villa bygget i 1934, 140 m² med fem værelser</dd>
+<dt data-ek="t232">91B</dt><dd data-ek="t233">Bygget i 1974, 121 m²</dd>
+<dt data-ek="t234">Jorden</dt><dd data-ek="t235">Samme udstykning som nr. 88: en af Husums gamle gårde, solgt fra som parceller efter 1901</dd>
+</dl></div>
+<p data-ek="t236">Der var ikke meget plads på 1. sal i nr 91 ... var det mon her i lejede skjul med Fine på 20 km2?</p>
+<p data-ek="t237">Nr 91 er fra 1934, syv år yngre end nr. 88, og det kan man se på husene. Midt i 1930’erne begyndte funktionalismen at påvirke villaerne. Pynten blev nedtonet, og husene blev bygget ud fra, hvordan de skulle bruges i hverdagen. Mange 1930’er-villaer blander den nye, enkle stil med dansk håndværkstradition, ofte med gule mursten og rødt tegltag.</p>
+<p data-ek="t238"><b>Kig efter:</b> forskellen på 88 fra 1927 og 91 fra 1934 og på det nyere hus 91B fra 1974. Tre årtier af danske villaer står på få meters afstand.</p>
+</div></div>
+</div>
+</article>
+<article class="stop" id="stop-10">
+<div class="n">9</div>
+<div>
+<h3 data-ek="t239">Sankt Nikolaj Vej</h3>
+<div class="meta"><span data-ek="mstop-10-1">Sidste adresse før huset</span><span data-ek="mstop-10-2">Frederiksberg</span><span data-ek="mstop-10-3">kør ca. 6 km</span><a data-q="Sankt Nikolaj Vej, 1953 Frederiksberg C">Vis på kort</a></div>
+<div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="Sankt Nikolaj Vej i dag med etageejendomme i gule og røde mursten" loading="lazy" src="img/sankt-nikolaj-vej-i-dag.jpg"/><figcaption data-ek="t240">Sankt Nikolaj Vej i dag.</figcaption></figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
+<p class="fam" data-ek="t241">Her boede de vist et par år, men flyttekasserne blev aldrig rigtig pakket ud. Husnummeret mangler også her.</p>
+<div class="body">
+<div class="txt">
+<div class="adr"><h4 data-ek="t242">Adressens historie</h4><dl>
+<dt data-ek="t243">Vejen</dt><dd data-ek="t244">Kendt fra 1870, og navnet står i vejviseren fra 1871</dd>
+<dt data-ek="t245">Oprindeligt</dt><dd data-ek="t246">En blind sidevej til Falkoner Allé med villaer</dd>
+<dt data-ek="t247">Navnet</dt><dd data-ek="t248">Efter Sankt Nikolaj, helgen for søfolk, børn og bagere. Måske hed en af villaerne sådan, men det er aldrig opklaret.</dd>
+<dt data-ek="t249">Forlænget</dt><dd data-ek="t250">1935 til 36, til den nuværende længde</dd>
+<dt data-ek="t251">Virksomheder</dt><dd data-ek="t252">Søren Wistoft &amp; Co.'s fabrikker i nr. 4 til 6, og Holm og Larsens møbeludstilling i nr. 8 fra 1935</dd>
+</dl></div>
+<p data-ek="t253">Nu er I på Frederiksberg, som er sin egen kommune midt inde i København. Frederiksberg var en landsby langs Allégade frem til omkring 1850 og voksede derefter hurtigt til en storby.</p>
+<p data-ek="t254">Sankt Nikolaj Vej begyndte som en lille blind vej med villaer ud fra Falkoner Allé. I mange år endte den ved Landbohøjskolens forsøgsmarker. Først da jernbanen til Frederiksberg Station blev lagt om i 1900-tallet, kunne vejen føres igennem. De oprindelige villaer er for længst væk, og i dag ligger der etageejendomme. I nr. 4 til 6 lå Søren Wistoft &amp; Co.'s fabrikker, grundlagt 1896, der lavede automater, vægte og pålægsmaskiner.</p>
+<h5 data-ek="t255">Falkoner Allé i 1970’erne</h5>
+<p data-ek="t256">Falkoner Allé var Frederiksbergs hovedgade. I 1958 blev Falkoner Centret bygget på hjørnet af Howitzvej, hvor rådhuset havde ligget, med hotellet 3 Falke og en sal med plads til over 2.100 mennesker. Salen kunne bruges til kongresser, teater og biograf, og den var et af byens store samlingssteder, mens du boede her.</p>
+<p data-ek="t266">Herfra gik turen ud til Onsbjerg Allé omkring 1975.</p>
+</div>
+<div>
+</div>
+</div>
+</div>
+</article>
+</div></section>
+<!-- HJEM -->
+<section class="chap" id="hjem">
+<header class="chap-hero" style="--pos:50% 55%;--kx:-2%;--ky:-3%">
+<img alt="Haven på Onsbjerg Allé set fra terrassen med havebord, buske og græsplæne" class="ch-img" loading="lazy" src="img/oa-09.jpg"/>
+<div class="ch-text"><div class="w">
+<div><div class="yrs" data-ek="t345">Ca. 1975 til i dag</div><h2 data-ek="t267">Hjem</h2></div>
+<p data-ek="t268">Kør tilbage til Onsbjerg Allé (ca. 8,5 km). Ringen er sluttet.</p>
+</div></div>
+</header>
+<div class="w">
+<article class="stop home" id="stop-11">
+<div class="n">S</div>
+<div>
+<h3 data-ek="t270">Onsbjerg Allé 37</h3>
+<div class="meta"><span data-ek="mstop-11-1">Hjem igen, ca. 8,5 km</span><a data-q="Onsbjerg Allé 37, 2860 Søborg">Vis på kort</a></div>
+<div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="Luftfoto af Onsbjerg Allé med nr. 37 markeret, et hus med rødt tegltag og lang have bagved" loading="lazy" src="img/onsbjerg-alle-luftfoto.jpg"/><figcaption data-ek="oa1">Onsbjerg Allé 37 fra luften i dag, markeret med den røde nål.</figcaption></figure><figure><img alt="Luftfoto over Mørkhøj i 1957" loading="lazy" src="img/moerkhoej-luftfoto-1957-kb.jpg"/><figcaption data-ek="t271">Mørkhøj fra luften, 1957.</figcaption></figure><figure><img alt="Smilende pige med påklistrede bryn, og morfar i haven bagved" loading="lazy" src="img/oa-02.jpg"/><figcaption data-ek="oa2">I haven, 2017.</figcaption></figure><figure><img alt="To unge i sofaen med en stor dåse Quality Street" loading="lazy" src="img/oa-03.jpg"/><figcaption data-ek="oa3">Quality Street i sofaen, 2019.</figcaption></figure><figure><img alt="Bord i solen med pandekager, jordbær, hindbær og vindruer set oppefra" loading="lazy" src="img/oa-04.jpg"/><figcaption data-ek="oa4">Pandekager på terrassen, 2020.</figcaption></figure><figure><img alt="To piger i et grønt badehåndklæde på terrassen" loading="lazy" src="img/oa-05.jpg"/><figcaption data-ek="oa5">Efter badet, sommer 2020.</figcaption></figure><figure><img alt="Pige der laver vaniljekranse ved spisebordet en vinteraften" loading="lazy" src="img/oa-06.jpg"/><figcaption data-ek="oa6">Vaniljekranse, november 2020.</figcaption></figure><figure><img alt="Pige i grøn skjortekjole på terrassen med haven og den røde ahorn bagved" loading="lazy" src="img/oa-07.jpg"/><figcaption data-ek="oa7">På terrassen, juli 2021.</figcaption></figure><figure><img alt="Spisebordet dækket op med rejer, brød og artiskokker" loading="lazy" src="img/oa-08.jpg"/><figcaption data-ek="oa8">Dækket bord i stuen, oktober 2021.</figcaption></figure><figure><img alt="To kvinder i havestole under den røde ahorn" loading="lazy" src="img/oa-01.jpg"/><figcaption data-ek="oa9">Under ahornen, 2026.</figcaption></figure><figure><video controls="" playsinline="" poster="film/onsbjerg-regn-poster.jpg" preload="none" src="film/onsbjerg-regn.mp4" style="display:block;width:100%;height:clamp(15rem,56vw,34rem);object-fit:contain;background:var(--color-paper-2)"></video><figcaption data-ek="oa10">Regndans på terrassen, juli 2025.</figcaption></figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
+<div class="body one"><div class="txt read">
+<div class="adr"><h4 data-ek="t273">Adressens historie</h4><dl>
+<dt data-ek="t274">Vejnavnet</dt><dd data-ek="t275">Godkendt i oktober 1931, efter landsbyen Onsbjerg nord for Tranebjerg på Samsø. ”Ons” betyder Odins, og ”bjerg” betyder bakke.</dd>
+<dt data-ek="t276">Kvarteret</dt><dd data-ek="t277">Den ulige side hører til Lillegårdens Villaby. Arkitekt J.L. Meulengracht købte jorden i 1929.</dd>
+<dt data-ek="t278">Huset</dt><dd data-ek="t279">Villa bygget i 1952, i mursten med tegltag</dd>
+<dt data-ek="t280">Ombygget</dt><dd data-ek="t281">1976, lige efter at I flyttede ind</dd>
+</dl></div>
+<p data-ek="t282">Mørkhøj var engang en landsby omkring gadekæret ved Mørkhøjgård. Den kan spores tilbage til middelalderen, og i 1682 bestod den af ni gårde og ni huse. Mørkhøjgaard blev fredet i 1950. Gårdene blev udstykket mellem 1930 og 1950, og næsten alt i området er bygget efter 1930.</p>
+<p data-ek="t283">Onsbjerg Allé hører til Lillegårdens Villaby. Arkitekt J.L. Meulengracht købte jorden i 1929 og planlagde Lillegårds Allé, Onsbjerg Allé, Ilbjerg Allé og Stavnsbjerg Allé. Husene blev bygget af ejerne selv efter hans typetegninger, og flere stod færdige i 1930. Meulengracht ville faktisk have kaldt vejen Glyngøre Allé, men det fik han nej til. Mange af vejene i Mørkhøj er opkaldt efter danske landsbyer, for eksempel Rybjerg Allé, Roslev Allé, Ottingvej og Nissumvej.</p>
+</div></div>
+</div>
+</article>
+</div></section>
+<style>
+.tl { padding-block: var(--space-3xl); margin-top: var(--space-2xl); background: var(--color-paper-2); border-top: var(--rule-head) solid var(--color-ink); }
+.tl h2 { margin-bottom: var(--space-md); }
+.tl > .w > p { color: var(--color-muted); margin-bottom: var(--space-2xl); }
+.tl ol { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-ink); max-width: 880px; }
+.tl li { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: var(--space-lg); padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); }
+.tl li b { font: var(--serif-small) var(--text-lg)/1.3 var(--font-display); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.tl li.me { color: var(--color-ink); }
+.tl li.me b { color: var(--color-accent); }
+.credits { padding-block: var(--space-3xl) var(--space-2xl); font-size: var(--text-sm); color: var(--color-muted); }
+.credits h2 { font-size: var(--text-2xl); margin-bottom: var(--space-lg); }
+.credits ul { list-style: none; padding: 0; margin: 0 0 var(--space-xl); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0 var(--space-xl); }
+.credits li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); }
+.credits li b { display: block; font-weight: 400; color: var(--color-ink); }
+.credits p { max-width: 72ch; }
+.colophon { padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); font: italic var(--serif-small) var(--text-lg)/1.4 var(--font-display); color: var(--color-ink-2); }
+</style>
+<section class="tl" id="tid"><div class="w">
+<h2 data-ek="t295">Sjove datoer</h2>
+<ol>
+<li data-ek="t297"><b>1924</b>Den første sporvogn på linje 5 kører til Husum, 1. oktober.</li>
+<li data-ek="t298"><b>1930</b>Mariegade bliver til Thomas Laubs Gade.</li>
+<li data-ek="t299"><b>1943</b>Agersøgade skifter navn til Masnedøgade.</li>
+<li data-ek="t300"><b>1949</b>S-togene når Husum.</li>
+<li class="me" data-ek="t301"><b>1950</b>Født. Hjemmet er Thomas Laubs Gade 10 på Østerbro.</li>
+<li data-ek="e1"><b>1951–56</b>Bellahøj-højhusene skyder op, Danmarks første rigtige højhuse.</li>
+<li data-ek="t303"><b>1952</b>Huset på Onsbjerg Allé 37 bliver bygget.</li>
+<li data-ek="e2"><b>1953</b>Danmark får en ny grundlov, og kvinder kan nu arve tronen, 5. juni.</li>
+<li data-ek="t304"><b>1958</b>Linje 11 til Husum Torv bliver nedlagt.</li>
+<li data-ek="e3"><b>1958–71</b>Tingbjerg bliver bygget lige nord for Utterslev Mose.</li>
+<li data-ek="t305"><b>1960</b>Husumvold Kirke bliver indviet.</li>
+<li data-ek="e4"><b>1961</b>Jurij Gagarin bliver det første menneske i rummet, 12. april.</li>
+<li data-ek="t306"><b>1961</b>Mørkhøj Kirke bliver indviet.</li>
+<li data-ek="e5"><b>1961</b>Berlinmuren bliver bygget, 13. august.</li>
+<li data-ek="e6"><b>1962</b>Strøget bliver Københavns første gågade, 17. november.</li>
+<li data-ek="t308"><b>1964</b>DR åbner sit første tv-studie i TV-Byen i Mørkhøj.</li>
+<li data-ek="e8"><b>1969</b>Mennesket lander på Månen. I Danmark er det natten til 21. juli.</li>
+<li data-ek="t310"><b>1970</b>Byggeriet af Panum Instituttet ved Nørre Allé begynder.</li>
+<li data-ek="t312"><b>1972</b>Den sidste sporvogn kører i København, 22. april. Hertz' skofabrik ved Masnedøgade lukker.</li>
+<li data-ek="e9"><b>1973–74</b>Oliekrisen giver bilfri søndage fra november til februar.</li>
+<li data-ek="e10"><b>1975</b>Vietnamkrigen slutter, 30. april.</li>
+<li data-ek="t316"><b>1976</b>Huset på Onsbjerg Allé bliver ombygget.</li>
+</ol>
+</div></section>
+<section class="gaden-sec" id="gaden"><div class="wrap">
+<figure class="street stock">
+<div id="stage" tabindex="0"></div>
+<div class="hbox" hidden="" id="hbox">
+<button aria-label="Luk" class="hbox-x" id="hb-x" type="button">×</button>
+<b id="hb-name"></b>
+<span id="hb-yrs"></span>
+<p id="hb-fact"></p>
+<a class="link" href="#stop-1" id="hb-go">Læs mere</a>
+</div>
+<ol class="homes">
+<li data-ek="t3"><a href="#stop-1">Thomas Laubs Gade</a></li><li data-ek="t3b"><a href="#stop-5">Kolonihaven</a></li><li data-ek="t4"><a href="#stop-6">Sonnerupvej 88</a></li><li data-ek="t5"><a href="#stop-8">Nørre Allé</a></li><li data-ek="t6"><a href="#stop-9">Sonnerupvej 91A</a></li><li data-ek="t7"><a href="#stop-10">Sankt Nikolaj Vej</a></li><li data-ek="t8"><a href="#stop-11">Onsbjerg Allé</a></li>
+</ol>
+</figure>
+</div></section>
+<section class="styles" id="husene"><div class="w">
+<h2 data-ek="t13">Sådan læser du husene</h2>
+<p class="lede" data-ek="t14">På turen kommer vi forbi huse fra hundrede år af dansk byggeri. Hver tid har sit eget udtryk, og når man kender kendetegnene, kan man ofte se et hus' alder fra fortovet.</p>
+<div class="tickrow"><div></div><div class="ticks"><span style="left:17.4%">1900</span><span style="left:39.1%">1925</span><span style="left:60.9%">1950</span><span style="left:82.6%">1975</span></div><div></div></div>
+<div class="sr"><div class="sn" data-ek="t334"><b>Historicisme</b><span>Pynt lånt fra mange ældre stilarter, rige facader</span></div><div class="track"><i style="left:0.0%;width:26.1%"></i><em style="left:60.9%;width:21.7%"></em></div><div class="se">Thomas Laubs Gade 10</div></div><div class="sr"><div class="sn" data-ek="t335"><b>Bedre Byggeskik</b><span>Danske materialer, gode proportioner, ingen unødig pynt</span></div><div class="track"><i style="left:30.4%;width:21.7%"></i><em style="left:60.9%;width:21.7%"></em></div><div class="se">Sonnerupvej 88, Reersøgade</div></div><div class="sr"><div class="sn" data-ek="t336"><b>Nyklassicisme</b><span>Rolige facader, sprossede vinduer, åbne grønne gårde</span></div><div class="track"><i style="left:33.0%;width:12.2%"></i><em style="left:60.9%;width:21.7%"></em></div><div class="se">Otto Mallings Gade, Reersøgade</div></div><div class="sr"><div class="sn" data-ek="t337"><b>Funktionalisme</b><span>Form efter funktion, ingen pynt, altaner og store vinduer</span></div><div class="track"><i style="left:43.5%;width:26.1%"></i><em style="left:60.9%;width:21.7%"></em></div><div class="se">Sankt Nikolaj Vej</div></div><div class="sr"><div class="sn" data-ek="t338"><b>1950’er-villaen</b><span>Mursten, tegltag og hvidmalede vinduer</span></div><div class="track"><i style="left:57.4%;width:12.2%"></i><em style="left:60.9%;width:21.7%"></em></div><div class="se">Onsbjerg Allé 37</div></div><div class="sr"><div class="sn" data-ek="t339"><b>Senmodernisme</b><span>Blokke, beton, flade tage, gentagne elementer</span></div><div class="track"><i style="left:67.8%;width:19.1%"></i><em style="left:60.9%;width:21.7%"></em></div><div class="se">Jagtvej ved Reersøgade, Panum ved Nørre Allé</div></div><div class="sr"><div class="sn" data-ek="t340"><b>Postmodernisme</b><span>Farver, buer og lån fra alle stilarter</span></div><div class="track"><i style="left:87.0%;width:13.0%"></i><em style="left:60.9%;width:21.7%"></em></div><div class="se">Garvergården i Masnedøgade</div></div>
+<p class="leg" data-ek="t15"><i></i>De år, du boede på adresserne, ca. 1950 til 1975</p>
+</div></section>
+<section class="credits" id="fotos"><div class="w">
+<h2 data-ek="t317">Fotos og kilder</h2>
+<ul>
+<li data-ek="t319"><b>Thomas Laubs Gade i dag</b><span>Leif Jørgensen, Wikimedia Commons, CC BY-SA 4.0</span></li>
+<li data-ek="t320"><b>Reersøgade og hjørnet af Tåsingegade, 1923</b><span>Peter Elfelt, Københavns Museum, fri af ophavsret</span></li>
+<li data-ek="t321"><b>Jagtvej ved Reersøgade, juni 1968</b><span>Kurt Rasmussen, Wikimedia Commons (kreditering påkrævet)</span></li>
+<li data-ek="t322"><b>Udsigt fra Masnedøgade, ca. 1907</b><span>ukendt fotograf, Københavns Museum</span></li>
+<li data-ek="t323"><b>En have i H/F Vennelyst, ca. 1915 til 25</b><span>ukendt fotograf, Københavns Museum</span></li>
+<li data-ek="t324"><b>Udsigt fra Kløvermarken, ca. 1950</b><span>Mogens Falk-Sørensen, Københavns Stadsarkiv, CC BY</span></li>
+<li data-ek="t325"><b>Frederikssundsvej ved Sonnerupvej, 14.3.1970 (to fotos)</b><span>Kurt Rasmussen, Wikimedia Commons (kreditering påkrævet)</span></li>
+<li data-ek="t326"><b>Sonnerupvej og Frederikssundsvej fra luften, 1956</b><span>Sylvest Jensen Luftfoto, Det Kgl. Bibliotek, Danmark set fra luften, CC BY-NC-ND</span></li>
+<li data-ek="t327"><b>Linje 11 ved Husum Torv, 1954 til 58</b><span>ukendt fotograf, public domain, Wikimedia Commons</span></li>
+<li data-ek="t328"><b>Linje 7 ved Husum Torv, 1965 til 67</b><span>ukendt fotograf, public domain, Wikimedia Commons</span></li>
+<li data-ek="t329"><b>Nørre Allé, 1953</b><span>Mogens Falk-Sørensen, Københavns Stadsarkiv, CC BY</span></li>
+<li data-ek="t330"><b>Fredrik Bajers Plads, 1961</b><span>Mogens Falk-Sørensen, Københavns Stadsarkiv, CC BY</span></li>
+<li data-ek="t331"><b>Sankt Nikolaj Vej i dag</b><span>Leif Jørgensen, Wikimedia Commons, CC BY-SA 4.0</span></li>
+<li data-ek="t332"><b>Mørkhøj fra luften, 1957</b><span>Nowico, Det Kgl. Bibliotek, Danmark set fra luften, CC BY-NC-ND</span></li>
+</ul>
+<p data-ek="t333">Kortet er tegnet ud fra OpenStreetMap-data (© OpenStreetMap-bidragydere). Ruten er beregnet med OSRM, og afstande og tider er omtrentlige. Fotos fra Københavns Museum og Københavns Stadsarkiv er fundet via kbhbilleder.dk, luftfotos fra 1956 og 1957 via Det Kgl. Biblioteks Danmark set fra luften, og farvefotos fra Wikimedia Commons. Tekster bygger på Kend København (hovedstadshistorie.dk), som også har leveret de ældre fotos fra Københavns Museum, Stadsarkivet og Det Kgl. Bibliotek, BBR-oplysninger via DinGeo, Bolius' hustypeguides, Københavns Kommunes kulturmiljøbeskrivelser, lex.dk om dansk boligbyggeri, Gladsaxe Byarkivs vejnavneregister og vandretur om Mørkhøj, Frederiksbergs vejnavnebog fra 1973, Asger Fogs ”Husum til landsbyen der forsvandt” (1993), Wikipedia (Husum, Københavns sporveje og Husum station), Københavns Kommune, lex.dk, FOF og Danmarks Arkiv. Citaterne er fra din søsters erindringer.</p>
+</div></section>
+<footer class="colophon"><div class="w">God tur, og glædelig jul.</div></footer>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const S=[
+ {id:0,k:"home",n:"S",t:"Onsbjerg Allé 37",a:"Onsbjerg Allé 37, 2860 Søborg",ll:[55.72152,12.46527]},
+ {id:1,n:1,t:"Thomas Laubs Gade 10",a:"Thomas Laubs Gade 10, 2100 København Ø",ll:[55.713894,12.572182]},
+ {id:2,n:2,t:"Otto Mallings Gade",a:"Otto Mallings Gade, 2100 København Ø",ll:[55.7122845,12.5681005]},
+ {id:3,n:3,t:"Reersøgade",a:"Reersøgade, 2100 København Ø",ll:[55.7105786,12.5749347]},
+ {id:4,n:4,t:"Masnedøgade",a:"Masnedøgade, 2100 København Ø",ll:[55.7110,12.5726]},
+ {id:5,n:5,t:"HF Vennelyst",a:"Haveforeningen Vennelyst, Kløvermarksvej, 2300 København S",ll:[55.669866,12.602267]},
+ {id:6,n:6,t:"Sonnerupvej 88",a:"Sonnerupvej 88, 2700 Brønshøj",ll:[55.707937,12.482695]},
+ {id:8,n:7,t:"Nørre Allé",a:"Nørre Allé, 2200 København N",ll:[55.6934,12.5608]},
+ {id:9,n:8,t:"Sonnerupvej 91A",a:"Sonnerupvej 91A, 2700 Brønshøj",ll:[55.707827,12.481696]},
+ {id:10,n:9,t:"Sankt Nikolaj Vej",a:"Sankt Nikolaj Vej, 1953 Frederiksberg C",ll:[55.6827719,12.5375683]}
+];
+document.querySelectorAll("a[data-q]").forEach(a=>{a.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(a.dataset.q)});
+const dir=(o,d,w)=>"https://www.google.com/maps/dir/?api=1&travelmode=driving&origin="+encodeURIComponent(o)+"&destination="+encodeURIComponent(d)+"&waypoints="+encodeURIComponent(w.join("|"));
+const BG={"c":[[5914,6774,5936,6789],[5804,6723,5874,6753],[6046,6840,6067,6835,6094,6839],[5836,6723,5794,6698],[6013,6765,6021,6749,6038,6748,6073,6777,6006,6794,5995,6780],[5652,6644,5629,6633,5636,6628,5657,6641],[5985,6806,6006,6800,6016,6811,5994,6817],[5825,6765,5798,6775,5760,6758],[5920,6764,5942,6748,5984,6777,5966,6784],[6002,6827,5995,6818],[6010,7010,6013,7040,5997,7028,5988,6958,6001,6954],[5831,7218,5897,7258,5888,7264,5872,7258,5780,7248,5778,7253,5840,7262,5833,7268,5845,7270,5831,7282,5810,7274,5841,7288,5819,7291,5821,7316,5806,7316,5805,7322,5821,7322,5825,7315,5842,7395,5887,7447,5899,7487,5917,7502],[6478,6463,6485,6479,6465,6480,6423,6507,6352,6612,6349,6648,6327,6637,6323,6647,6306,6645,6344,6653,6349,6649,6316,6686,6322,6696,6308,6706,6256,6702,6327,6709],[5873,6758,5914,6774],[5778,6706,5801,6721],[5917,6763,5895,6755,5901,6746,5891,6753,5839,6726],[5965,6789,5994,6779],[5936,6789,5879,6805,5940,6791],[5940,6791,5970,6827,5963,6829,5948,6811,5939,6814,5970,6851],[5608,6605,5611,6597,5629,6604,5642,6601,5639,6609,5647,6606,5665,6633,5608,6605],[5661,6585,5636,6552,5646,6549,5635,6551,5542,6437,5542,6424,5526,6427,5519,6422,5540,6414,5513,6412],[5794,6698,5683,6613,5681,6597,5672,6599,5661,6585],[5966,6784,5957,6780,5965,6774,5953,6778,5920,6764],[6014,6841,6010,6836,6024,6830,6008,6834,6003,6828],[6001,6954,6010,7010],[6042,6837,6007,6796,6066,6782,6059,6784,6072,6789,6079,6829,6065,6835,6058,6828,6056,6836,6042,6837],[6135,6886,6193,6891,6202,6885,6196,6898,6223,6902,6222,6887,6228,6898,6252,6900,6249,6912,6264,6909,6281,6921,6310,6924,6324,6936,6350,6940,6363,6962,6388,6973,6387,7002,6422,7001,6427,7011,6444,7012,6451,7026,6426,7016,6424,7023,6471,7048,6455,7067,6457,7083,6464,7086,6470,7076,6479,7084,6461,7104,6463,7124,6411,7137,6261,7117,6160,7091,6201,7061,6214,7028,6197,7000,6156,6979],[5994,6817,5985,6806],[5978,6801,5965,6789],[5995,6818,6017,6812,6024,6820,6002,6827],[6056,6891,6039,6888,6058,6886,6058,6855,6046,6840],[6108,6892,6102,6880,6083,6872,6095,6840],[5756,6757,5797,6777,5827,6766],[6156,6979,6092,6972,6132,6962,6127,6953,6104,6957,6082,6973,6077,6955,6100,6951,6095,6941,6076,6945,6071,6926,6113,6917,6070,6924,6067,6911,6104,6904,6101,6899,6067,6905,6064,6900],[6004,6911,5989,6919,6006,6940,5982,6937,5998,6949,6006,6942,6001,6953],[5970,6851,6004,6911],[5879,7272,5885,7268,5863,7286,5836,7284,5863,7265,5879,7272],[6023,7247,6003,7205,6048,7196,6040,7183,5956,7197,5946,7180],[6313,7185,6398,7224,6324,7251,6269,7251,6217,7241,6160,7205],[6146,7020,6147,7037,6117,7038,6126,7028,6124,7034,6141,7035,6142,7024,6128,7025,6138,7016,6146,7020],[5995,6780,6001,6795,5978,6801],[5994,6779,6011,6766],[6011,6766,5990,6775,5875,6704,5836,6723],[6095,6840,6078,6892,6056,6891],[6094,6839,6096,6801,6076,6770,6032,6745,6018,6748,6013,6765],[5839,6726,5876,6707,5940,6746,5917,6763],[6001,6953,5976,6957,5984,6987,5975,6990,5964,6958,5950,6959,5962,7013,5978,7026,5952,7014,5947,7028,5978,7035,6003,7053,5970,7039,5994,7053,5966,7051,5965,7038,5963,7050,5951,7049,5950,7037,5948,7049,5926,7047,5920,7060,5990,7064,5990,7083,5951,7090,5958,7100,6057,7077,6033,7098,5955,7114,5963,7125,5970,7119,5995,7114,5998,7119,6108,7093,6157,7119,6060,7140,6063,7145,6177,7122,6313,7185],[5992,7069,6029,7065,5995,7078,5992,7069],[6003,6828,6025,6822,6036,6834,6014,6841],[6327,6709,6340,6702,6366,6702,6387,6681,6369,6668,6409,6671,6388,6682,6403,6701,6427,6695,6435,6699,6418,6671,6449,6706,6445,6700,6365,6704,6413,6706,6417,6714,6447,6719,6457,6709,6448,6720,6482,6752,6447,6792,6404,6791,6395,6765,6363,6770,6346,6757,6330,6757,6351,6778,6343,6794,6352,6795,6355,6787,6355,6797,6397,6804,6356,6850,6267,6817,6258,6826,6263,6814,6249,6805,6305,6740,6335,6720,6323,6712],[6323,6712,6305,6710,6286,6721,6263,6747,6270,6749,6261,6750,6216,6801,6208,6795,6202,6801,6215,6802,6208,6810,6244,6834,6255,6824,6249,6838,6360,6878,6329,6905,6281,6889,6261,6898,6262,6882,6248,6887,6223,6878,6217,6884,6218,6877,6201,6872,6199,6878,6181,6867,6137,6871,6135,6886],[5801,6721,5756,6757],[5760,6758,5804,6723],[6064,6900,6108,6892],[5827,6766,5873,6758],[5873,6753,5825,6765],[5616,6582,5629,6575,5638,6582,5616,6582],[5488,6420,5489,6431,5511,6437,5486,6445,5476,6436,5446,6452,5454,6467,5434,6493,5411,6502,5433,6499,5442,6507,5432,6513,5444,6509,5451,6515,5472,6513,5481,6507,5469,6496,5517,6478,5540,6507,5565,6500,5584,6522,5532,6535,5515,6521,5509,6523,5526,6538,5489,6546,5505,6554,5524,6544,5529,6568,5533,6552,5565,6544,5551,6547,5546,6539,5564,6535,5604,6568,5582,6593,5598,6595,5640,6623,5626,6633,5652,6644],[5614,6566,5629,6573,5614,6577,5614,6566],[5609,6574,5614,6582,5597,6579,5601,6570,5609,6574],[5627,6587,5637,6584,5643,6591,5615,6593,5617,6585,5627,6587],[5610,6582,5614,6587,5603,6589,5612,6592,5592,6590,5596,6580,5610,6582],[6160,7205,6024,7257,6022,7249],[6022,7249,6065,7238,6060,7231,6019,7239,6023,7247],[5603,6552,5619,6562,5606,6567,5594,6558,5603,6552],[5532,6551,5527,6544,5543,6540,5549,6547,5532,6551],[5582,6548,5598,6543,5601,6549,5588,6553,5582,6548],[5960,7098,5957,7092,5977,7088,5981,7094,5960,7098],[5657,6641,5778,6706],[5923,7179,5926,7184,5912,7188,5842,7173,5835,7196,5855,7199,5842,7198,5831,7218],[5931,7174,5940,7173,5901,7125,5927,7104,5917,7100,5912,7108,5902,7106,5905,7097,5884,7124,5898,7147,5869,7144,5856,7166,5923,7174]],"w":[[5922,6935,5920,6929,5909,6928,5912,6923,5889,6914,5913,6905,5910,6899,5920,6898,5923,6886,5907,6904,5887,6915,5922,6935],[5976,7144,5990,7162,6013,7158,6010,7145,6022,7157,6056,7146,6052,7141,6029,7146,6020,7136,6007,7142,5976,7144],[5645,6863,5606,6816,5581,6825,5622,6868,5645,6863],[6045,6715,6003,6696,5965,6693,6002,6698,6097,6742,6114,6764,6125,6767,6131,6793,6141,6799,6135,6804,6142,6829,6133,6834,6144,6829,6138,6805,6145,6798,6133,6791,6129,6766,6116,6762,6096,6738,6045,6715],[5913,6632,5895,6567,5913,6632],[5851,6563,5828,6572,5881,6585,5838,6599,5884,6608,5856,6616,5856,6636,5862,6633,5858,6616,5889,6608,5843,6598,5886,6585,5832,6570,5879,6555,5848,6547,5884,6541,5870,6531,5880,6540,5843,6547,5876,6555,5851,6563],[4872,7152,4761,7184,4698,7166,4761,7182,4872,7152],[4645,7141,4610,7109,4561,7080,4645,7141],[4508,7018,4528,7036,4533,7055,4532,7039,4508,7018],[4402,6933,4460,6977,4386,6919,4402,6933],[4503,7015,4460,6978,4503,7015],[6039,6890,6017,6890,5997,6852,6046,6840,6058,6855,6058,6864,6052,6864,6058,6886,6039,6886,6039,6890],[5990,7064,5920,7060,5926,7047,5994,7054,5990,7064],[5997,7028,5978,7026,5962,7013,5967,7011,5960,6989,5993,6986,5997,7028],[5910,6728,5876,6707,5836,6723,5875,6704,5990,6775,5985,6777,5910,6728],[6107,7094,5998,7119,5995,7114,5970,7119,5963,7125,5955,7114,6033,7098,6049,7086,6107,7094],[6063,7145,6060,7140,6155,7121,6165,7125,6063,7145],[6003,7205,6008,7221,5990,7218,5993,7214,5975,7208,5963,7196,6040,7183,6048,7196,6003,7205],[6057,6781,6081,6775,6096,6801,6099,6830,6079,6829,6072,6789,6057,6781],[5929,7174,5905,7130,5900,7132,5929,7174],[6415,7135,6264,7115,6162,7090,6198,7067,6216,7038,6213,7016,6181,6987,6185,6980,6297,6973,6382,6980,6379,6997,6409,7025,6428,7069,6433,7116,6460,7123,6433,7126,6415,7135],[6008,6707,5962,6695,5961,6704,5948,6708,5973,6711,5984,6721,6003,6725,6023,6719,6036,6733,6066,6737,6064,6748,6073,6756,6096,6759,6089,6772,6095,6780,6114,6785,6103,6796,6124,6814,6108,6834,6128,6845,6125,6790,6100,6754,6069,6732,6008,6707],[5826,6689,5814,6695,5832,6702,5853,6688,5872,6697,5896,6685,5917,6698,5939,6692,5942,6705,5953,6694,5940,6686,5897,6679,5826,6689],[5263,7190,5201,7186,5187,7180,5190,7171,5175,7176,5165,7173,5134,7190,5148,7214,5162,7220,5154,7226,5163,7222,5226,7224,5248,7199,5277,7207,5287,7202,5290,7197,5279,7192,5263,7190],[5035,7196,5039,7191,5088,7201,5127,7194,5131,7188,5085,7167,5094,7158,5089,7149,5075,7152,5079,7157,5055,7162,5020,7158,5011,7164,4996,7184,5023,7189,5032,7180,5039,7186,5035,7196],[4900,7147,4891,7149,4960,7166,4990,7159,5001,7162,5013,7152,5000,7160,4991,7157,4985,7148,4995,7143,5007,7142,5015,7150,5013,7136,5002,7130,4955,7128,4937,7113,4906,7113,4879,7105,4862,7090,4865,7118,4900,7147],[5243,6769,5261,6771,5269,6780,5280,6776,5283,6756,5269,6737,5233,6744,5244,6752,5243,6769],[4807,6762,4853,6777,4864,6771,4843,6758,4838,6738,4820,6731,4750,6732,4735,6745,4725,6777,4699,6804,4740,6812,4761,6802,4794,6767,4807,6762],[5984,6918,5978,6914,5982,6894,5929,6879,5949,6891,5959,6888,5962,6894,5930,6887,5921,6903,5902,6912,5922,6925,5927,6940,5955,6933,5984,6934,5984,6918],[5704,6902,5654,6867,5631,6871,5693,6917,5707,6908,5704,6902],[5759,6944,5719,6913,5698,6921,5739,6955,5785,6976,5795,6961,5759,6944],[5584,6748,5556,6740,5565,6778,5592,6776,5584,6748],[5511,7237,5537,7233,5541,7227,5507,7228,5495,7216,5470,7217,5470,7230,5498,7238,5511,7237]],"p":[[5499,6935,5489,6930,5481,6936,5449,6907,5518,6880,5543,6905,5499,6935],[5302,7164,5297,7162,5309,7161,5318,7123,5219,7114,5200,7155,5214,7166,5282,7188,5297,7185,5284,7177,5304,7169,5302,7164],[5405,7080,5421,7081,5429,7099,5411,7113,5439,7124,5469,7102,5419,7068,5405,7080],[4694,6805,4676,6838,4664,6915,4678,6914,4717,6877,4719,6847,4740,6813,4694,6805],[4900,7269,4866,7271,4876,7300,4852,7303,4856,7311,4830,7315,4831,7324,4813,7322,4824,7307,4814,7303,4810,7292,4828,7280,4818,7274,4899,7236,4974,7187,4986,7205,4996,7257,4942,7275,4901,7278,4900,7271,4909,7272,4916,7265,4906,7263,4900,7269],[4868,7147,4765,7174,4695,7156,4702,7175,4714,7172,4761,7184,4873,7153,4868,7147],[5674,7274,5685,7248,5678,7224,5654,7200,5636,7207,5629,7203,5623,7208,5635,7229,5642,7225,5658,7231,5674,7274],[4825,7228,4872,7244,4831,7264,4826,7245,4799,7243,4811,7235,4760,7215,4762,7210,4750,7202,4774,7194,4769,7189,4749,7189,4744,7182,4761,7187,4816,7171,4820,7180,4792,7187,4784,7185,4787,7194,4766,7201,4795,7204,4816,7227,4825,7228],[4679,7369,4652,7368,4649,7407,4698,7407,4709,7397,4735,7398,4742,7381,4679,7369],[5196,6927,5234,6945,5270,6955,5234,6946,5195,6928,5209,6953,5184,6923,5159,6911,5196,6927],[5055,6855,5050,6869,5057,6882,5161,6906,5135,6891,5068,6882,5056,6871,5055,6855],[5361,6594,5355,6625,5317,6614,5304,6630,5248,6622,5278,6519,5325,6531,5329,6543,5354,6546,5326,6600,5341,6602,5347,6594,5361,6594],[5213,6678,5234,6665,5298,6677,5309,6707,5237,6713,5209,6699,5195,6702,5183,6717,5173,6696,5213,6678],[5767,6885,5787,6877,5861,6923,5849,6929,5776,6902,5772,6897,5769,6900,5752,6893,5767,6885],[5252,6713,5268,6718,5277,6736,5299,6739,5315,6749,5305,6767,5293,6769,5294,6776,5274,6781,5259,6780,5251,6773,5224,6776,5220,6763,5203,6765,5193,6742,5230,6739,5230,6730,5242,6725,5239,6716,5250,6714,5248,6723,5259,6722,5252,6713],[5720,6977,5749,6989,5750,6995,5704,7018,5708,7021,5698,7026,5730,7046,5731,7052,5746,7052,5703,7076,5656,7067,5640,7061,5643,7058,5633,7063,5622,6986,5646,6998,5704,6964,5720,6977],[5960,6696,6002,6705,6069,6732,6100,6754,6125,6790,6130,6846,6130,6833,6142,6829,6135,6804,6141,6799,6131,6793,6125,6767,6114,6764,6097,6742,6002,6698,5965,6693,5960,6696],[4544,7059,4557,7065,4554,7059,4567,7046,4598,7037,4604,7040,4601,7036,4613,7033,4639,7032,4643,7010,4633,7029,4612,7029,4577,7038,4553,7047,4544,7059],[5717,6631,5712,6633,5683,6613,5789,6693,5792,6687,5717,6631],[5704,7018,5708,7021,5644,7055,5630,7053,5622,6986,5646,6998,5704,6964,5750,6993,5704,7018],[5695,7032,5706,7031,5731,7052,5746,7052,5703,7076,5640,7061,5695,7032],[4911,6569,4959,6590,4966,6585,4954,6580,4990,6583,4946,6577,4886,6550,4880,6554,4911,6569],[4638,7002,4637,7008,4652,7005,4649,6967,4680,6935,4677,6917,4669,6917,4667,6926,4654,6926,4636,6977,4612,6998,4622,7004,4638,7002],[5235,7217,5255,7203,5281,7212,5296,7210,5296,7200,5213,7168,5189,7169,5170,7162,5188,7148,5167,7126,5144,7140,5146,7166,5139,7178,5131,7178,5131,7198,5147,7227,5229,7225,5235,7217],[5130,7197,5129,7178,5114,7173,5105,7152,5061,7142,5049,7128,4984,7189,4991,7210,5059,7199,5076,7204,5130,7197],[4961,7177,4975,7182,5068,7106,5035,7089,5014,7098,5015,7115,4990,7115,4957,7125,4938,7111,4895,7109,4882,7092,4860,7087,4860,7127,4890,7168,4961,7177],[4849,6542,4856,6547,4838,6545,4820,6556,4828,6559,4814,6559,4793,6568,4783,6604,4774,6603,4778,6571,4807,6544,4838,6535,4849,6542],[5012,6427,5003,6417,4971,6432,4956,6430,4905,6464,4863,6519,4868,6526,4884,6524,4879,6522,4897,6500,4904,6492,4912,6493,4906,6491,4912,6482,4943,6459,4956,6460,5012,6427],[4788,6720,4796,6725,4810,6725,4799,6662,4794,6664,4789,6650,4777,6658,4788,6720],[4515,7013,4499,7015,4475,6995,4462,6995,4371,6919,4399,6919,4475,6981,4485,6982,4515,7013],[4609,7120,4527,7057,4557,7068,4605,7102,4626,7106,4609,7120],[4936,6836,4939,6831,4915,6792,4866,6774,4856,6780,4870,6779,4868,6783,4896,6793,4936,6836],[5046,6889,5106,6896,5158,6908,5112,6895,5042,6883,5025,6874,5017,6880,5024,6885,5046,6889],[5948,6708,5944,6715,5974,6717,5982,6725,6005,6728,6022,6722,6023,6732,6042,6739,6062,6738,6058,6749,6071,6759,6091,6761,6083,6770,6093,6784,6107,6786,6096,6795,6101,6809,6117,6815,6101,6821,6104,6833,6106,6823,6124,6814,6103,6796,6114,6785,6095,6780,6089,6772,6096,6759,6073,6756,6064,6748,6066,6737,6036,6733,6023,6719,6003,6725,5984,6721,5973,6711,5948,6708],[5814,6695,5826,6706,5849,6703,5855,6693,5866,6701,5887,6699,5896,6690,5900,6699,5926,6702,5938,6709,5943,6706,5939,6692,5917,6698,5896,6685,5879,6696,5853,6688,5832,6702,5814,6695],[4504,7322,4514,7324,4540,7311,4551,7213,4533,7234,4529,7300,4514,7307,4504,7322]]};
+const R=[[12.46525,55.72163],[12.46998,55.72191],[12.46986,55.72268],[12.47172,55.7228],[12.47268,55.72626],[12.47304,55.72669],[12.47364,55.72717],[12.47621,55.72878],[12.47669,55.72934],[12.48187,55.72715],[12.48806,55.72425],[12.49017,55.72315],[12.50021,55.71655],[12.50185,55.71521],[12.50664,55.71085],[12.50809,55.70966],[12.50905,55.7091],[12.51462,55.70724],[12.51544,55.70686],[12.51581,55.70657],[12.51752,55.7066],[12.52072,55.70617],[12.52167,55.70595],[12.52195,55.70676],[12.52225,55.70716],[12.52503,55.70855],[12.52816,55.7078],[12.52837,55.70794],[12.52869,55.70797],[12.5321,55.70734],[12.53871,55.70734],[12.53912,55.70792],[12.53976,55.7082],[12.54043,55.70761],[12.54171,55.70673],[12.54512,55.70475],[12.54549,55.70485],[12.54704,55.70636],[12.5487,55.70759],[12.55235,55.71008],[12.55367,55.71087],[12.55611,55.71189],[12.56073,55.71335],[12.56141,55.71275],[12.56528,55.71351],[12.56843,55.71428],[12.56864,55.71399],[12.57189,55.71426],[12.57221,55.7131],[12.56909,55.71282],[12.56707,55.71274],[12.56701,55.71266],[12.56712,55.71222],[12.56908,55.71235],[12.56968,55.71012],[12.5737,55.70986],[12.57462,55.7099],[12.57462,55.71053],[12.57526,55.71063],[12.57526,55.71043],[12.57585,55.70995],[12.5737,55.70986],[12.57277,55.70991],[12.57269,55.7109],[12.57224,55.71202],[12.57753,55.71289],[12.57758,55.71015],[12.57742,55.70973],[12.57732,55.70882],[12.57748,55.69977],[12.57804,55.69915],[12.57898,55.69751],[12.58028,55.69566],[12.58406,55.69373],[12.58516,55.69303],[12.58745,55.69185],[12.58844,55.69107],[12.59027,55.68734],[12.58494,55.68095],[12.5854,55.67948],[12.58591,55.67822],[12.58591,55.67801],[12.58579,55.67776],[12.58555,55.67758],[12.58444,55.67727],[12.58468,55.67622],[12.58469,55.67558],[12.58651,55.67518],[12.58929,55.67354],[12.59433,55.67086],[12.59515,55.67015],[12.59542,55.66978],[12.59546,55.66953],[12.59625,55.66874],[12.59644,55.66866],[12.59696,55.66881],[12.59771,55.66887],[12.6004,55.66864],[12.60056,55.66905],[12.60077,55.66925],[12.60427,55.67043],[12.60499,55.66966],[12.60427,55.67043],[12.60077,55.66925],[12.60056,55.66905],[12.60045,55.66877],[12.59765,55.66899],[12.59652,55.66882],[12.59502,55.66829],[12.59041,55.66763],[12.58701,55.66783],[12.5834,55.66841],[12.58199,55.66879],[12.57724,55.6711],[12.57305,55.67334],[12.57167,55.67392],[12.56891,55.67529],[12.56719,55.67648],[12.56493,55.67869],[12.56357,55.67979],[12.5627,55.68026],[12.55788,55.68215],[12.5563,55.68315],[12.55522,55.6842],[12.55477,55.68447],[12.55394,55.68482],[12.55327,55.68497],[12.54896,55.68519],[12.54705,55.68539],[12.54636,55.68566],[12.54469,55.68654],[12.54281,55.68714],[12.54164,55.68769],[12.5411,55.68807],[12.54006,55.68908],[12.5365,55.6914],[12.53621,55.69183],[12.53607,55.69226],[12.53603,55.69347],[12.53589,55.69393],[12.53534,55.69467],[12.53462,55.69519],[12.53363,55.69561],[12.53254,55.69587],[12.52731,55.69635],[12.52626,55.69668],[12.52549,55.69709],[12.52147,55.70024],[12.52023,55.70135],[12.5193,55.70239],[12.51723,55.70561],[12.51666,55.70616],[12.516,55.70658],[12.51569,55.70667],[12.514,55.7065],[12.50021,55.70451],[12.49895,55.70452],[12.49752,55.70478],[12.49405,55.70513],[12.49044,55.70585],[12.48368,55.70836],[12.48316,55.70796],[12.48289,55.70806],[12.48316,55.70796],[12.48368,55.70836],[12.48998,55.70597],[12.49405,55.70513],[12.49695,55.70483],[12.49906,55.70442],[12.50021,55.70451],[12.51341,55.70638],[12.51522,55.70654],[12.51752,55.7066],[12.52072,55.70617],[12.52167,55.70595],[12.52195,55.70676],[12.52225,55.70716],[12.52503,55.70855],[12.52816,55.7078],[12.52837,55.70794],[12.52869,55.70797],[12.5321,55.70734],[12.53871,55.70734],[12.53912,55.70792],[12.53976,55.7082],[12.54043,55.70761],[12.5421,55.70649],[12.55118,55.70138],[12.55381,55.69937],[12.55447,55.69897],[12.55752,55.69767],[12.5614,55.69632],[12.56144,55.69582],[12.56114,55.69323],[12.56021,55.69345],[12.56114,55.69323],[12.56147,55.69589],[12.56141,55.69647],[12.55628,55.69824],[12.55368,55.69952],[12.55108,55.70145],[12.54705,55.7037],[12.54549,55.7047],[12.54418,55.70531],[12.54171,55.70673],[12.54087,55.70732],[12.53987,55.70828],[12.5393,55.70809],[12.53892,55.70771],[12.53871,55.70734],[12.53191,55.70734],[12.52879,55.70796],[12.52837,55.70794],[12.52816,55.7078],[12.5273,55.708],[12.52428,55.70548],[12.52292,55.70585],[12.52157,55.70608],[12.51702,55.70667],[12.51571,55.70667],[12.514,55.7065],[12.49984,55.70447],[12.49405,55.70513],[12.49044,55.70585],[12.48197,55.70899],[12.48118,55.70924],[12.48098,55.70902],[12.48369,55.70676],[12.48398,55.70686],[12.48512,55.7078],[12.49044,55.70585],[12.49405,55.70513],[12.49695,55.70483],[12.49897,55.70443],[12.50021,55.70451],[12.51341,55.70638],[12.51502,55.70649],[12.51601,55.70634],[12.51703,55.70415],[12.51781,55.7031],[12.52001,55.70136],[12.5213,55.70017],[12.52566,55.69676],[12.52658,55.69635],[12.5272,55.69621],[12.53199,55.69582],[12.53294,55.69566],[12.53423,55.6952],[12.5352,55.69452],[12.53572,55.69371],[12.53584,55.69215],[12.53632,55.6913],[12.53684,55.69086],[12.53993,55.68902],[12.54131,55.68769],[12.53785,55.68464],[12.53894,55.68426],[12.53853,55.68381],[12.53909,55.68361],[12.53799,55.68264],[12.53621,55.6832],[12.54095,55.68739],[12.53988,55.68809],[12.53752,55.68928],[12.53467,55.69014],[12.53514,55.69064],[12.53542,55.69076],[12.53437,55.6928],[12.53464,55.69311],[12.52954,55.69466],[12.52798,55.69537],[12.52718,55.69584],[12.52703,55.69602],[12.52692,55.69645],[12.52557,55.69703],[12.52147,55.70024],[12.52044,55.70115],[12.51906,55.70261],[12.51661,55.706],[12.51594,55.70668],[12.51484,55.70733],[12.51361,55.7079],[12.5093,55.70917],[12.50834,55.70962],[12.50639,55.71121],[12.50091,55.71617],[12.49792,55.71825],[12.49028,55.72326],[12.48795,55.72445],[12.48093,55.72771],[12.47671,55.72987],[12.4764,55.72922],[12.47583,55.72864],[12.47352,55.72728],[12.4728,55.72663],[12.47172,55.7228],[12.46986,55.72268],[12.46998,55.72191],[12.46525,55.72163]];
+const AREAS=[["Søborg",12.462,55.732],["Husum",12.466,55.701],["Brønshøj",12.497,55.700],["Østerbro",12.583,55.706],["Nørrebro",12.548,55.697],["Frederiksberg",12.522,55.677],["Amager",12.604,55.662],["Indre By",12.575,55.679],["Øresund",12.625,55.700]];
+const PLACES=[["Fælledparken",12.571,55.700],["Søerne",12.556,55.685],["Utterslev Mose",12.505,55.718],["Damhussøen",12.483,55.690]];
+const svg=document.getElementById("map"),NS="http://www.w3.org/2000/svg";
+const X0=12.452,X1=12.632,Y0=55.661,Y1=55.736,K=Math.cos(55.7*Math.PI/180);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function draw(){
+  const W=svg.clientWidth||900, sc=W/((X1-X0)*K), H=Math.round((Y1-Y0)*sc*(innerWidth<600?1.05:1));
+  const px=lon=>(lon-X0)*K*sc, py=lat=>(Y1-lat)*sc;
+  const pts=a=>{let s="";for(let i=0;i<a.length;i+=2)s+=px(12+a[i]/1e4).toFixed(1)+","+py(55+a[i+1]/1e4).toFixed(1)+" ";return s};
+  const f=Math.max(11,Math.min(15,W/62));
+  let h=`<rect width="${W}" height="${H}" fill="${"var(--color-card)"}"/>`;
+  h+=BG.p.map(a=>`<polygon points="${pts(a)}" fill="var(--map-park)"/>`).join("");
+  h+=BG.w.map(a=>`<polygon points="${pts(a)}" fill="var(--map-water)" stroke="var(--map-shore)" stroke-width=".6"/>`).join("");
+  h+=BG.c.map(a=>`<polyline points="${pts(a)}" fill="none" stroke="var(--map-shore)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`).join("");
+  h+=AREAS.map(([n,x,y])=>`<text x="${px(x)}" y="${py(y)}" text-anchor="middle" font-size="${f*1.05}" font-weight="400" fill="var(--color-muted)" opacity=".55" letter-spacing=".5">${n}</text>`).join("");
+  h+=PLACES.map(([n,x,y])=>`<text x="${px(x)}" y="${py(y)}" text-anchor="middle" font-size="${f*.85}" fill="var(--color-muted)" font-style="italic">${n}</text>`).join("");
+  const rp=R.map(c=>px(c[0]).toFixed(1)+","+py(c[1]).toFixed(1)).join(" ");
+  h+=`<polyline points="${rp}" fill="none" stroke="var(--color-paper)" stroke-width="${f*.62}" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>`;
+  h+=`<polyline points="${rp}" fill="none" stroke="var(--color-accent)" stroke-width="${f*.3}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const r=Math.max(10,f*.95);
+  // Østerbro cluster gets small offsets so numbers don't overlap
+  const off={1:[0,-1.7],2:[-1.7,-0.4],3:[1.6,0.6],4:[-0.4,1.8],6:[1.5,-1.4],7:[-0.6,1.9],9:[-1.4,-1.9]};
+  h+=S.filter(s=>s.id<=10).map(s=>{
+    const x=px(s.ll[1]),y=py(s.ll[0]),o=off[s.id]||[0,0],cx=x+o[0]*r,cy=y+o[1]*r;
+    const home=s.k==="home";
+    return `<a href="#stop-${s.id}" data-id="${s.id}" aria-label="${esc(s.t)}"><line x1="${x}" y1="${y}" x2="${cx}" y2="${cy}" stroke="var(--color-ink)" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="2.6" fill="var(--color-ink)"/>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="${home?"var(--color-ink)":"var(--color-accent)"}" stroke="var(--color-paper)" stroke-width="2.5"/>
+    <text x="${cx}" y="${cy+r*.36}" text-anchor="middle" font-size="${r*1.02}" font-weight="400" fill="${home?"var(--color-paper)":"var(--color-accent-ink)"}">${s.n}</text></a>`}).join("");
+  h+=`<text x="${px(12.4653)}" y="${py(55.7172)}" font-size="${f*.95}" font-weight="400" fill="var(--color-ink)" text-anchor="middle">Start og mål</text>`;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+  svg.innerHTML=h;
+}
+const ro=new ResizeObserver(()=>draw());ro.observe(svg);
+const mq=matchMedia("(prefers-color-scheme: dark)");mq.addEventListener?.("change",draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+svg.addEventListener("click",e=>{const a=e.target.closest("a[data-id]");if(!a)return;e.preventDefault();const el=document.getElementById("stop-"+a.dataset.id);document.querySelectorAll(".stop.hl").forEach(x=>x.classList.remove("hl"));el.classList.add("hl");el.scrollIntoView({behavior:"smooth",block:"start"})});
+
+}
+</script>
+<script>
+var HL = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // packages/hairline/src/core/kernel.ts
+  var kernel_exports = {};
+  __export(kernel_exports, {
+    Cam: () => Cam,
+    EASE_LIFT: () => EASE_LIFT,
+    LAP: () => LAP,
+    bezier: () => bezier,
+    circ: () => circ,
+    clamp: () => clamp,
+    css: () => css,
+    disposer: () => disposer,
+    extremes: () => extremes,
+    facing: () => facing,
+    fade: () => fade,
+    fillet: () => fillet,
+    fit: () => fit,
+    flatDot: () => flatDot,
+    ghost: () => ghost,
+    hull: () => hull,
+    inject: () => inject,
+    lerp: () => lerp,
+    mk: () => mk,
+    open: () => open,
+    place: () => place,
+    pointer: () => pointer,
+    poly: () => poly,
+    prism: () => prism,
+    proj: () => proj,
+    put: () => put,
+    r2: () => r2,
+    rad: () => rad,
+    reducedMotion: () => reducedMotion,
+    reflect: () => reflect,
+    register: () => register,
+    ringAt: () => ringAt,
+    rings: () => rings,
+    rrect: () => rrect,
+    run: () => run,
+    seg: () => seg,
+    setReducedMotion: () => setReducedMotion,
+    solid: () => solid,
+    spring: () => spring,
+    stepS: () => stepS,
+    tdone: () => tdone,
+    tour: () => tour,
+    tset: () => tset,
+    tval: () => tval,
+    tween: () => tween,
+    unproj: () => unproj
+  });
+
+  // packages/hairline/src/core/iso.ts
+  var clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  var lerp = (a, b, t) => a + (b - a) * t;
+  var rad = (d) => d * Math.PI / 180;
+  var r2 = (n) => Math.round(n * 100) / 100;
+  var poly = (pts) => "M" + pts.map((p) => r2(p[0]) + " " + r2(p[1])).join("L") + "Z";
+  var seg = (a, b) => `M${r2(a[0])} ${r2(a[1])}L${r2(b[0])} ${r2(b[1])}`;
+  var open = (pts) => pts.length < 2 ? "" : "M" + pts.map((p) => r2(p[0]) + " " + r2(p[1])).join("L");
+  var Cam = (azDeg, k, S) => ({ az: rad(azDeg), k, S, ox: 0, oy: 0 });
+  function proj(C) {
+    const c = Math.cos(C.az), s = Math.sin(C.az), zf = Math.sqrt(1 - C.k * C.k);
+    return (x, y, z) => {
+      const X = x * c - y * s, Y = x * s + y * c;
+      return [C.ox + C.S * X, C.oy + C.S * (Y * C.k - z * zf)];
+    };
+  }
+  function unproj(C, sx, sy, z) {
+    const c = Math.cos(C.az), s = Math.sin(C.az), zf = Math.sqrt(1 - C.k * C.k);
+    const X = (sx - C.ox) / C.S, Y = ((sy - C.oy) / C.S + z * zf) / C.k;
+    return [X * c + Y * s, -X * s + Y * c];
+  }
+  function fit(C, pts, cx, cy) {
+    C.ox = 0;
+    C.oy = 0;
+    const P = proj(C);
+    let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+    for (const p of pts) {
+      const q = P(p[0], p[1], p[2]);
+      a = Math.min(a, q[0]);
+      b = Math.max(b, q[0]);
+      c = Math.min(c, q[1]);
+      d = Math.max(d, q[1]);
+    }
+    C.ox = cx - (a + b) / 2;
+    C.oy = cy - (c + d) / 2;
+  }
+  function rrect(u0, v0, u1, v1, r, n = 4) {
+    r = Math.max(0, Math.min(r, (u1 - u0) / 2, (v1 - v0) / 2));
+    const out = [];
+    for (const [cu, cv, a0] of [[u1 - r, v1 - r, 0], [u0 + r, v1 - r, 90], [u0 + r, v0 + r, 180], [u1 - r, v0 + r, 270]])
+      for (let k = 0; k <= n; k++) {
+        const a = rad(a0 + 90 * k / n), ca = Math.cos(a), sa = Math.sin(a);
+        out.push({ u: cu + r * ca, v: cv + r * sa, nu: ca, nv: sa });
+      }
+    return out;
+  }
+  function circ(R, n = 96) {
+    const out = [];
+    for (let k = 0; k < n; k++) {
+      const a = k / n * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+      out.push({ u: R * ca, v: R * sa, nu: ca, nv: sa });
+    }
+    return out;
+  }
+  function hull(input) {
+    const pts = input.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const x = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = [];
+    for (const p of pts) {
+      while (lo.length > 1 && x(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop();
+      lo.push(p);
+    }
+    for (let i = pts.length - 1; i >= 0; i--) {
+      const p = pts[i];
+      while (up.length > 1 && x(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop();
+      up.push(p);
+    }
+    lo.pop();
+    up.pop();
+    return lo.concat(up);
+  }
+  var ringAt = (P, ring, z) => ring.map((q) => P(q.u, q.v, z));
+  var facing = (C) => {
+    const s = Math.sin(C.az), c = Math.cos(C.az);
+    return (q) => q.nu * s + q.nv * c >= -1e-6;
+  };
+  function run(ring, keep) {
+    const n = ring.length;
+    let s = -1;
+    for (let i = 0; i < n; i++) if (keep(ring[i]) && !keep(ring[(i + n - 1) % n])) {
+      s = i;
+      break;
+    }
+    if (s < 0) return keep(ring[0]) ? ring.slice() : [];
+    const out = [];
+    for (let k = 0; k < n && keep(ring[(s + k) % n]); k++) out.push(ring[(s + k) % n]);
+    return out;
+  }
+  function prism(P, front, ring, inner, z0, z1) {
+    return {
+      sil: poly(hull(ringAt(P, ring, z1).concat(ringAt(P, ring, z0)))),
+      crease: inner ? open(ringAt(P, run(inner, front), z1)) : ""
+    };
+  }
+  var rings = (x0, y0, x1, y1, r, b) => [
+    rrect(x0, y0, x1, y1, r),
+    rrect(x0 + b, y0 + b, x1 - b, y1 - b, Math.max(0.3, r - b))
+  ];
+  function extremes(P, ring) {
+    const pr = ring.map((q) => P(q.u, q.v, 0));
+    let a = 0, b = 0, c = 0;
+    pr.forEach((p, k) => {
+      if (p[0] < pr[a][0]) a = k;
+      if (p[0] > pr[b][0]) b = k;
+      if (p[1] > pr[c][1]) c = k;
+    });
+    return [ring[a], ring[b], ring[c]];
+  }
+  function fillet(pts, rs, n = 4) {
+    const m = pts.length, out = [];
+    for (let i = 0; i < m; i++) {
+      const a = pts[(i + m - 1) % m], p = pts[i], b = pts[(i + 1) % m];
+      const la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]);
+      const t = Math.min(rs[i], la / 2, lb / 2);
+      const p1 = [p[0] + (a[0] - p[0]) / la * t, p[1] + (a[1] - p[1]) / la * t];
+      const p2 = [p[0] + (b[0] - p[0]) / lb * t, p[1] + (b[1] - p[1]) / lb * t];
+      for (let k = 0; k <= n; k++) {
+        const s = k / n, w = 1 - s;
+        out.push([w * w * p1[0] + 2 * w * s * p[0] + s * s * p2[0], w * w * p1[1] + 2 * w * s * p[1] + s * s * p2[1]]);
+      }
+    }
+    return out;
+  }
+  function ghost(P, front, ring, z0, depth) {
+    const f = run(ring, front), lowP = ringAt(P, f, z0 - depth);
+    return {
+      d: open(lowP) + [f[0], f[f.length - 1]].map((q) => seg(P(q.u, q.v, z0), P(q.u, q.v, z0 - depth))).join(""),
+      y0: Math.min(...ringAt(P, f, z0).map((p) => p[1])),
+      y1: Math.max(...lowP.map((p) => p[1])) + 2
+    };
+  }
+
+  // packages/hairline/src/core/motion.ts
+  var reduced = false;
+  var setReducedMotion = (on) => {
+    reduced = on;
+  };
+  var reducedMotion = () => reduced;
+  function spring(x, o = {}) {
+    return { x, v: 0, t: x, k: o.k ?? 100, c: o.c ?? 18, m: o.m ?? 1, eps: o.eps ?? 0.01 };
+  }
+  function stepS(sp, dt) {
+    if (reduced) {
+      sp.x = sp.t;
+      sp.v = 0;
+      return false;
+    }
+    const n = Math.max(1, Math.ceil(dt * 240)), h = dt / n;
+    for (let i = 0; i < n; i++) {
+      const a = (-sp.k * (sp.x - sp.t) - sp.c * sp.v) / sp.m;
+      sp.v += a * h;
+      sp.x += sp.v * h;
+    }
+    if (Math.abs(sp.x - sp.t) < sp.eps && Math.abs(sp.v) < sp.eps * 10) {
+      sp.x = sp.t;
+      sp.v = 0;
+      return false;
+    }
+    return true;
+  }
+  function bezier(x1, y1, x2, y2) {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const X = (u) => ((ax * u + bx) * u + cx) * u;
+    const Y = (u) => ((ay * u + by) * u + cy) * u;
+    const dX = (u) => (3 * ax * u + 2 * bx) * u + cx;
+    return (t) => {
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      let u = t;
+      for (let i = 0; i < 8; i++) {
+        const e = X(u) - t;
+        if (Math.abs(e) < 1e-5) break;
+        const d = dX(u);
+        if (Math.abs(d) < 1e-6) break;
+        u -= e / d;
+      }
+      if (!(u >= 0 && u <= 1) || Math.abs(X(u) - t) > 1e-4) {
+        let lo = 0, hi = 1;
+        u = t;
+        for (let i = 0; i < 24; i++) {
+          if (X(u) < t) lo = u;
+          else hi = u;
+          u = (lo + hi) / 2;
+        }
+      }
+      return Y(u);
+    };
+  }
+  var EASE_LIFT = bezier(0.32, 0.72, 0, 1);
+  var tween = (v, dur = 700) => ({ from: v, to: v, t0: -1e9, dur });
+  var tval = (tw, now) => {
+    const p = clamp((now - tw.t0) / tw.dur, 0, 1);
+    return tw.from + (tw.to - tw.from) * (reduced ? 1 : EASE_LIFT(p));
+  };
+  var tset = (tw, to, now, delay) => {
+    if (tw.to === to) return;
+    tw.from = tval(tw, now);
+    tw.to = to;
+    tw.t0 = now + delay;
+  };
+  var tdone = (tw, now) => reduced || now >= tw.t0 + tw.dur;
+
+  // packages/hairline/src/core/stage.ts
+  var NS = "http://www.w3.org/2000/svg";
+  function mk(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    if (attrs) for (const k in attrs) e.setAttribute(k, String(attrs[k]));
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function solid(parent) {
+    const g = mk("g", {}, parent);
+    return { g, sil: mk("path", { class: "sil" }, g), cr: mk("path", { class: "nf lo" }, g) };
+  }
+  var put = (el, s) => {
+    el.sil.setAttribute("d", s.sil);
+    el.cr.setAttribute("d", s.crease);
+  };
+  var flatDot = (parent, C, r, cls) => mk("ellipse", { rx: r2(r * C.S), ry: r2(r * C.S * C.k), class: cls }, parent);
+  var place = (el, q) => {
+    el.setAttribute("cx", String(r2(q[0])));
+    el.setAttribute("cy", String(r2(q[1])));
+  };
+  var fid = 0;
+  function fade(svg, y0, y1, a0 = 0.7) {
+    const id = "hl-fd" + ++fid, defs = mk("defs", {}, svg);
+    const lg = mk("linearGradient", { id: id + "g", gradientUnits: "userSpaceOnUse", x1: 0, y1: r2(y0), x2: 0, y2: r2(y1) }, defs);
+    mk("stop", { offset: 0, "stop-color": "#fff", "stop-opacity": a0 }, lg);
+    mk("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 0 }, lg);
+    const m = mk("mask", { id, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: 400, height: 320 }, defs);
+    mk("rect", { x: 0, y: 0, width: 400, height: 320, fill: `url(#${id}g)` }, m);
+    return `url(#${id})`;
+  }
+  function reflect(svg, parent, P, front, ring, z0, depth) {
+    const r = ghost(P, front, ring, z0, depth);
+    const gh = mk("g", { class: "ghost", mask: fade(svg, r.y0, r.y1) }, parent);
+    mk("path", { d: r.d }, gh);
+  }
+  var boards = [];
+  var byStage = /* @__PURE__ */ new Map();
+  var raf = 0;
+  var last = 0;
+  var io = null;
+  var rm = null;
+  function frame() {
+    const now = performance.now();
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1e3));
+    last = now;
+    let any = false;
+    for (const b of boards.slice()) if (b.vis && b.awake) {
+      try {
+        b.awake = !!b.tick(dt, now);
+      } catch (err) {
+        b.awake = false;
+        setTimeout(() => {
+          throw err;
+        });
+      }
+      any = any || b.awake;
+    }
+    raf = any ? requestAnimationFrame(frame) : 0;
+  }
+  function wake(b) {
+    b.awake = true;
+    if (!raf) {
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+  }
+  var onMotion = () => {
+    setReducedMotion(!!rm?.matches);
+    boards.forEach(wake);
+  };
+  function start() {
+    if (io) return;
+    io = new IntersectionObserver((es) => {
+      for (const e of es) {
+        const set = byStage.get(e.target);
+        if (!set) continue;
+        for (const b of set) {
+          b.vis = e.isIntersecting;
+          if (b.vis) wake(b);
+        }
+      }
+    }, { rootMargin: "80px" });
+    rm = matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(rm.matches);
+    rm.addEventListener("change", onMotion);
+  }
+  function stop() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    io?.disconnect();
+    io = null;
+    rm?.removeEventListener("change", onMotion);
+    rm = null;
+  }
+  function register(stage, tick) {
+    start();
+    const b = { stage, tick, vis: false, awake: true };
+    boards.push(b);
+    const peers = byStage.get(stage);
+    if (peers) {
+      for (const p of peers) b.vis = p.vis;
+      peers.add(b);
+      if (b.vis) wake(b);
+    } else {
+      byStage.set(stage, /* @__PURE__ */ new Set([b]));
+      io.observe(stage);
+    }
+    tick(0, performance.now());
+    let gone = false;
+    return {
+      wake: () => {
+        if (!gone) wake(b);
+      },
+      unregister: () => {
+        if (gone) return;
+        gone = true;
+        boards = boards.filter((x) => x !== b);
+        const set = byStage.get(stage);
+        if (set) {
+          set.delete(b);
+          if (!set.size) {
+            byStage.delete(stage);
+            io?.unobserve(stage);
+          }
+        }
+        if (!boards.length) stop();
+      }
+    };
+  }
+  var handlers = /* @__PURE__ */ new WeakMap();
+  var touring = /* @__PURE__ */ new WeakMap();
+  function pointer(stage, on) {
+    handlers.set(stage, on);
+    let tm = 0;
+    const pt = (e) => {
+      const r = stage.getBoundingClientRect();
+      return [(e.clientX - r.left) / r.width * 400, (e.clientY - r.top) / r.height * 320];
+    };
+    const move = (e) => {
+      clearTimeout(tm);
+      touring.get(stage)?.hold();
+      on.move(pt(e), e);
+    };
+    const down = (e) => {
+      clearTimeout(tm);
+      touring.get(stage)?.hold();
+      if (e.pointerType !== "mouse") stage.releasePointerCapture?.(e.pointerId);
+      if (on.down) on.down(pt(e), e);
+      else on.move(pt(e), e);
+    };
+    const leave = (e) => {
+      clearTimeout(tm);
+      tm = window.setTimeout(() => {
+        on.leave(e);
+        touring.get(stage)?.release();
+      }, e.pointerType === "mouse" ? 0 : 1400);
+    };
+    stage.addEventListener("pointermove", move);
+    stage.addEventListener("pointerdown", down);
+    stage.addEventListener("pointerleave", leave);
+    return () => {
+      clearTimeout(tm);
+      if (handlers.get(stage) === on) handlers.delete(stage);
+      stage.removeEventListener("pointermove", move);
+      stage.removeEventListener("pointerdown", down);
+      stage.removeEventListener("pointerleave", leave);
+    };
+  }
+  var LAP = [[128, 150], [200, 118], [272, 150], [200, 206], null];
+  var TRAVEL = 900;
+  var DWELL = 1200;
+  var REST = 1800;
+  var RESUME = 1200;
+  var STAGGER = 450;
+  var GHOST = { pointerType: "ghost" };
+  var started = 0;
+  function entry([x, y]) {
+    const dx = x - 200, dy = y - 160;
+    if (!dx && !dy) return [200, 320];
+    const k = Math.min(dx ? (dx > 0 ? 200 : -200) / dx : Infinity, dy ? (dy > 0 ? 160 : -160) / dy : Infinity);
+    return [200 + dx * k, 160 + dy * k];
+  }
+  function tour(stage, stops, onStop) {
+    let i = 0;
+    let wait = RESUME + STAGGER * (started++ % 4);
+    let t = -1;
+    let at = null;
+    let origin = [200, 320];
+    let hand = false, keys = stage.contains(stage.ownerDocument.activeElement);
+    let gone = false;
+    const leave = () => {
+      at = null;
+      t = -1;
+      handlers.get(stage)?.leave(GHOST);
+    };
+    const tick = (dt) => {
+      if (hand || keys || !stops.length) return false;
+      if (reducedMotion()) {
+        if (at) leave();
+        return false;
+      }
+      if (wait > 0) {
+        wait -= dt * 1e3;
+        return true;
+      }
+      const stop2 = stops[i];
+      if (stop2 === null) {
+        if (at) leave();
+        onStop?.(i);
+        i = (i + 1) % stops.length;
+        wait = REST;
+        return true;
+      }
+      const h = handlers.get(stage);
+      if (!h) return true;
+      if (t < 0) {
+        origin = at ?? entry(stop2);
+        t = 0;
+      }
+      t = Math.min(TRAVEL, t + dt * 1e3);
+      const k = EASE_LIFT(t / TRAVEL);
+      at = [origin[0] + (stop2[0] - origin[0]) * k, origin[1] + (stop2[1] - origin[1]) * k];
+      h.move(at, GHOST);
+      if (t < TRAVEL) return true;
+      onStop?.(i);
+      i = (i + 1) % stops.length;
+      t = -1;
+      wait = DWELL;
+      return true;
+    };
+    const take = () => {
+      at = null;
+      t = -1;
+    };
+    const give = () => {
+      if (hand || keys) return;
+      i = 0;
+      t = -1;
+      wait = RESUME;
+      board.wake();
+    };
+    const me = {
+      hold: () => {
+        hand = true;
+        take();
+      },
+      release: () => {
+        if (!hand) return;
+        hand = false;
+        give();
+      }
+    };
+    const focusIn = () => {
+      keys = true;
+      take();
+    };
+    const focusOut = (e) => {
+      if (keys && !stage.contains(e.relatedTarget)) {
+        keys = false;
+        give();
+      }
+    };
+    stage.addEventListener("focusin", focusIn);
+    stage.addEventListener("focusout", focusOut);
+    touring.set(stage, me);
+    const board = register(stage, tick);
+    return {
+      stop: () => {
+        if (gone) return;
+        gone = true;
+        board.unregister();
+        stage.removeEventListener("focusin", focusIn);
+        stage.removeEventListener("focusout", focusOut);
+        if (touring.get(stage) === me) touring.delete(stage);
+        if (at) leave();
+      }
+    };
+  }
+  function disposer() {
+    let fns = [];
+    return {
+      add: (fn) => {
+        fns.push(fn);
+      },
+      on: (target, type, fn, opts) => {
+        const h = fn;
+        target.addEventListener(type, h, opts);
+        fns.push(() => target.removeEventListener(type, h, opts));
+      },
+      dispose: () => {
+        const run2 = fns;
+        fns = [];
+        for (let i = run2.length - 1; i >= 0; i--) run2[i]();
+      }
+    };
+  }
+
+  // packages/hairline/src/core/styles.ts
+  var LIGHT = { plate: "#ffffff", hi: "#232327", edge: "#a4a4ac", mid: "#c3c3c9", lo: "#e0e0e4" };
+  var DARK = { plate: "#08090a", hi: "#d0d6e0", edge: "#5b5d64", mid: "#3e3e44", lo: "#29292d" };
+  var KEYS = ["plate", "hi", "edge", "mid", "lo"];
+  var vars = (p) => KEYS.map((k) => `--hl-${k}:var(--hairline-${k},${p[k]});`).join("");
+  var EASE = "cubic-bezier(0.5,0,0.1,1)";
+  var SVG = ":where([data-hairline]>svg)";
+  function css(lightDark) {
+    const both = Object.fromEntries(KEYS.map((k) => [k, `light-dark(${LIGHT[k]},${DARK[k]})`]));
+    return [
+      // the box, and the palette: light unless something below says otherwise
+      `:where([data-hairline]){display:block;position:relative;aspect-ratio:5/4;touch-action:pan-y;user-select:none;-webkit-user-select:none;--hl-sw:var(--hairline-stroke,0.9);${vars(LIGHT)}}`,
+      // the page's color-scheme
+      lightDark ? `:where([data-hairline]){${vars(both)}}` : "",
+      // an ancestor that says dark
+      `:where(.dark,[data-theme="dark"]) :where([data-hairline]){${vars(DARK)}}`,
+      // the figure's own theme option
+      `:where([data-hairline][data-hairline-theme="light"]){${vars(LIGHT)}}`,
+      `:where([data-hairline][data-hairline-theme="dark"]){${vars(DARK)}}`,
+      `:where([data-hairline]:focus-visible){outline:1.5px solid var(--hl-hi);outline-offset:2px}`,
+      `${SVG}{position:absolute;inset:0;width:100%;height:100%;display:block}`,
+      // Riffle's live region: read, not seen
+      `:where([data-hairline]>[data-hairline-live]){position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}`,
+      // the drawing: plates are filled with the plate colour and painted back to front
+      `${SVG} :where(path,polygon,ellipse,line){fill:var(--hl-plate);stroke:var(--hl-mid);stroke-width:var(--hl-sw);vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;transition:stroke 260ms ${EASE}}`,
+      `${SVG} :where(.nf){fill:none}`,
+      `${SVG} :where(.fo){stroke:none}`,
+      `${SVG} :where(.sil){stroke:var(--hl-edge)}`,
+      `${SVG} :where(.hi){stroke:var(--hl-hi)}`,
+      `${SVG} :where(.lo){stroke:var(--hl-lo)}`,
+      `${SVG} :where(.dash){stroke-dasharray:1 3}`,
+      `${SVG} :where(.dot){stroke:none;fill:var(--hl-hi);transition:fill 260ms ${EASE}}`,
+      `${SVG} :where(.dot.m){fill:var(--hl-edge)}`,
+      `${SVG} :where(.dot.off){fill:var(--hl-lo)}`,
+      `${SVG} :where(.ghost path){fill:none;stroke:var(--hl-mid)}`
+    ].join("");
+  }
+  var done = /* @__PURE__ */ new WeakSet();
+  function inject(root) {
+    if (done.has(root)) return;
+    done.add(root);
+    const doc = root.nodeType === 9 ? root : root.ownerDocument;
+    const win = doc.defaultView;
+    const text = css(!!win?.CSS?.supports?.("color", "light-dark(#000,#fff)"));
+    if (win && "adoptedStyleSheets" in root) {
+      try {
+        const sheet = new win.CSSStyleSheet();
+        sheet.replaceSync(text);
+        root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+        return;
+      } catch {
+      }
+    }
+    const style = doc.createElement("style");
+    style.setAttribute("data-hairline-style", "");
+    style.textContent = text;
+    (root.nodeType === 9 ? doc.head ?? doc.documentElement : root).appendChild(style);
+  }
+  return __toCommonJS(kernel_exports);
+})();
+/* /hairline kernel */
+
+</script>
+<script>
+const HOMES=[1,5,6,8,9,10,11];
+const HOUSE_INFO=[
+  ["Thomas Laubs Gade 10","Østerbro","Bibi har fortalt at hun og Annelise sad i køkkenet og kiggede ud ad vinduet efter storkefjer, da du skulle ankomme i stuen ..."],
+  ["Kolonihaven","HF Vennelyst, have nr. 32","Søndage og sommer i træhuset på Kløvermarksvej, familiens landsted lige uden for voldene."],
+  ["Sonnerupvej 88","Det lille gule hus","AnkerBorg kaldte farfar det... et af mine klare yndlingssteder som barn"],
+  ["Nørre Allé","Den første egne lejlighed","Jeg kan bare huske I sagde det var så faldefærdigt at man ville kunne kigge ud på trappen hvis man rev tapetet ned  ..."],
+  ["Sonnerupvej 91A","Tilbage på vejen","Som jeg husker det, overtog I 1. salen i nr 91 da Annelise flyttede til Jylland"],
+  ["Sankt Nikolaj Vej","Jeg har aldrig rigtig forstået hvorfor vi ligger trykket sådan i skt Nikolaj","Det var vist ikke det største\nEr det rigtigt I boede der et par år, uden at pakke rigtigt ud?"],
+  ["Onsbjerg Allé 37","Drømmehuset","Mit dejlige barndomshjem ... Her kender jeg heldigvis de fleste historier"]];
+window.hairline=(figure)=>{
+  const stage=document.getElementById("stage"), out=document.getElementById("read"), street=stage.closest(".street");
+  const box=document.getElementById("hbox"), hbN=document.getElementById("hb-name"), hbY=document.getElementById("hb-yrs"), hbF=document.getElementById("hb-fact"), hbGo=document.getElementById("hb-go");
+  HL.inject(document);
+  stage.setAttribute("data-hairline",figure.name);
+  stage.setAttribute("role","group");
+  stage.setAttribute("aria-label","Syv huse på række, et for hvert hjem og kolonihaven. Peg eller klik på et hus, eller brug piletasterne.");
+  const svg=HL.mk("svg",{viewBox:"0 0 400 320","aria-hidden":"true"},stage);
+  const SHORT=["Th. Laubs Gade","Kolonihaven","Sonnerupvej 88","Nørre Allé","Sonnerupvej 91A","Skt. Nikolaj Vej","Onsbjerg Allé"];
+  const IDLE="Peg på et hus, og klik for at se mere";
+  let readText="";
+  const read={set textContent(v){readText=v;if(out){const i=SHORT.indexOf(v);out.textContent=i>=0?HOUSE_INFO[i][0]:IDLE;}},get textContent(){return readText;}};
+  let anchor=null;
+  const place=()=>{
+    if(!anchor||box.hidden)return;
+    const r=svg.getBoundingClientRect(), base=street.getBoundingClientRect();
+    const ax=r.left-base.left+anchor[0]/400*r.width, ay=r.top-base.top+anchor[1]/320*r.height;
+    const w=box.offsetWidth, h=box.offsetHeight, max=street.clientWidth-w-8;
+    const left=Math.max(8,Math.min(max,ax-w/2));
+    box.style.left=left+"px"; box.style.top=Math.max(8,ay-h-14)+"px";
+    box.style.setProperty("--tip",Math.max(14,Math.min(w-14,ax-left))+"px");
+  };
+  const onPick=(i,pt)=>{
+    if(i<0){box.hidden=true;anchor=null;return;}
+    const d=HOUSE_INFO[i];
+    hbN.textContent=d[0]; hbY.textContent=d[1]; hbF.textContent=d[2]; hbGo.href="#stop-"+HOMES[i];
+    anchor=pt; box.hidden=false; place();
+  };
+  const onOpen=(i)=>{location.hash="#stop-"+HOMES[i];};
+  const h=figure.mount({stage,svg,read,onPick,onOpen},figure.range[1]);
+  document.getElementById("hb-x").addEventListener("click",()=>{box.hidden=true;anchor=null;stage.focus({preventScroll:true});});
+  addEventListener("resize",place);
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    const t=HL.tour(stage,figure.tour||HL.LAP);
+    ["pointerdown","pointerenter","keydown"].forEach(ev=>stage.addEventListener(ev,()=>t&&t.stop&&t.stop(),{once:true}));
+  }
+};
+</script>
+<script type="module">
+/** Gaden: the homes in a row, each after the real house. Point lifts, click chooses and walks the walker to the door. */
+const {
+  Cam, clamp, facing, fit, hull, open, poly, proj, ringAt, rrect, run, rings, prism, seg,
+  tdone, tset, tval, tween, disposer, mk, place, pointer, register, solid, put,
+} = HL;
+
+// each house after the real one: footprint, walls, roof, and what its front shows
+const HOUSES = [
+  { k: "block", w: 36, d: 24, h: 56, roof: 9, ridge: "x", floors: 4, cols: 3, band: 11, bay: true, gate: true, name: "Th. Laubs Gade" },
+  { k: "villa", w: 22, d: 18, h: 8, roof: 13, ridge: "y", tree: true, name: "Kolonihaven" },
+  { k: "villa", w: 26, d: 20, h: 10, roof: 22, ridge: "x", hedge: true, name: "Sonnerupvej 88" },
+  { k: "block", w: 36, d: 26, h: 50, roof: 0, floors: 5, cols: 4, name: "Nørre Allé" },
+  { k: "villa", w: 30, d: 22, h: 12, roof: 32, ridge: "x", dormer: true, chimney: true, name: "Sonnerupvej 91A" },
+  { k: "block", w: 34, d: 26, h: 54, roof: 8, ridge: "x", floors: 5, cols: 3, name: "Skt. Nikolaj Vej" },
+  { k: "villa", w: 24, d: 26, h: 11, roof: 28, ridge: "y", skylights: true, name: "Onsbjerg Allé" },
+];
+const GAP = 15, PART = 9, R = 3, B = 1.4, KERB = 6;
+const XS = []; { let x = 0; for (const h of HOUSES) { XS.push(x); x += h.w + GAP; } }
+const LEN = XS[XS.length - 1] + HOUSES[HOUSES.length - 1].w;
+const DMAX = 26, top = (h) => h.h + h.roof;
+const BAYW = 11;
+
+/** A rounded box from (x0, y0) to (x1, y1), standing from z0 to z1. */
+function box(P, front, x0, y0, x1, y1, z0, z1, r = R, b = B) {
+  const [ring, inner] = rings(x0, y0, x1, y1, r, b);
+  return prism(P, front, ring, inner, z0, z1);
+}
+
+/** A pitched roof as one hull: eave ring at z0, ridge at z1, ridge along x or y; creases on the near gable. */
+function roof(P, front, xa, y0, xb, y1, z0, z1, along, o = 1.6) {
+  const eave = rrect(xa - o, y0 - o, xb + o, y1 + o, 1.2, 3), xm = (xa + xb) / 2, ym = (y0 + y1) / 2;
+  const rp = (along === "x" ? [[xa - o, ym], [xb + o, ym]] : [[xm, y0 - o], [xm, y1 + o]]).map(([x, y]) => P(x, y, z1));
+  let crease = open(ringAt(P, run(eave, front), z0)) + seg(rp[0], rp[1]);
+  crease += along === "y" ? open([P(xa - o, y1 + o, z0), rp[1], P(xb + o, y1 + o, z0)]) : open([P(xb + o, y0 - o, z0), rp[1], P(xb + o, y1 + o, z0)]);
+  return { sil: poly(hull(ringAt(P, eave, z0).concat(rp))), crease };
+}
+
+/** Height of a ridge-along-x roof's front slope at depth y. */
+const slopeZ = (hs, y0, y1, y) => hs.h + hs.roof * clamp(1 - (y - (y0 + y1) / 2) / ((y1 - y0) / 2 + 1.6), 0, 1);
+
+/** The openings on a house's front face, as [x, z, w, h] from its left corner and its foot. */
+function openings(hs) {
+  const o = [];
+  if (hs.k === "block") {
+    const w = hs.bay ? hs.w - BAYW - 2 : hs.w, lo = (hs.band || 7) + 4, step = (hs.h - lo - 3) / hs.floors;
+    for (let f = 0; f < hs.floors; f++) for (let c = 0; c < hs.cols; c++) o.push([(c + 0.5) * w / hs.cols, lo + f * step + step * 0.42, 3.4, step * 0.55]);
+    if (hs.bay) for (let f = 0; f < hs.floors; f++) o.push([hs.w - 1 - BAYW / 2, lo + f * step + step * 0.42, 4, step * 0.55]);
+    o.push(hs.gate ? [w * 0.2, 4.5, 5, 9] : [w / 2, 4, 4, 8]);
+    if (hs.band) o.push([w * 0.55, 5.5, 3.4, 5], [w * 0.85, 5.5, 3.4, 5]);
+    return o;
+  }
+  const mid = hs.h * 0.55;
+  o.push([hs.w / 2, 3.5, 3.6, 7], [hs.w * 0.2, mid, 4.5, hs.h * 0.4], [hs.w * 0.8, mid, 4.5, hs.h * 0.4]);
+  if (hs.ridge === "y") o.push([hs.w / 2, hs.h + hs.roof * 0.32, 3.6, hs.roof * 0.22]);
+  return o;
+}
+
+/** The parts of one house, back to front, at offset dx and lift z, with every opening drawn on the front. */
+function parts(P, front, hs, x0, dx, z) {
+  const xa = x0 + dx, xb = xa + hs.w, y0 = (DMAX - hs.d) / 2, y1 = y0 + hs.d, out = [];
+  const quad = (x, y, zc, w, h) => poly([P(x - w / 2, y, zc - h / 2), P(x + w / 2, y, zc - h / 2), P(x + w / 2, y, zc + h / 2), P(x - w / 2, y, zc + h / 2)]);
+  const body = box(P, front, xa, y0, xb, y1, z, z + hs.h, hs.k === "block" ? 1.5 : R);
+  if (hs.band) body.crease += open([P(xa, y1, z + hs.band), P(xb, y1, z + hs.band), P(xb, y0, z + hs.band)]);
+  openings(hs).forEach(([x, zc, w, h]) => { if (!(hs.bay && x > hs.w - BAYW - 1)) body.crease += quad(xa + x, y1, z + zc, w, h); });
+  out.push(body);
+  if (hs.chimney) out.push(box(P, front, xa + hs.w * 0.36, (y0 + y1) / 2 - 2, xa + hs.w * 0.36 + 4, (y0 + y1) / 2 + 2, z + hs.h + hs.roof - 8, z + hs.h + hs.roof + 5, 0.8, 0.5));
+  if (hs.roof) out.push(roof(P, front, xa, y0, xb, y1, z + hs.h, z + hs.h + hs.roof, hs.ridge, hs.k === "block" ? 0.8 : 1.8));
+  else out.push(box(P, front, xa - 1, y0 - 1, xb + 1, y1 + 1, z + hs.h, z + hs.h + 2, 1.5, 0.6));
+  if (hs.bay) {
+    // the bay: a shallow three-sided tower on the front corner, white from the band up
+    const bx = xb - 1 - BAYW, bay = box(P, front, bx, y1 - 1, bx + BAYW, y1 + 4, z + hs.band, z + hs.h + 2, 1.5, 0.8);
+    openings(hs).filter(([x]) => x > hs.w - BAYW - 1).forEach(([x, zc, w, h]) => { bay.crease += quad(xa + x, y1 + 4, z + zc, w, h); });
+    out.push(bay);
+  }
+  if (hs.dormer) {
+    const yf = y1 - 4, zf = z + slopeZ(hs, y0, y1, yf), dm = box(P, front, xa + hs.w * 0.26, yf - 6, xa + hs.w * 0.74, yf, zf - 7, zf + 2, 0.8, 0.5);
+    [0.38, 0.5, 0.62].forEach((f) => { dm.crease += quad(xa + hs.w * f, yf, zf - 2.5, 3, 4); });
+    out.push(dm);
+  }
+  if (hs.skylights) { const sl = { sil: "", crease: "" }; [0.3, 0.68].forEach((f) => { const y = y0 + hs.d * f, zc = z + hs.h + hs.roof * 0.42; sl.crease += poly([P(xb - 2, y - 2, zc - 1), P(xb - 2, y + 2, zc - 1), P(xb - 6, y + 2, zc + 2.5), P(xb - 6, y - 2, zc + 2.5)]); }); out.push(sl); }
+  if (hs.tree) { const tx = xa + 3, ty = y1 + 6, zc = z + 19, R0 = 7.5, rs = [0, 1, 2, 3, 4, 5, 6].map((k) => { const a = (k / 6) * Math.PI, rr = R0 * Math.sin(a) + 0.3; return ringAt(P, rrect(tx - rr, ty - rr, tx + rr, ty + rr, rr, 4), zc - R0 * 1.05 * Math.cos(a)); });
+    out.push(box(P, front, tx - 0.7, ty - 0.7, tx + 0.7, ty + 0.7, z, zc - 3, 0.7, 0.2), { sil: poly(hull(rs.flat())), crease: open(rs[3].slice(0, 9)) + open(rs[2].slice(2, 8)) }); } // a garden tree: trunk and a round crown
+  if (hs.hedge) out.push(box(P, front, xa - 3, y1 + 2, xb + 3, y1 + 4.5, z, z + 3.5, 1.2, 0.5));
+  return out;
+}
+
+/** A light in every window: dots at the openings' centres. */
+function marks(P, hs, x0, dx, z) {
+  const xa = x0 + dx, y1 = (DMAX + hs.d) / 2;
+  return openings(hs).map(([x, zc]) => P(xa + x, hs.bay && x > hs.w - BAYW - 1 ? y1 + 4 : y1, z + zc));
+}
+
+function mount({ stage, svg, read, onPick, onOpen }, value) {
+  const bag = disposer();
+  let lift = value;
+
+  // fitted to the row with the tallest house lifted and its neighbours parted
+  const C = Cam(45, 0.5, 1.22);
+  const tallest = Math.max(...HOUSES.map(top));
+  fit(C, [[-PART - 8, -8, -4], [LEN + PART + 8, DMAX + 10, -4], [-PART, 0, tallest + 26], [LEN + PART, DMAX, 40]], 200, 166);
+  const P = proj(C), front = facing(C);
+  const g = mk("g", {}, svg), [pr, pi] = rings(-8, -8, LEN + 8, DMAX + 10, 6, 2);
+  put(solid(g), prism(P, front, pr, pi, -4, 0));
+  // the pavement: a dashed kerb the walker follows
+  mk("path", { d: open([P(-4, DMAX + KERB, 0), P(LEN + 4, DMAX + KERB, 0)]), class: "nf dash" }, g);
+  // a short path from the kerb to each front door, dim until the house is chosen
+  const door = (i) => { const h = HOUSES[i]; return XS[i] + (h.gate ? (h.w - BAYW - 2) * 0.2 : h.k === "block" ? h.w / 2 : h.w / 2); };
+  const paths = HOUSES.map((h, i) => mk("path", { d: open([P(door(i), (DMAX + h.d) / 2, 0), P(door(i), DMAX + KERB, 0)]), class: "nf lo" }, g));
+
+  const hs = HOUSES.map((h, i) => {
+    const hg = mk("g", {}, g), ss = parts(P, front, h, XS[i], 0, 0).map(() => solid(hg));
+    const dots = marks(P, h, XS[i], 0, 0).map(() => mk("circle", { r: 1.05, class: "dot off" }, hg));
+    return { h, ss, dots, x0: XS[i], dx: tween(0), z: tween(0) };
+  });
+
+  // the walker: one bright dot on the kerb, walking between doors
+  const wx = tween(door(0), 900);
+  const walker = mk("circle", { r: 2.2, class: "dot" }, g);
+
+  const rest = HOUSES.map((h, i) => P(XS[i] + h.w / 2, DMAX / 2, top(h) / 2));
+  function hit([x, y]) {
+    let best = -1, bd = 1e9;
+    rest.forEach((c, i) => { const d = Math.abs(x - c[0]); if (d < bd) { bd = d; best = i; } });
+    return bd < 24 && Math.abs(y - rest[best][1]) < 72 ? best : -1;
+  }
+
+  const last = HOUSES.map(() => [NaN, NaN]);
+  function draw(i, dx, z) {
+    if (last[i][0] === dx && last[i][1] === z) return;
+    last[i] = [dx, z]; const o = hs[i];
+    parts(P, front, o.h, o.x0, dx, z).forEach((p, k) => put(o.ss[k], p));
+    marks(P, o.h, o.x0, dx, z).forEach((p, k) => place(o.dots[k], p));
+  }
+  let lastW = NaN, tourI = -1, tourAt = 0;
+  const L = register(stage, (_dt, now) => {
+    let moving = false;
+    hs.forEach((o, i) => { draw(i, tval(o.dx, now), tval(o.z, now)); if (!tdone(o.dx, now) || !tdone(o.z, now)) moving = true; });
+    const w = tval(wx, now);
+    if (w !== lastW) { lastW = w; place(walker, P(w, DMAX + KERB, 0)); }
+    if (tourI >= 0 && now >= tourAt) { pick(tourI); tourI = tourI + 1 < HOUSES.length ? tourI + 1 : -1; tourAt = now + 2200; }
+    return moving || !tdone(wx, now) || tourI >= 0;
+  });
+  bag.add(L.unregister);
+  let act = -2, sel = -1, hover = -1;
+  function show(a) {
+    if (a === act) return;
+    const now = performance.now(), from = a >= 0 ? a : Math.max(act, 0);
+    act = a;
+    hs.forEach((o, i) => {
+      const delay = Math.abs(i - from) * 45, fall = a < 0 ? 0 : clamp(1 - (Math.abs(i - a) - 1) * 0.45, 0.2, 1);
+      tset(o.dx, a < 0 || i === a ? 0 : Math.sign(i - a) * PART * fall, now, delay);
+      tset(o.z, a === i ? lift : 0, now, delay);
+      o.ss.forEach((s) => s.sil.classList.toggle("hi", a < 0 ? i === 0 : i === a));
+      o.dots.forEach((d) => d.setAttribute("class", i === sel ? "dot" : i === a ? "dot m" : "dot off"));
+      paths[i].setAttribute("class", i === sel ? "nf hi" : "nf lo");
+    });
+    read.textContent = a < 0 ? "rest" : HOUSES[a].name;
+    L.wake();
+  }
+  const settle = () => show(hover >= 0 ? hover : sel);
+  function pick(i, quiet) {
+    if (i < 0) return;
+    sel = i; tset(wx, door(i), performance.now(), 120); act = -2; settle();
+    if (onPick) onPick(i, P(XS[i] + HOUSES[i].w / 2, DMAX / 2, top(HOUSES[i]) + lift), quiet);
+  }
+
+  const stopTour = () => { tourI = -1; }, walk = () => { tourI = 0; tourAt = 0; L.wake(); };
+
+  settle();
+  bag.add(pointer(stage, {
+    move: (p) => { const h = hit(p); if (h !== hover) { hover = h; settle(); } },
+    down: (p) => { stopTour(); const h = hit(p); if (h < 0) { if (onPick) onPick(-1); return; } if (h === sel && onOpen) onOpen(h); else pick(h); },
+    leave: () => { hover = -1; settle(); },
+  }));
+  const key = (e) => { const k = e.key; let n = null;
+    if (k === "ArrowRight" || k === "ArrowDown") n = Math.min(HOUSES.length - 1, sel + 1);
+    else if (k === "ArrowLeft" || k === "ArrowUp") n = Math.max(0, sel - 1);
+    else if (k === "Escape" && onPick) onPick(-1);
+    else if ((k === "Enter" || k === " ") && sel >= 0 && onOpen) { e.preventDefault(); onOpen(sel); return; }
+    if (n !== null) { e.preventDefault(); stopTour(); hover = -1; pick(n); } };
+  stage.addEventListener("keydown", key);
+  bag.add(() => { stage.removeEventListener("keydown", key); stopTour(); svg.replaceChildren(); });
+  return {
+    set: (v) => { lift = v; const a = act; act = -2; show(a); },
+    pick: (i) => { stopTour(); pick(i, true); }, walk, stop: stopTour, destroy: bag.dispose,
+  };
+}
+
+hairline({
+  name: "gaden",
+  means: "Six homes, each drawn after the real house: point to lift one, click to choose it and send the walker to its door.",
+  rules: [1, 2, 5, 10],
+  range: [10, 18, 26],
+  tour: [[88, 112], [168, 140], [262, 182], null],
+  mount,
+});
+
+</script>
+<script>
+{
+  // reveal the lead photos as you reach them
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  // the map: a small card for each stop on hover or focus
+  const ROLE = ["Start og mål: hjemmet siden ca. 1975", "Hjemmet 1950 til ca. 1959", "Småbørnsstuen", "Farmors frisørsalon", "Mormor og morfar, nr. 33", "Kolonihaven, have nr. 32", "Barndomshjemmet fra ca. 1959", "Skoletiden", "Den første egne lejlighed", "Tilbage på Sonnerupvej, nr. 91A", "Et par år på Frederiksberg"];
+  const card = document.querySelector(".mapcard"), map = document.getElementById("map");
+  const tip = document.createElement("div"); tip.className = "maptip"; tip.setAttribute("aria-hidden", "true");
+  const td = document.createElement("div"); td.append(document.createElement("b"), document.createElement("span")); tip.append(td); card.append(tip);
+  const tB = tip.querySelector("b"), tS = tip.querySelector("span");
+  const show = (a) => {
+    const id = +a.dataset.id, title = a.getAttribute("aria-label") || "";
+    tB.textContent = title; tS.textContent = ROLE[id] || "";
+    const c = card.getBoundingClientRect(), r = (a.querySelector("circle") || a).getBoundingClientRect();
+    const w = tip.offsetWidth, h = tip.offsetHeight || 80;
+    let x = r.left - c.left + r.width / 2 - w / 2, y = r.top - c.top - h - 12;
+    if (y < 8) y = r.bottom - c.top + 12;
+    tip.style.left = Math.max(8, Math.min(c.width - w - 8, x)) + "px"; tip.style.top = y + "px";
+    tip.classList.add("on");
+  };
+  const hide = () => tip.classList.remove("on");
+  map.addEventListener("pointerover", (e) => { const a = e.target.closest("a[data-id]"); if (a) show(a); });
+  map.addEventListener("pointerout", (e) => { const a = e.target.closest("a[data-id]"); if (a && !a.contains(e.relatedTarget)) hide(); });
+  map.addEventListener("focusin", (e) => { const a = e.target.closest("a[data-id]"); if (a) show(a); });
+  map.addEventListener("focusout", hide);
+  // the masthead: where you are, and how far you have come
+  const mast = document.querySelector(".mast"), nav = mast.querySelector("nav"), links = [...nav.querySelectorAll("a")];
+  const secs = links.map((a) => document.querySelector(a.getAttribute("href")));
+  let raf = 0, lastCur = -2;
+  const update = () => {
+    raf = 0;
+    const doc = document.documentElement, max = doc.scrollHeight - innerHeight;
+    mast.style.setProperty("--prog", max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
+    const line = innerHeight * 0.3; let cur = -1;
+    secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= line) cur = i; });
+    links.forEach((a, i) => { a.classList.toggle("done", i < cur); if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    const on = links[cur];
+    if (cur === lastCur) return; lastCur = cur;
+    if (on && nav.scrollWidth > nav.clientWidth) { const l = on.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2; nav.scrollTo({ left: l, behavior: "smooth" }); }
+  };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  addEventListener("resize", update); update();
+}
+</script>
+<style>
+.edit-bar { position: fixed; right: var(--space-lg); bottom: var(--space-lg); z-index: var(--z-toast); display: flex; gap: var(--space-xs); align-items: center; padding: var(--space-xs); background: var(--color-paper); border: var(--rule-hair) solid var(--color-ink); box-shadow: var(--shadow-card); }
+.edit-bar[hidden] { display: none; }
+.edit-bar button { min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); cursor: pointer; }
+.edit-bar button:hover { background: var(--color-paper-2); }
+.edit-bar button:active { background: var(--color-paper-3); }
+.edit-bar button:disabled { background: var(--color-paper-2); color: var(--color-muted); border-color: var(--color-rule); cursor: default; }
+.edit-bar button.primary { background: var(--color-ink); color: var(--color-paper); }
+.edit-bar span { font-size: var(--text-sm); color: var(--color-muted); padding: 0 var(--space-xs); }
+.editing [data-ek] { outline: 1px dashed color-mix(in oklab, var(--color-accent) 55%, transparent); outline-offset: 3px; cursor: text; }
+.editing [data-ek]:focus { outline: 2px solid var(--color-accent); background: color-mix(in oklab, var(--color-accent) 6%, transparent); }
+.editing .chap-hero [data-ek] { outline-color: color-mix(in oklab, var(--color-paper) 70%, transparent); }
+</style>
+
+<script id="text-edits" type="application/json">{}</script>
+<script>
+{
+  const store = document.getElementById("text-edits");
+  let edits = {}; try { edits = JSON.parse(store.textContent) || {}; } catch (e) { edits = {}; }
+  const keys = Object.keys(edits);
+  let purify = null;
+  const loadPurify = () => purify ? Promise.resolve(purify) : new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"; sc.onload = () => { purify = window.DOMPurify; ok(purify); }; sc.onerror = no; document.head.append(sc); });
+  const clean = (html) => purify.sanitize(html, { ALLOWED_TAGS: ["b", "i", "em", "strong", "a", "br", "span"], ALLOWED_ATTR: ["href", "target", "rel", "class", "data-q"], ALLOW_DATA_ATTR: false });
+  // saved edits are applied on every visit
+  if (keys.length) loadPurify().then(() => keys.forEach((k) => { const el = document.querySelector('[data-ek="' + k + '"]'); if (el) el.innerHTML = clean(edits[k]); })).catch(() => {});
+  // the edit bar appears only for someone who may edit this page
+  (async () => {
+    if (typeof claude === "undefined") return;
+    const user = await claude.use("user"), art = await claude.use("artifact");
+    if (!user || !art || !(await user.canEdit())) return;
+    const bar = document.getElementById("edit-bar"), go = document.getElementById("edit-go"), cancel = document.getElementById("edit-cancel"), msg = document.getElementById("edit-msg");
+    bar.hidden = false;
+    let on = false, before = new Map();
+    const els = () => [...document.querySelectorAll("[data-ek]")];
+    const stopLinks = (e) => { if (on && e.target.closest("[data-ek] a")) e.preventDefault(); };
+    document.addEventListener("click", stopLinks, true);
+    const enter = () => { on = true; before = new Map(els().map((el) => [el, el.innerHTML])); els().forEach((el) => { el.contentEditable = "true"; el.spellcheck = true; }); document.body.classList.add("editing"); go.textContent = "Gem ændringer"; cancel.hidden = false; msg.textContent = "Klik i en tekst for at rette den"; };
+    const leave = (restore) => { on = false; els().forEach((el) => { el.removeAttribute("contenteditable"); if (restore && before.has(el)) el.innerHTML = before.get(el); }); document.body.classList.remove("editing"); go.textContent = "Rediger teksten"; cancel.hidden = true; msg.textContent = ""; };
+    cancel.addEventListener("click", () => leave(true));
+    go.addEventListener("click", async () => {
+      if (!on) { enter(); return; }
+      const changed = els().filter((el) => before.get(el) !== el.innerHTML);
+      if (!changed.length) { leave(false); return; }
+      go.disabled = true; msg.textContent = "Gemmer…";
+      try {
+        await loadPurify();
+        changed.forEach((el) => { edits[el.dataset.ek] = clean(el.innerHTML); });
+        const res = await fetch(location.href, { cache: "no-store" });
+        const src = await res.text();
+        const json = JSON.stringify(edits).replace(/</g, "\\u003c");
+        const next = src.replace(/(<script type="application\/json" id="text-edits">)[\s\S]*?(<\/script>)/, (m, a, b) => a + json + b);
+        if (next === src || !/^<!DOCTYPE html>/i.test(next.trimStart())) throw new Error("source");
+        await art.publish(next);
+        leave(false); go.disabled = false;
+        msg.textContent = "Gemt";
+        setTimeout(() => { if (!on) msg.textContent = ""; }, 4000);
+      } catch (e) {
+        msg.textContent = (e && /not_granted|not_writer/.test(String(e.code || e.message))) ? "Du kan ikke gemme her" : "Det lykkedes ikke at gemme. Prøv igen.";
+        go.disabled = false;
+      }
+    });
+  })();
+}
+</script>
+<script>
+{
+  // header films: still for readers who asked for less motion, and paused when out of view
+  const vids = [...document.querySelectorAll("video.ch-vid")];
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const io = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting && !still.matches) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }), { threshold: 0.1 });
+  vids.forEach((v) => { if (still.matches) { v.removeAttribute("autoplay"); v.pause(); } io.observe(v); });
+}
+</script>
+<style>
+.stop { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.stop .n { position: static; width: 44px; height: 44px; font-size: var(--text-lg); margin-bottom: var(--space-sm); }
+@media (max-width: 60rem) { .stop { grid-template-columns: minmax(0, 1fr); } .stop .n { width: 40px; height: 40px; } }
+.hbox p { white-space: pre-line; }
+</style>
+<style>
+.body, .body.one { grid-template-columns: minmax(0, 1fr); }
+.carousel { position: relative; margin: var(--space-lg) 0 var(--space-xl); }
+.carousel .ctrack { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: var(--space-sm); overscroll-behavior-x: contain; }
+.carousel .ctrack::-webkit-scrollbar { display: none; }
+.carousel figure { flex: 0 0 100%; scroll-snap-align: start; margin: 0; }
+.carousel img { display: block; width: 100%; height: clamp(15rem, 56vw, 34rem); object-fit: cover; object-position: 50% 35%; background: var(--color-paper-2); }
+.carousel figcaption { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+.cnav { display: flex; align-items: center; gap: var(--space-sm); margin-top: var(--space-sm); }
+.cnav[hidden] { display: none; }
+.cnav button { display: grid; place-items: center; width: 44px; height: 44px; border: var(--rule-hair) solid var(--color-ink); background: var(--color-paper); color: var(--color-ink); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.cnav button:hover { background: var(--color-ink); color: var(--color-paper); }
+.cnav button:disabled { background: var(--color-paper-2); color: var(--color-rule); border-color: var(--color-rule); cursor: default; }
+.ccount { font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+</style>
+<script>
+document.querySelectorAll(".carousel").forEach(c => {
+  const t = c.querySelector(".ctrack"), f = [...t.children], nav = c.querySelector(".cnav"), cnt = c.querySelector(".ccount"), pv = c.querySelector(".cprev"), nx = c.querySelector(".cnext");
+  if (f.length < 2) { nav.hidden = true; return; }
+  const cur = () => Math.round(t.scrollLeft / (t.clientWidth || 1));
+  const show = () => { const i = Math.min(cur(), f.length - 1); cnt.textContent = (i + 1) + " / " + f.length; pv.disabled = i === 0; nx.disabled = i === f.length - 1; };
+  const go = d => t.scrollTo({ left: Math.max(0, Math.min(f.length - 1, cur() + d)) * (f[0].offsetWidth + parseFloat(getComputedStyle(t).columnGap || 0)), behavior: "smooth" });
+  pv.addEventListener("click", () => go(-1)); nx.addEventListener("click", () => go(1));
+  t.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); } });
+  t.addEventListener("scroll", show, { passive: true }); show();
+});
+</script>
+</body>
+</html>
