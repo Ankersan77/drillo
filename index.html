@@ -389,6 +389,8 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 .film { margin: 0 0 var(--space-xl); scroll-margin-top: var(--space-3xl); }
 .film video { width: 100%; aspect-ratio: 512 / 352; background: var(--color-ink); box-shadow: var(--shadow-card); display: block; }
 .film figcaption { margin-top: var(--space-xs); }
+.chap:has(> .chap-hero) .stop { grid-template-columns: minmax(0, 1fr); }
+.chap:has(> .chap-hero) .stop > .n { display: none; }
 </style>
 <section class="chap" id="oesterbro">
 <header class="chap-hero" style="--pos:50% 70%;--kx:-3%;--ky:-2%">
@@ -452,7 +454,6 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 <p data-ek="t64">Gaden er en af de yngste i kvarteret. Den blev anlagt i midten af 1920’erne, da området ved Lyngbyvej og Bryggervangen blev bebygget i årene efter 1. verdenskrig. Befolkningen voksede så hurtigt, at kvarteret fik brug for sin egen kirke, og det blev Kildevældskirken.</p>
 </div>
 <div>
-<p class="pencil" data-ek="t74"><a class="link" href="https://kbhbilleder.dk/s%C3%B8g?q=Otto%20Mallings%20Gade" rel="noopener" target="_blank">Fotos af Otto Mallings Gade i Københavns billedarkiv</a></p>
 </div>
 </div>
 </div>
@@ -1953,6 +1954,8 @@ document.querySelectorAll(".carousel").forEach(c => {
 .ch-nums a { width: 52px; height: 52px; border: var(--rule-hair) solid currentColor; border-radius: 50%; display: grid; place-items: center; font: var(--serif-small) var(--text-xl)/1 var(--font-display); color: inherit; text-decoration: none; font-variant-numeric: lining-nums; }
 .ch-nums a:hover { background: color-mix(in oklab, currentColor 15%, transparent); }
 .stop.solo > .n { display: none; }
+.stop { padding-block: var(--space-lg); }
+.stop .body > :last-child > :last-child, .stop .txt > :last-child { margin-bottom: 0; }
 @media (max-width: 40rem) { .ch-nums a { width: 40px; height: 40px; font-size: var(--text-lg); } }
 </style>
 </body>
