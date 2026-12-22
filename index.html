@@ -1551,10 +1551,14 @@ hairline({
     const spot = () => h.getBoundingClientRect().top + scrollY - gap;
     // pictures above can load while scrolling and push the heading down, so check again when the scroll ends
     const fix = () => { if (Math.abs(h.getBoundingClientRect().top - gap) > 4) scrollTo({ top: spot(), behavior: "instant" }); };
-    hold = Date.now() + 2500;
+    const t0 = Date.now(); hold = t0 + 5000;
     scrollTo({ top: spot(), behavior: "smooth" });
-    let done = false; const end = () => { if (done) return; done = true; fix(); setTimeout(fix, 400); };
-    addEventListener("scrollend", end, { once: true }); setTimeout(end, 1600);
+    // wait until the scroll has come to rest, then put the heading exactly at the top
+    let lastS = -1, still = 0;
+    const iv = setInterval(() => {
+      still = scrollY === lastS ? still + 1 : 0; lastS = scrollY;
+      if (still >= 2 || Date.now() - t0 > 4000) { fix(); if (Math.abs(h.getBoundingClientRect().top - gap) <= 4 || Date.now() - t0 > 4000) { clearInterval(iv); lastY = scrollY; hold = Date.now() + 300; } else still = 0; }
+    }, 150);
     history.replaceState(null, "", "#gaden");
   });
   const update = () => {
