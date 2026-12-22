@@ -841,12 +841,12 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 <h3 data-ek="lg46">Huskereglen på 30 sekunder</h3>
 <p data-ek="lg47">Se først på silhuetten, så på vinduerne og til sidst på facadens pynt.</p>
 <ul class="lq-list">
-<li><img alt="Søtorvet ved Søerne, et eksempel på historicisme" height="360" loading="lazy" src="img/sty-historicisme.jpg" width="480"/><div data-ek="lg48"><b>Pynt og tårne</b> ca. 1850 til 1915</div></li>
-<li><img alt="Hornbækhus på Nørrebro, et eksempel på nyklassicisme" height="360" loading="lazy" src="img/sty-nyklassicisme.jpg" width="480"/><div data-ek="lg49"><b>Symmetri og ro</b> ca. 1915 til 1935</div></li>
-<li><img alt="Bellavista i Klampenborg, et eksempel på funktionalisme" height="360" loading="lazy" src="img/sty-funkis.jpg" width="480"/><div data-ek="lg50"><b>Fladt tag og hjørnevinduer</b> ofte 1930’erne</div></li>
-<li><img alt="Bispeparken i København NV, et eksempel på den funktionelle tradition" height="360" loading="lazy" src="img/sty-tradition.jpg" width="480"/><div data-ek="lg51"><b>Mursten, tegltag og altaner</b> ofte 1940’erne til 60’erne</div></li>
-<li><img alt="Høje Gladsaxe, et eksempel på industrialiseret modernisme" height="360" loading="lazy" src="img/sty-beton.jpg" width="480"/><div data-ek="lg52"><b>Beton og gentagelse</b> ofte 1960 til 1980</div></li>
-<li><img alt="Dalgas Have på Frederiksberg, et eksempel på postmodernisme" height="360" loading="lazy" src="img/sty-postmoderne.jpg" width="480"/><div data-ek="lg53"><b>Buer og leg med gamle former</b> ofte 1980’erne og 90’erne</div></li>
+<li><img alt="Søtorvet ved Søerne, et eksempel på historicisme" height="360" loading="lazy" src="img/sty-historicisme.jpg" width="480"/><span class="lq-style" data-ek="lgs1">Historicisme</span><div data-ek="lg48"><b>Pynt og tårne</b> ca. 1850 til 1915</div></li>
+<li><img alt="Hornbækhus på Nørrebro, et eksempel på nyklassicisme" height="360" loading="lazy" src="img/sty-nyklassicisme.jpg" width="480"/><span class="lq-style" data-ek="lgs2">Nyklassicisme</span><div data-ek="lg49"><b>Symmetri og ro</b> ca. 1915 til 1935</div></li>
+<li><img alt="Bellavista i Klampenborg, et eksempel på funktionalisme" height="360" loading="lazy" src="img/sty-funkis.jpg" width="480"/><span class="lq-style" data-ek="lgs3">Funktionalisme</span><div data-ek="lg50"><b>Fladt tag og hjørnevinduer</b> ofte 1930’erne</div></li>
+<li><img alt="Bispeparken i København NV, et eksempel på den funktionelle tradition" height="360" loading="lazy" src="img/sty-tradition.jpg" width="480"/><span class="lq-style" data-ek="lgs4">Den funktionelle tradition</span><div data-ek="lg51"><b>Mursten, tegltag og altaner</b> ofte 1940’erne til 60’erne</div></li>
+<li><img alt="Høje Gladsaxe, et eksempel på industrialiseret modernisme" height="360" loading="lazy" src="img/sty-beton.jpg" width="480"/><span class="lq-style" data-ek="lgs5">Industrialiseret modernisme</span><div data-ek="lg52"><b>Beton og gentagelse</b> ofte 1960 til 1980</div></li>
+<li><img alt="Dalgas Have på Frederiksberg, et eksempel på postmodernisme" height="360" loading="lazy" src="img/sty-postmoderne.jpg" width="480"/><span class="lq-style" data-ek="lgs6">Postmodernisme</span><div data-ek="lg53"><b>Buer og leg med gamle former</b> ofte 1980’erne og 90’erne</div></li>
 </ul>
 <p class="lq-credit" data-ek="lg-cr">Fotos fra Wikimedia Commons: Kenneth Sørensen (CC BY-SA 3.0), Ramblersen2 (CC0), Jens Cederskjold (CC BY-SA 2.0), Leif Jørgensen (CC BY-SA 4.0), Jane Mejdahl (CC BY-SA 2.0) og Brandsen (CC BY-SA 4.0).</p>
 <h4 data-ek="lg54">Se også på placeringen</h4>
@@ -2013,12 +2013,13 @@ document.querySelectorAll(".carousel").forEach(c => {
 @media (max-width: 40rem) { .lg-quick { padding: var(--space-lg); } .lg-quick li { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 </style>
 <style>
-.lg-quick ul.lq-list li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--space-md); align-items: center; }
+.lg-quick ul.lq-list li { display: grid; grid-template-columns: 7.5rem minmax(0, 13rem) minmax(0, 1fr); gap: var(--space-md); align-items: center; }
+.lq-style { font: var(--serif-small) var(--text-lg)/1.25 var(--font-display); color: var(--color-accent); }
 .lq-list img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 2px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.15); filter: saturate(0.85); }
 .lq-list li > div { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: var(--space-md); align-items: center; color: var(--color-ink-2); }
 .lq-list li > div b { font-weight: 500; color: var(--color-ink); font-size: var(--text-lg); }
 .lq-credit { margin-top: var(--space-md) !important; font-size: var(--text-xs, 0.75rem); color: var(--color-muted); }
-@media (max-width: 40rem) { .lg-quick ul.lq-list li { grid-template-columns: 6rem minmax(0, 1fr); gap: var(--space-sm); } .lq-list li > div { grid-template-columns: minmax(0, 1fr); gap: 0; } .lq-list li > div b { font-size: var(--text-base, 1rem); } }
+@media (max-width: 40rem) { .lg-quick ul.lq-list li { grid-template-columns: 6rem minmax(0, 1fr); gap: 0 var(--space-sm); } .lq-list img { grid-row: span 2; } .lq-style { font-size: var(--text-base, 1rem); align-self: end; } .lq-list li > div { align-self: start; } .lq-list li > div { grid-template-columns: minmax(0, 1fr); gap: 0; } .lq-list li > div b { font-size: var(--text-base, 1rem); } }
 </style>
 </body>
 </html>
