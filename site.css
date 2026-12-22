@@ -178,6 +178,7 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 .carousel .ctrack::-webkit-scrollbar { display: none; }
 .carousel figure { flex: 0 0 100%; scroll-snap-align: start; margin: 0; }
 .carousel img, .carousel video { display: block; width: 100%; height: clamp(15rem, 56vw, 34rem); object-fit: cover; object-position: 50% 35%; background: var(--color-paper-2); }
+.carousel img, .carousel video { box-shadow: 0 1px 3px oklch(30% 0.03 55 / 0.16); }
 .carousel video { object-fit: contain; }
 .carousel img.fit { object-fit: contain; }
 .carousel img.plain { filter: none; background: #fff; }
