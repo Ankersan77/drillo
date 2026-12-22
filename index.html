@@ -8,7 +8,7 @@
 <meta content="En personlig byvandring gennem København fra 1950 til 1975, lavet som en lille hjemmeside med kort, rute, historiske fotos og arkitektur. Øverst står seks huse på række som en interaktiv stregtegning, og hvert hus fører til sit kapitel. Ligner et udstillingskatalog eller et byvandringshæfte på kalket papir med matterede fotografier." name="claude:search"/>
 <meta content="En byvandring gennem seks hjem i København fra 1950 til i dag, med kort, gamle fotografier og historien om hver adresse." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&amp;family=Hanken+Grotesk:wght@400&amp;family=Caveat:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&amp;family=Hanken+Grotesk:wght@400;600&amp;family=Caveat:wght@500&amp;display=swap" rel="stylesheet"/>
 <style>
 /* Hallmark · shape: Long Document, chaptered, with one map · genre: editorial · theme: Atelier (deal 3/3, seed personal-city-walk-gift-1ea6·22d9a05f·2026-12-21·r0) · redesign: full
  * hero: Stage · nav: masthead, wordmark left, chapters right · footer: colophon · imagery: photographs (archive prints) · signature: six homes in a row as a Hairline figure that lifts the one under the pointer
@@ -94,7 +94,7 @@ a:active { color: var(--color-accent); }
 <header class="mast"><div class="wrap">
 <a class="mark" href="#top">Tour de Drillo</a>
 <nav aria-label="Kapitler">
-<a href="#stop-0">Onsbjerg Allé</a><a href="#stop-1">Thomas Laubs Gade</a><a href="#stop-2">Otto Mallings Gade</a><a href="#stop-3">Reersøgade</a><a href="#stop-4">Masnedøgade</a><a href="#stop-5">Vennelyst</a><a href="#stop-6">Sonnerupvej 88</a><a href="#stop-bk">Brønshøj Boldklub</a><a href="#stop-8">Nørre Allé</a><a href="#stop-9">Sonnerupvej 91A</a><a href="#stop-10">Sankt Nikolaj Vej</a><a href="#stop-cafe">Café Lindevang</a><a href="#stop-11">Onsbjerg Allé</a><a href="#tid">Tidslinje</a><a href="#husene">Arkitekturhistorien</a>
+<a href="#top">Start</a><a href="#oesterbro">Østerbro</a><a href="#haven">Kolonihaven</a><a href="#husum">Brønshøj</a><a href="#egne">Nørrebro/Frederiksberg</a><a href="#hjem">Onsbjerg Allé</a><a href="#tid">Sjove facts</a>
 </nav>
 </div></header>
 <div class="air">
@@ -317,9 +317,9 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 .adr dl { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: 0; margin: 0; font-size: var(--text-sm); }
 .adr dt, .adr dd { padding-block: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); }
 .adr dt:first-of-type, .adr dd:first-of-type { border-top: 0; }
-.adr dt { color: var(--color-ink); }
+.adr dt { color: var(--color-ink); font-weight: 600; padding-right: var(--space-md); }
 .adr dd { margin: 0; color: var(--color-ink-2); }
-@media (max-width: 32rem) { .adr dl { grid-template-columns: minmax(0, 1fr); } .adr dd { border-top: 0; padding-top: 0; } }
+@media (max-width: 32rem) { .adr dl { grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr); } .adr dt { padding-right: var(--space-sm); } }
 .arch { margin: var(--space-xl) 0; padding: var(--space-xl); }
 .arch > * { position: relative; }
 .arch p + p { margin-top: var(--space-sm); }
@@ -337,8 +337,7 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 <h3 data-ek="t16">Onsbjerg Allé 37</h3>
 <div class="meta"><span>Start om morgenen</span><a data-q="Onsbjerg Allé 37, 2860 Søborg">Vis på kort</a></div>
 <div class="body one"><div class="txt read">
-<p data-ek="t18">Vi starter og slutter på Onsbjerget... jeg kommer og henter dig og så skal vi en tur gene,  første stop er en baggård på Østerbro og et København med sporvogne, små lejligheder og cykler overalt.</p>
-<p data-ek="t19">Ruten følger livet i rækkefølge. Undervejs er der fakta om hvert sted og om tiden dengang, og billeder fra dengang. Resten skal guiden selv fortælle. Om huset her kan I læse til sidst, når I kommer hjem.</p>
+<p data-ek="t18">Vi starter og slutter på Onsbjerget... jeg kommer og henter dig, og ruten følger dine hjem i rækkefølge...  første stop er en baggård på Østerbro og et København med sporvogne, små lejligheder og cykler overalt.</p>
 </div></div>
 </div>
 </article>
@@ -428,8 +427,11 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 <dt data-ek="t33">Nyt navn</dt><dd data-ek="t34">Thomas Laubs Gade fra 1930, fordi Mariegade blev forvekslet med Marievej i Hellerup</dd>
 <dt data-ek="t39">Grunden</dt><dd data-ek="t40">617 m², med servitutter tilbage til 1902</dd>
 </dl></div>
-<p data-ek="t41">Nr. 10 er en klassisk københavnsk ejendom med forhus ud til gaden, en port og et baghus. Forhuset er fra 1906 og baghuset fra 1910, og mellem dem ligger den gård, din søster husker. Det var her, man legede, når man var gået gennem porten.</p>
+<p data-ek="t41">Nr. 10 er en klassisk københavnsk ejendom med forhus ud til gaden, en port og et baghus. Forhuset er fra 1906 og baghuset fra 1910, og mellem dem ligger den gård I legede i.</p>
 <p data-ek="t42">Da huset blev bygget, hed gaden Mariegade. Den fik først sit nuværende navn i 1930, så da du blev født, havde den kun heddet Thomas Laubs Gade i 20 år. Thomas Laub (1852 til 1927) var organist og komponist og skrev især kirkemusik, sange og folkeviser.</p>
+<h5 data-ek="tl1">Hvem var Thomas Laub?</h5>
+<figure class="port"><img alt="Portræt af organisten Thomas Laub med briller og stort overskæg, omkring 1900" loading="lazy" src="img/thomas-laub.jpg"/><figcaption data-ek="tl3"><b>Thomas Laub</b><br/>1852 til 1927<br/>Organist og komponist</figcaption></figure>
+<p data-ek="tl2">Thomas Laub blev født på Fyn i 1852 og var først organist i Helligåndskirken og fra 1891 i Holmens Kirke i over 30 år. Han ville have kirkesangen tilbage til de gamle, enkle salmemelodier og blev en af de store fornyere af dansk kirkemusik. Sammen med Carl Nielsen udgav han sangsamlingen En Snes danske Viser i 1915 og 1917.</p>
 </div>
 <div>
 </div>
@@ -615,7 +617,7 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 <div>
 <h3 data-ek="bk0">Brønshøj Boldklub</h3>
 <div class="meta"><span data-ek="bk1">Fra omkring 1960</span><span data-ek="bk2">Rådvadsvej i mosen og Tingbjerg</span></div>
-<div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="Mål med gult net foran tribunen på Tingbjerg Idrætspark" loading="lazy" src="img/tingbjerg-idraetspark.jpg"/><figcaption data-ek="bk3">Tingbjerg Idrætspark, klubbens hjemmebane i dag.</figcaption></figure><figure><img alt="Den overdækkede tribune med gule og sorte sæder på Tingbjerg Idrætspark" loading="lazy" src="img/tingbjerg-tribune.jpg"/><figcaption data-ek="bk4">Tribunen i Tingbjerg, 2005.</figcaption></figure><figure><img alt="Holdene hilser på hinanden på midten af banen i Tingbjerg i forårssol, set fra tribunen" loading="lazy" src="img/bk-tingbjerg-2019.jpg"/><figcaption data-ek="bk21">Kampstart i Tingbjerg, april 2019.</figcaption></figure><figure><img alt="To smilende på tribunen med kampprogrammet til Brønshøj mod IF Lyseng" loading="lazy" src="img/bk-kampprogram-2025.jpg" style="object-position:50% 75%"/><figcaption data-ek="bk22">Brønshøj mod IF Lyseng, 27. september 2025.</figcaption></figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
+<div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="Mål med gult net foran tribunen på Tingbjerg Idrætspark" loading="lazy" src="img/tingbjerg-idraetspark.jpg"/><figcaption data-ek="bk3">Tingbjerg Idrætspark, klubbens hjemmebane i dag.</figcaption></figure><figure><img alt="Den overdækkede tribune med gule og sorte sæder på Tingbjerg Idrætspark" loading="lazy" src="img/tingbjerg-tribune.jpg"/><figcaption data-ek="bk4">Tribunen i Tingbjerg, 2005.</figcaption></figure><figure><img alt="Holdene hilser på hinanden på midten af banen i Tingbjerg i forårssol, set fra tribunen" loading="lazy" src="img/bk-tingbjerg-2019.jpg"/><figcaption data-ek="bk21">Kampstart i Tingbjerg, april 2019.</figcaption></figure><figure><img alt="To smilende på tribunen med kampprogrammet til Brønshøj mod IF Lyseng" loading="lazy" src="img/bk-kampprogram-2025.jpg" style="object-position:50% calc(75% + 60px)"/><figcaption data-ek="bk22">Brønshøj mod IF Lyseng, 27. september 2025.</figcaption></figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
 <p class="fam" data-ek="bk5">Du spillede i Brønshøj Boldklub fra omkring 1960.</p>
 <div class="body one"><div class="txt read">
 <div class="adr"><h4 data-ek="bk6">Klubbens baner</h4><dl>
