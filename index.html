@@ -295,6 +295,8 @@ html:has(.lb[open]) { overflow: hidden; }
 .meta > span:not(.walk) + span::before, .meta > span + a::before { content: ""; display: inline-block; width: 1px; height: 0.9em; background: var(--color-rule); margin: 0 var(--space-sm); vertical-align: -0.1em; }
 .meta a { color: var(--color-ink); cursor: pointer; text-decoration: underline; text-decoration-color: var(--color-accent); }
 .meta a[data-q] { display: none; }
+.stop h3 { line-height: 1; }
+.stop h3 + .meta { margin-top: 0 !important; line-height: 1.3; }
 .walk { display: inline-flex; align-items: center; min-height: 24px; padding: 0 var(--space-xs); margin-right: var(--space-sm); border: var(--rule-hair) solid var(--color-accent); border-radius: var(--radius-pill); color: var(--color-accent); font-size: var(--text-xs); }
 .fam { font: var(--serif-small) var(--text-xl)/1.4 var(--font-display); font-style: italic; color: var(--color-ink); max-width: 44ch; margin: 0 0 var(--space-xl); }
 .body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-md) var(--space-2xl); align-items: start; }
@@ -618,7 +620,7 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 <div class="n">BK</div>
 <div>
 <h3 data-ek="bk0">Brønshøj Boldklub</h3>
-<div class="meta"><span data-ek="bk1">Fra omkring 1960</span><span data-ek="bk2">Rådvadsvej i mosen og Tingbjerg</span></div>
+<div class="meta"><span data-ek="bk2">Rådvadsvej i mosen og Tingbjerg</span></div>
 <div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="Mål med gult net foran tribunen på Tingbjerg Idrætspark" loading="lazy" src="img/tingbjerg-idraetspark.jpg"/><figcaption data-ek="bk3">Tingbjerg Grounds</figcaption></figure><figure><img alt="Den overdækkede tribune med gule og sorte sæder på Tingbjerg Idrætspark" loading="lazy" src="img/tingbjerg-tribune.jpg"/><figcaption data-ek="bk4">Tribunen i Tingbjerg, 2005.</figcaption></figure><figure><img alt="Holdene hilser på hinanden på midten af banen i Tingbjerg i forårssol, set fra tribunen" loading="lazy" src="img/bk-tingbjerg-2019.jpg"/><figcaption data-ek="bk21">Kampstart i Tingbjerg, april 2019.</figcaption></figure><figure><img alt="To smilende på tribunen med kampprogrammet til Brønshøj mod IF Lyseng" loading="lazy" src="img/bk-kampprogram-2025.jpg" style="object-position:50% calc(75% + 60px)"/><figcaption data-ek="bk22">Brønshøj mod IF Lyseng, 27. september 2025.</figcaption></figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
 <p class="fam" data-ek="bk5">Kun når vi skider...<br/></p>
 <div class="body one"><div class="txt read">
@@ -680,7 +682,7 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 <div class="n">8</div>
 <div>
 <h3 data-ek="t223">Sonnerupvej 91A</h3>
-<div class="meta"><span data-ek="mstop-9-1">Tilbage til Brønshøj</span><span data-ek="mstop-9-2">kør ca. 6,5 km</span><a data-q="Sonnerupvej 91A, 2700 Brønshøj">Vis på kort</a></div>
+<div class="meta"><span data-ek="mstop-9-1">Tilbage til Brønshøj</span><a data-q="Sonnerupvej 91A, 2700 Brønshøj">Vis på kort</a></div>
 <div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="Gul sporvogn på linje 7 ved Frederikssundsvej og Sonnerupvej i marts 1970" loading="lazy" src="img/sonnerupvej-linje7-1970.jpg"/><figcaption data-ek="t224">For enden af Sonnerupvej, 14. marts 1970.</figcaption></figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
 <p class="fam" data-ek="t226">Efter Nørre Allé gik turen tilbage til Brønshøj igen, til genboen, skråt over for farmor og farfar på nr. 88.</p>
 <div class="body one"><div class="txt read">
@@ -700,9 +702,9 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 <div class="n">9</div>
 <div>
 <h3 data-ek="t239">Sankt Nikolaj Vej</h3>
-<div class="meta"><span data-ek="mstop-10-1">Sidste adresse før huset</span><span data-ek="mstop-10-2">Frederiksberg</span><span data-ek="mstop-10-3">kør ca. 6 km</span><a data-q="Sankt Nikolaj Vej, 1953 Frederiksberg C">Vis på kort</a></div>
+<div class="meta"><span data-ek="mstop-10-1">Sidste adresse før huset</span><span data-ek="mstop-10-2">Frederiksberg</span><a data-q="Sankt Nikolaj Vej, 1953 Frederiksberg C">Vis på kort</a></div>
 <div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="Sankt Nikolaj Vej i dag med etageejendomme i gule og røde mursten" loading="lazy" src="img/sankt-nikolaj-vej-i-dag.jpg"/><figcaption data-ek="t240">Sankt Nikolaj Vej i dag.</figcaption></figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
-<p class="fam" data-ek="t241">Her boede I kun et par måneder, inden I flyttede til Onsbjerg Allé den 1. juli 1977... og så har jeg aldrig rigtig forstået hvorfor vi ligger trykket som vi gør i Sankt Nikolaj ;)</p>
+<p class="fam" data-ek="t241">Jeg har aldrig rigtig forstået hvorfor vi ligger trykket som vi gør i Sankt Nikolaj ;)</p>
 <div class="body">
 <div class="txt">
 <div class="adr"><h4 data-ek="t242">Adressens historie</h4><dl>
@@ -1911,9 +1913,14 @@ hairline({
       go.disabled = true; msg.textContent = "Gemmer…";
       try {
         await loadPurify();
-        changed.forEach((el) => { edits[el.dataset.ek] = clean(el.innerHTML); });
         const res = await fetch(location.href, { cache: "no-store" });
         const src = await res.text();
+        // start from the edits saved now, not the ones this page loaded with, so nothing saved since is lost
+        const m = src.match(/<script type="application\/json" id="text-edits">([\s\S]*?)<\/script>/);
+        let fresh = {}; try { fresh = m ? (JSON.parse(m[1]) || {}) : {}; } catch (e) { fresh = {}; }
+        changed.forEach((el) => { fresh[el.dataset.ek] = clean(el.innerHTML); });
+        Object.keys(fresh).forEach((k) => { if (!document.querySelector('[data-ek="' + k + '"]')) delete fresh[k]; });
+        edits = fresh;
         const json = JSON.stringify(edits).replace(/</g, "\\u003c");
         const next = src.replace(/(<script type="application\/json" id="text-edits">)[\s\S]*?(<\/script>)/, (m, a, b) => a + json + b);
         if (next === src || !/^<!DOCTYPE html>/i.test(next.trimStart())) throw new Error("source");
