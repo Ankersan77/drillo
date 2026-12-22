@@ -111,7 +111,7 @@ a:active { color: var(--color-accent); }
 <div><b data-ek="f2a">Frokost</b><span data-ek="f2b">På Cafe Lindevang</span></div>
 <div><b data-ek="g1a">Ja ja, og Bil</b><span data-ek="g1b">For resten af turen</span></div>
 </div>
-<p class="intro" data-ek="t12">Vi skal på hyggetur rundt på dine hjemmebaner!<br/>Vi starter på Onsbjerget, skal hele vejen fra lejligheden i Thomas Laubs Gade, over weekenderne i Vennelyst, til Brønshøj, Nørre Bro, Frederiksberg og til sidst hjem igen. Mellem kvartererne kører vi, men vi skal ud og kigge os om, hist og her... Jeg har forberedt lidt lokal historiske lækkerier og så er røverhistorierne op til dig.... jaja, og så skyller vi efter og snupper en frokost på Cafe Lindevang når vi bliver sultne. Jeg glæder mig til en hyggedag med dig far </p>
+<p class="intro" data-ek="t12">Vi skal på hyggetur rundt på dine hjemmebaner!<br/><br/>Vi starter på Onsbjerget, skal hele vejen fra lejligheden i Thomas Laubs Gade, over weekenderne i Vennelyst, til Brønshøj, Nørre Bro, Frederiksberg og til sidst hjem igen. Mellem kvartererne kører vi, men vi skal ud og kigge os om, hist og her... <br/><br/>Jeg har forberedt lidt lokal historiske lækkerier og så er røverhistorierne op til dig.... jaja, og så skyller vi efter og snupper en frokost på Cafe Lindevang når vi bliver sultne. Jeg glæder mig til en hyggedag med dig far </p>
 </div>
 </div></section>
 </div>
@@ -418,7 +418,7 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 <div>
 <h3 data-ek="t25">Thomas Laubs Gade 10</h3>
 <div class="meta"><span class="walk" data-ek="mstop-1-1">Gåtur starter</span><span data-ek="mstop-1-2">Hjemmet 1950 til ca. 1959</span><a data-q="Thomas Laubs Gade 10, 2100 København Ø">Vis på kort</a></div>
-<div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="To børn på fortovet ved et gadehjørne på Østerbro i 1950’erne, med en kolonialhandel og en parfumeforretning i baggrunden" loading="lazy" src="img/fam-thomas-laubs-gade.jpg"/><figcaption data-ek="t26">Familiefoto fra Thomas Laubs Gade, 1950’erne.</figcaption></figure><figure>
+<div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="To børn på fortovet ved et gadehjørne på Østerbro i 1950’erne, med en kolonialhandel og en parfumeforretning i baggrunden" loading="lazy" src="img/fam-thomas-laubs-gade.jpg"/><figcaption data-ek="t26">En kælen ung drillo i tidens mode, med Bibi og farmor i Thomas Laubs Gade, i ca 1954.</figcaption></figure><figure>
 <img alt="Thomas Laubs Gade i dag med ejendomme i røde mursten over en hvid stueetage" loading="lazy" src="img/thomas-laubs-gade-i-dag.jpg"/>
 <figcaption data-ek="t53">Thomas Laubs Gade i dag.</figcaption>
 </figure><figure><img alt="Luftfoto over Kildevældsparken, Sankt Kjelds Plads og Østerbro i 1953" loading="lazy" src="img/kildevaeldsparken-luftfoto-1953.jpg"/><figcaption data-ek="ny1"><b>Kildevældsparken fra luften, 21. april 1953.</b> Med Sankt Kjelds Plads og Østerbro, mens du boede i Thomas Laubs Gade.</figcaption></figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
@@ -1915,15 +1915,16 @@ hairline({
         await loadPurify();
         const res = await fetch(location.href, { cache: "no-store" });
         const src = await res.text();
-        // start from the edits saved now, not the ones this page loaded with, so nothing saved since is lost
-        const m = src.match(/<script type="application\/json" id="text-edits">([\s\S]*?)<\/script>/);
-        let fresh = {}; try { fresh = m ? (JSON.parse(m[1]) || {}) : {}; } catch (e) { fresh = {}; }
-        changed.forEach((el) => { fresh[el.dataset.ek] = clean(el.innerHTML); });
-        Object.keys(fresh).forEach((k) => { if (!document.querySelector('[data-ek="' + k + '"]')) delete fresh[k]; });
-        edits = fresh;
-        const json = JSON.stringify(edits).replace(/</g, "\\u003c");
-        const next = src.replace(/(<script type="application\/json" id="text-edits">)[\s\S]*?(<\/script>)/, (m, a, b) => a + json + b);
-        if (next === src || !/^<!DOCTYPE html>/i.test(next.trimStart())) throw new Error("source");
+        // write the new text straight into the page's own source, so there is no old text left underneath
+        const doc = new DOMParser().parseFromString(src, "text/html");
+        const st = doc.getElementById("text-edits");
+        let old = {}; try { old = st ? (JSON.parse(st.textContent) || {}) : {}; } catch (e) { old = {}; }
+        Object.keys(old).forEach((k) => { const t = doc.querySelector('[data-ek="' + k + '"]'); if (t) t.innerHTML = clean(old[k]); });
+        changed.forEach((el) => { const t = doc.querySelector('[data-ek="' + el.dataset.ek + '"]'); if (t) t.innerHTML = clean(el.innerHTML); });
+        if (st) st.textContent = "{}";
+        edits = {};
+        const next = "<!DOCTYPE html>\n" + doc.documentElement.outerHTML;
+        if (!/<\/html>\s*$/i.test(next) || !doc.querySelector("[data-ek]")) throw new Error("source");
         await art.publish(next);
         leave(false); go.disabled = false;
         msg.textContent = "Gemt";
