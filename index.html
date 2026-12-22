@@ -1812,7 +1812,7 @@ hairline({
     raf = 0;
     const doc = document.documentElement, max = doc.scrollHeight - innerHeight;
     mast.style.setProperty("--prog", max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
-    const line = innerHeight * 0.3; let cur = -1;
+    const line = innerHeight * 0.45; let cur = -1;
     secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= line) cur = i; });
     links.forEach((a, i) => { a.classList.toggle("done", i < cur); if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
     const on = links[cur];
