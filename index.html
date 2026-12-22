@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Tour de Drillo</title>
-<link href="site.css?v=dbbcfe5f" rel="stylesheet"/>
+<link href="site.css?v=37964b9b" rel="stylesheet"/>
 <meta content="En personlig byvandring gennem København fra 1950 til 1975, lavet som en lille hjemmeside med kort, rute, historiske fotos og arkitektur. Øverst står seks huse på række som en interaktiv stregtegning, og hvert hus fører til sit kapitel. Ligner et udstillingskatalog eller et byvandringshæfte på kalket papir med matterede fotografier." name="claude:search"/>
 <meta content="En byvandring gennem seks hjem i København fra 1950 til i dag, med kort, gamle fotografier og historien om hver adresse." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -1541,34 +1541,27 @@ hairline({
   // the masthead: where you are, and how far you have come
   const mast = document.querySelector(".mast"), nav = mast.querySelector("nav"), links = [...nav.querySelectorAll("a")];
   const secs = links.map((a) => document.querySelector(a.getAttribute("href")));
-  let raf = 0, lastCur = -2, lastY = scrollY, hold = 0;
-  // a jump to Arkitekturen keeps the menu out of the way, so "Fra hus til hus" lands at the very top
+  let raf = 0, lastCur = -2;
+  // a jump to Arkitekturen puts "Fra hus til hus" right under the menu
   nav.addEventListener("click", (e) => {
     const a = e.target.closest('a[href="#gaden"]'); if (!a) return;
-    e.preventDefault(); a.blur(); mast.classList.add("away");
-    const h = document.querySelector("#gaden h2"), gap = 16;
+    e.preventDefault(); a.blur();
+    const h = document.querySelector("#gaden h2"), gap = mast.offsetHeight + 16;
     const spot = () => h.getBoundingClientRect().top + scrollY - gap;
     // pictures above can load while scrolling and push the heading down, so check again when the scroll ends
     const fix = () => { if (Math.abs(h.getBoundingClientRect().top - gap) > 4) scrollTo({ top: spot(), behavior: "instant" }); };
-    const t0 = Date.now(); hold = t0 + 5000;
+    const t0 = Date.now();
     scrollTo({ top: spot(), behavior: "smooth" });
     // wait until the scroll has come to rest, then put the heading exactly at the top
     let lastS = -1, still = 0;
     const iv = setInterval(() => {
       still = scrollY === lastS ? still + 1 : 0; lastS = scrollY;
-      if (still >= 2 || Date.now() - t0 > 4000) { fix(); if (Math.abs(h.getBoundingClientRect().top - gap) <= 4 || Date.now() - t0 > 4000) { clearInterval(iv); lastY = scrollY; hold = Date.now() + 300; } else still = 0; }
+      if (still >= 2 || Date.now() - t0 > 4000) { fix(); if (Math.abs(h.getBoundingClientRect().top - gap) <= 4 || Date.now() - t0 > 4000) { clearInterval(iv); } else still = 0; }
     }, 150);
     history.replaceState(null, "", "#gaden");
   });
   const update = () => {
     raf = 0;
-    // the menu slides away while scrolling down and comes back as soon as one scrolls up
-    const y = scrollY, dy = y - lastY;
-    if (Date.now() < hold) { lastY = y; mast.classList.add("away"); }
-    else if (y < mast.offsetHeight || mast.contains(document.activeElement)) mast.classList.remove("away");
-    else if (dy > 4) mast.classList.add("away");
-    else if (dy < -4) mast.classList.remove("away");
-    if (Math.abs(dy) > 4) lastY = y;
     const doc = document.documentElement, max = doc.scrollHeight - innerHeight;
     mast.style.setProperty("--prog", max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
     const line = innerHeight * 0.45; let cur = -1;
