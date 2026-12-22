@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Tour de Drillo</title>
-<link href="site.css?v=548c4b8a" rel="stylesheet"/>
+<link href="site.css?v=590a0153" rel="stylesheet"/>
 <meta content="En personlig byvandring gennem København fra 1950 til 1975, lavet som en lille hjemmeside med kort, rute, historiske fotos og arkitektur. Øverst står seks huse på række som en interaktiv stregtegning, og hvert hus fører til sit kapitel. Ligner et udstillingskatalog eller et byvandringshæfte på kalket papir med matterede fotografier." name="claude:search"/>
 <meta content="En byvandring gennem seks hjem i København fra 1950 til i dag, med kort, gamle fotografier og historien om hver adresse." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -1542,12 +1542,15 @@ hairline({
   // the masthead: where you are, and how far you have come
   const mast = document.querySelector(".mast"), nav = mast.querySelector("nav"), links = [...nav.querySelectorAll("a")];
   const secs = links.map((a) => document.querySelector(a.getAttribute("href")));
-  let raf = 0, lastCur = -2, lastY = scrollY;
+  let raf = 0, lastCur = -2, lastY = scrollY, hold = 0;
+  // a jump to Arkitekturen keeps the menu out of the way, so "Fra hus til hus" lands at the very top
+  nav.addEventListener("click", (e) => { const a = e.target.closest('a[href="#gaden"]'); if (a) { hold = Date.now() + 1500; mast.classList.add("away"); a.blur(); } });
   const update = () => {
     raf = 0;
     // the menu slides away while scrolling down and comes back as soon as one scrolls up
     const y = scrollY, dy = y - lastY;
-    if (y < mast.offsetHeight || mast.contains(document.activeElement)) mast.classList.remove("away");
+    if (Date.now() < hold) { lastY = y; mast.classList.add("away"); }
+    else if (y < mast.offsetHeight || mast.contains(document.activeElement)) mast.classList.remove("away");
     else if (dy > 4) mast.classList.add("away");
     else if (dy < -4) mast.classList.remove("away");
     if (Math.abs(dy) > 4) lastY = y;
