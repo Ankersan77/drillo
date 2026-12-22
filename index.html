@@ -15,7 +15,7 @@
 <header class="mast"><div class="wrap">
 <a class="mark" href="#top"><img alt="Tour de Drillo" height="307" src="img/tour-de-drillo-logo-3.png" width="1400"/></a>
 <nav aria-label="Kapitler">
-<a href="#top">Start</a><a href="#oesterbro">Østerbro</a><a href="#haven">Kolonihaven</a><a href="#husum">Brønshøj</a><a href="#egne">Nørrebro/Frederiksberg</a><a href="#hjem">Onsbjerg Allé</a><a href="#gaden">Arkitekturen</a><a href="#tid">Sjove facts</a>
+<a href="#oesterbro">Østerbro</a><a href="#haven">Kolonihaven</a><a href="#husum">Brønshøj</a><a href="#egne">Nørrebro/Frederiksberg</a><a href="#hjem">Onsbjerg Allé</a><a href="#gaden">Arkitekturen</a><a href="#tid">Sjove facts</a>
 </nav>
 </div></header>
 <div class="air">
@@ -1570,9 +1570,15 @@ hairline({
   // the masthead: where you are, and how far you have come
   const mast = document.querySelector(".mast"), nav = mast.querySelector("nav"), links = [...nav.querySelectorAll("a")];
   const secs = links.map((a) => document.querySelector(a.getAttribute("href")));
-  let raf = 0, lastCur = -2;
+  let raf = 0, lastCur = -2, lastY = scrollY;
   const update = () => {
     raf = 0;
+    // the menu slides away while scrolling down and comes back as soon as one scrolls up
+    const y = scrollY, dy = y - lastY;
+    if (y < mast.offsetHeight || mast.contains(document.activeElement)) mast.classList.remove("away");
+    else if (dy > 4) mast.classList.add("away");
+    else if (dy < -4) mast.classList.remove("away");
+    if (Math.abs(dy) > 4) lastY = y;
     const doc = document.documentElement, max = doc.scrollHeight - innerHeight;
     mast.style.setProperty("--prog", max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
     const line = innerHeight * 0.45; let cur = -1;
