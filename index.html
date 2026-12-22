@@ -105,7 +105,7 @@ a:active { color: var(--color-accent); }
 <p class="lead" data-ek="t2">En tur gennem dine steder</p>
 </div>
 <div class="hero-route" id="ruten">
-<p class="intro" data-ek="t12">Vi starter på Onsbjerget, skal hele vejen fra lejligheden i Thomas Laubs Gade, over weekenderne i Vennelyst, til Brønshøj, Nørre Bro, Frederiksberg og til sidst hjem igen. Mellem kvartererne kører vi, men vi skal ud og kigge os om, hist og her... Jeg har forberedt lidt lokal historiske og så er røverhistorierne op til dig.... og så er der frokost på Cafe Lindevang når vi bliver sultne </p>
+<p class="intro" data-ek="t12">Vi skal på hyggetur rundt på dine hjemmebaner!<br/>Vi starter på Onsbjerget, skal hele vejen fra lejligheden i Thomas Laubs Gade, over weekenderne i Vennelyst, til Brønshøj, Nørre Bro, Frederiksberg og til sidst hjem igen. Mellem kvartererne kører vi, men vi skal ud og kigge os om, hist og her... Jeg har forberedt lidt lokal historiske lækkerier og så er røverhistorierne op til dig.... jaja, og så skyller vi efter og snupper en frokost på Cafe Lindevang når vi bliver sultne. Jeg glæder mig til en hyggedag med dig far </p>
 <div class="mapcard stock"><svg aria-label="Kort over København med ruten og de ti stop" id="map" role="img"></svg></div>
 <div class="facts">
 <div><b data-ek="g0a">2 gåture</b><span data-ek="g0b">Østerbro og Brønshøj. </span></div>
@@ -285,6 +285,7 @@ html:has(.lb[open]) { overflow: hidden; }
 
 .stop { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 var(--space-lg); padding-block: var(--space-2xl); border-bottom: var(--rule-hair) solid var(--color-rule); scroll-margin-top: var(--space-3xl); transition: background-color var(--dur-long) var(--ease-out); }
 .stop .n { width: 52px; height: 52px; border-radius: 50%; border: var(--rule-hair) solid var(--color-ink); display: grid; place-items: center; font: var(--serif-small) var(--text-xl)/1 var(--font-display); color: var(--color-ink); background: var(--color-paper); position: sticky; top: var(--space-3xl); font-variant-numeric: lining-nums; }
+#stop-0 { grid-template-columns: minmax(0, 1fr); }
 .stop.home .n { background: var(--color-ink); color: var(--color-paper); }
 .stop.hl { background: color-mix(in oklab, var(--color-accent) 7%, transparent); }
 .stop h3 { font-size: var(--text-3xl); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); }
@@ -328,10 +329,9 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 <!-- START -->
 <section class="chap" id="start"><div class="w">
 <article class="stop home" id="stop-0">
-<div class="n">0</div>
 <div>
 <h3 data-ek="t16">Onsbjerg Allé 37</h3>
-<div class="meta"><span>Start om morgenen</span><span>Hjem igen, ca. 8,5 km</span><a data-q="Onsbjerg Allé 37, 2860 Søborg">Vis på kort</a></div>
+<div class="meta"><span>Start om morgenen</span><a data-q="Onsbjerg Allé 37, 2860 Søborg">Vis på kort</a></div>
 <div class="body one"><div class="txt read">
 <p data-ek="t18">Vi starter og slutter på Onsbjerget... jeg kommer og henter dig og så skal vi en tur gene,  første stop er en baggård på Østerbro og et København med sporvogne, små lejligheder og cykler overalt.</p>
 <p data-ek="t19">Ruten følger livet i rækkefølge. Undervejs er der fakta om hvert sted og om tiden dengang, og billeder fra dengang. Resten skal guiden selv fortælle. Om huset her kan I læse til sidst, når I kommer hjem.</p>
@@ -1836,6 +1836,7 @@ hairline({
 .editing [data-ek]:focus { outline: 2px solid var(--color-accent); background: color-mix(in oklab, var(--color-accent) 6%, transparent); }
 .editing .chap-hero [data-ek] { outline-color: color-mix(in oklab, var(--color-paper) 70%, transparent); }
 </style>
+
 <script id="text-edits" type="application/json">{}</script>
 <script>
 {
