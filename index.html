@@ -1,96 +1,17 @@
 <!DOCTYPE html>
 
-<html lang="da">
-<head>
+<html lang="da"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Tour de Drillo</title>
+<link href="site.css" rel="stylesheet"/>
 <meta content="En personlig byvandring gennem København fra 1950 til 1975, lavet som en lille hjemmeside med kort, rute, historiske fotos og arkitektur. Øverst står seks huse på række som en interaktiv stregtegning, og hvert hus fører til sit kapitel. Ligner et udstillingskatalog eller et byvandringshæfte på kalket papir med matterede fotografier." name="claude:search"/>
 <meta content="En byvandring gennem seks hjem i København fra 1950 til i dag, med kort, gamle fotografier og historien om hver adresse." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&amp;family=Hanken+Grotesk:wght@400;600&amp;family=Caveat:wght@500&amp;display=swap" rel="stylesheet"/>
-<style>
-/* Hallmark · shape: Long Document, chaptered, with one map · genre: editorial · theme: Atelier (deal 3/3, seed personal-city-walk-gift-1ea6·22d9a05f·2026-12-21·r0) · redesign: full
- * hero: Stage · nav: masthead, wordmark left, chapters right · footer: colophon · imagery: photographs (archive prints) · signature: six homes in a row as a Hairline figure that lifts the one under the pointer
- * axes: light/roman-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, the long chapters, set as a quiet document under ruled heads so the length reads as a catalogue, not a wall */
-@import url("./tokens.css");
-@import url("./base.css");
-:root {
-  --font-display: "Newsreader", Georgia, serif; --container: 1240px;
-  --map-park: oklch(89% 0.028 128); --map-water: oklch(88% 0.025 232); --map-shore: oklch(62% 0.045 240);
-  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  --fibre: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.85 0.12' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0 0.33 0 0 0 0.12 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
-}
-html { scroll-behavior: smooth; }
-body { color: var(--color-ink-2); line-height: 1.6; }
-h1, h2 { font-weight: var(--display-weight); color: var(--color-ink); }
-h3 { font-weight: var(--serif-small); color: var(--color-ink); }
-a { text-decoration-color: var(--color-accent); }
-a:hover { color: var(--color-ink); text-decoration-thickness: 2px; }
-a:active { color: var(--color-accent); }
-.wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
-.btn { white-space: nowrap; display: inline-flex; align-items: center; min-height: 52px; border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-pill); padding: 0 var(--space-lg); color: var(--color-ink); background: transparent; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
-.btn:hover { background: var(--color-ink); color: var(--color-paper); }
-.btn:active { background: var(--color-ink-2); color: var(--color-paper); }
-.link { white-space: nowrap; color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.2em; }
-.stock { position: relative; border-radius: 2px; background: var(--fibre) 0 0 / 220px, linear-gradient(160deg, var(--card-lit), var(--color-card) 55%, var(--card-shade)); box-shadow: var(--shadow-card), inset 1px 1px 0 var(--lit); text-shadow: 0 1px 0 var(--lit); }
-.stock::before { content: ""; position: absolute; inset: 0.875rem; border: var(--rule-hair) solid var(--color-card-edge); pointer-events: none; }
-.ruled { border-top: var(--rule-head) solid var(--color-ink); }
-.ruled > * + * { border-top: var(--rule-hair) solid var(--color-rule); }
-.dropcap::first-letter { float: left; font: var(--serif-small) 3.3em/0.8 var(--font-display); padding: 0.1em 0.1em 0 0; color: var(--color-accent); }
-.pencil { color: var(--color-pencil); font-size: var(--text-sm); }
-.pencil .link { white-space: normal; }
-.pencil i { display: inline-block; width: 3.5em; border-bottom: var(--rule-hair) solid var(--color-pencil); margin-right: var(--space-2xs); }
-@media (prefers-reduced-motion: no-preference) { .fade { animation: fade var(--dur-long) var(--ease-out) both; } @keyframes fade { from { opacity: 0; } } }
-</style>
 </head>
 <body>
 <script>document.documentElement.classList.add("js")</script>
-<style>
-.air { position: relative; isolation: isolate; background: var(--color-paper) url("img/air.webp") center / cover no-repeat; }
-.air::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); background-size: 180px; opacity: 0.16; mix-blend-mode: multiply; pointer-events: none; z-index: -1; }
-.mast { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.mast .wrap { display: flex; align-items: center; gap: var(--space-lg); min-height: 64px; }
-.mast .mark { font: var(--serif-small) var(--text-lg)/1 var(--font-display); color: var(--color-ink); text-decoration: none; flex: none; }
-.mast nav { display: flex; gap: var(--space-2xs); overflow-x: auto; scrollbar-width: none; margin-left: auto; }
-.mast nav a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-sm); font-size: var(--text-sm); color: var(--color-ink-2); text-decoration: none; border-radius: var(--radius-pill); }
-.mast nav a:hover { color: var(--color-ink); background: var(--color-paper-2); }
-.mast nav a:active { background: var(--color-paper-3); }
-@media (max-width: 48rem) { .mast .wrap { flex-wrap: wrap; gap: 0; padding-block: var(--space-xs); } .mast nav { margin-left: calc(var(--space-sm) * -1); width: 100%; } }
-.hero { display: grid; align-items: center; padding-block: var(--space-xl) var(--space-2xl); }
-.hero .wrap { display: block; }
-.gaden-sec { padding-block: var(--space-3xl) 0; border-top: var(--rule-head) solid var(--color-ink); }
-.gaden-sec .street { max-width: 820px; margin: 0 auto; }
-.gaden-sec + .styles { border-top: 0; }
-.hero h1 { font-size: var(--text-display); letter-spacing: var(--tracking-statement); line-height: 1.02; max-width: 16ch; }
-.hero .lead { margin-top: var(--space-lg); margin-bottom: 0; color: var(--color-ink-2); max-width: 30ch; }
-.hero .hand { margin-top: var(--space-xs); font: 500 clamp(4rem, 7vw + 1rem, 8rem)/0.9 "Caveat", "Segoe Print", "Bradley Hand", cursive; color: var(--color-accent); transform: rotate(-3deg); transform-origin: 0 50%; }
-.hero .hand + .lead { margin-top: var(--space-md); }
-.hero .acts { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; margin-top: var(--space-xl); }
-.street { padding: var(--space-lg) var(--space-xl) var(--space-lg); overflow: hidden; }
-#stage { margin: -11% 0 -9%; position: relative; z-index: 0; }
-.street .homes { margin-top: 0; }
-#stage { --hl-plate: var(--color-card); --hl-mid: var(--color-muted); --hl-edge: var(--color-ink-2); --hl-hi: var(--color-accent); --hl-lo: var(--color-rule); --hairline-stroke: 1; cursor: pointer; }
-.label { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs) var(--space-md); align-items: baseline; margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-card-edge); position: relative; }
-.label b { font-weight: 400; color: var(--color-ink); }
-.label span { color: var(--color-muted); font-size: var(--text-sm); }
-.label output { font: var(--serif-small) var(--text-lg)/1.2 var(--font-display); color: var(--color-ink); grid-column: 1 / -1; min-height: 1.2em; }
-.street { position: relative; }
-.hbox { position: absolute; z-index: var(--z-raised); width: min(15rem, calc(100% - 16px)); padding: var(--space-sm) var(--space-md) var(--space-md); background: var(--color-paper); border: var(--rule-hair) solid var(--color-ink); font-size: var(--text-sm); line-height: 1.45; color: var(--color-ink-2); }
-.hbox[hidden] { display: none; }
-.hbox b { display: block; font: var(--serif-small) var(--text-lg)/1.25 var(--font-display); color: var(--color-ink); padding-right: var(--space-lg); }
-.hbox span { display: block; color: var(--color-accent); margin-top: var(--space-2xs); }
-.hbox p { margin: var(--space-xs) 0; }
-.hbox::after { content: ""; position: absolute; left: var(--tip, 50%); bottom: -7px; width: 12px; height: 12px; background: var(--color-paper); border-right: var(--rule-hair) solid var(--color-ink); border-bottom: var(--rule-hair) solid var(--color-ink); transform: translateX(-50%) rotate(45deg); }
-.hbox-x { position: absolute; top: 2px; right: 2px; width: 40px; height: 40px; border: 0; background: none; color: var(--color-muted); font-size: var(--text-lg); cursor: pointer; border-radius: var(--radius-pill); }
-.hbox-x:hover { color: var(--color-ink); background: var(--color-paper-2); }
-.hbox-x:active { background: var(--color-paper-3); }
-.walkbtn { min-height: 44px; justify-self: start; margin-top: var(--space-xs); position: relative; }
-.homes { list-style: none; margin: var(--space-sm) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); font-size: var(--text-sm); position: relative; }
-.homes a { color: var(--color-ink-2); }
-@media (max-width: 60rem) { .hero { min-height: 0; } .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } .street { padding: var(--space-lg); } }
-</style>
 <header class="mast"><div class="wrap">
 <a class="mark" href="#top">Tour de Drillo</a>
 <nav aria-label="Kapitler">
@@ -115,52 +36,6 @@ a:active { color: var(--color-accent); }
 </div>
 </div></section>
 </div>
-<style>
-.route { padding-block: var(--space-2xl); border-top: var(--rule-head) solid var(--color-ink); }
-.route .top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl); align-items: end; margin-bottom: var(--space-xl); }
-.route h2 { max-width: 12ch; }
-.route .top p { max-width: 52ch; }
-.hero-route { margin-top: var(--space-xl); }
-.hero-route .intro { max-width: 60ch; margin: var(--space-xl) 0 0; font-size: var(--text-lead); line-height: 1.5; }
-.route { padding-top: var(--space-lg); border-top: 0; }
-.hero-route .facts { margin-top: var(--space-lg); }
-.hero-route .facts div { background: var(--color-paper); }
-.mapcard { padding: var(--space-md); }
-#map { width: 100%; height: auto; position: relative; }
-#map text { font-family: var(--font-body); }
-#map a { cursor: pointer; }
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); margin-top: var(--space-xl); }
-.facts div { background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); padding: var(--space-lg) var(--space-md); min-width: 0; }
-.facts b { display: block; font: var(--statement-weight) var(--text-2xl)/1.1 var(--font-display); color: var(--color-ink); }
-.facts span { display: block; margin-top: var(--space-2xs, 4px); font-size: var(--text-sm); color: var(--color-muted); }
-.facts { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-.facts b span, .facts b * { display: inline; margin: 0; font: inherit !important; color: inherit !important; }
-@media (max-width: 40rem) { .facts { gap: var(--space-xs); } .facts div { padding: var(--space-sm) var(--space-xs); } .facts b { font-size: var(--text-lg); overflow-wrap: anywhere; } .facts span { font-size: var(--text-xs); } }
-.go { display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-xl); align-items: center; }
-@media (max-width: 60rem) { .route .top { grid-template-columns: minmax(0, 1fr); } .facts { grid-template-columns: minmax(0, 1fr); } }
-</style>
-<style>.w { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }</style>
-<style>
-figure:not(.film) > img { cursor: zoom-in; }
-html:has(.lb[open]) { overflow: hidden; }
-.lb { --pad-y: var(--space-2xl); --pad-x: var(--space-2xl); position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: color-mix(in oklab, var(--color-ink) 95%, transparent); color: var(--color-paper); overflow: hidden; }
-.lb::backdrop { background: transparent; }
-.lb-view { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; touch-action: none; cursor: zoom-in; }
-.lb.zoomed .lb-view { cursor: grab; }
-.lb-view img { max-width: calc(100vw - 2 * var(--pad-x)); max-height: calc(100dvh - 2 * var(--pad-y) - var(--space-xl)); width: auto; height: auto; user-select: none; -webkit-user-drag: none; will-change: transform; }
-.lb-bar { position: absolute; top: var(--space-sm); left: var(--space-sm); right: var(--space-sm); display: flex; align-items: center; gap: var(--space-xs); pointer-events: none; }
-.lb-bar > * { pointer-events: auto; }
-.lb-n { margin-right: auto; padding-left: var(--space-xs); font-size: var(--text-sm); color: var(--color-paper-3); font-variant-numeric: tabular-nums; }
-.lb button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: var(--rule-hair) solid color-mix(in oklab, var(--color-paper) 40%, transparent); border-radius: var(--radius-pill); background: color-mix(in oklab, var(--color-ink) 70%, transparent); color: var(--color-paper); font-size: var(--text-xl); line-height: 1; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
-.lb button:hover { background: var(--color-paper); color: var(--color-ink); }
-.lb button:active { background: var(--color-paper-2); color: var(--color-ink); }
-.lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); }
-.lb-prev { left: var(--space-sm); } .lb-next { right: var(--space-sm); }
-.lb.single .lb-prev, .lb.single .lb-next { display: none; }
-.lb-cap { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; max-width: none; padding: var(--space-sm) var(--gutter) var(--space-md); text-align: center; font-size: var(--text-sm); color: var(--color-paper-2); background: color-mix(in oklab, var(--color-ink) 70%, transparent); pointer-events: none; }
-.lb-cap:empty { display: none; }
-@media (max-width: 40rem) { .lb { --pad-x: var(--space-xs); --pad-y: var(--space-3xl); } .lb-prev, .lb-next { top: auto; bottom: var(--space-3xl); transform: none; } }
-</style>
 <script>
 (() => {
   const d = document.createElement('dialog');
@@ -250,90 +125,6 @@ html:has(.lb[open]) { overflow: hidden; }
   v.addEventListener('pointercancel', end);
 })();
 </script>
-<style>
-.styles { padding-block: var(--space-3xl) var(--space-2xl); border-top: var(--rule-head) solid var(--color-ink); }
-.styles h2 { max-width: 14ch; }
-.styles .lede { max-width: 60ch; margin: var(--space-lg) 0 var(--space-2xl); font-size: var(--text-lead); line-height: 1.5; }
-.styles > .w > p:last-child { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); max-width: 70ch; }
-.sr, .tickrow { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: var(--space-xs) var(--space-lg); align-items: center; }
-.sr { padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.sr:first-of-type { border-top: var(--rule-hair) solid var(--color-ink); }
-.sn b { display: block; font: var(--serif-small) var(--text-xl)/1.2 var(--font-display); color: var(--color-ink); }
-.sn span, .se { font-size: var(--text-sm); color: var(--color-muted); }
-.sn span { display: block; margin-top: var(--space-3xs); }
-.sn span b { display: inline; font: 600 var(--text-sm)/inherit var(--font-body); color: var(--color-ink); }
-.track { position: relative; height: 12px; border-block: var(--rule-hair) solid var(--color-rule); }
-.track i { position: absolute; top: 2px; bottom: 2px; background: var(--color-ink-2); }
-.track em { position: absolute; top: -8px; bottom: -8px; border-inline: var(--rule-hair) solid var(--color-accent); background: color-mix(in oklab, var(--color-accent) 10%, transparent); }
-.ticks { position: relative; height: var(--space-lg); font-size: var(--text-xs); color: var(--color-muted); font-variant-numeric: tabular-nums; }
-.ticks span { position: absolute; transform: translateX(-50%); }
-.leg { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-md); }
-.leg i { display: inline-block; width: var(--space-lg); height: var(--space-sm); border-inline: var(--rule-hair) solid var(--color-accent); background: color-mix(in oklab, var(--color-accent) 10%, transparent); vertical-align: -1px; margin-right: var(--space-xs); }
-@media (max-width: 48rem) { .sr, .tickrow { grid-template-columns: minmax(0, 1fr); } .tickrow > div:first-child { display: none; } }
-
-.chap { padding-block: var(--section-gap-s) 0; }
-.chap > .w > header > div { display: flex; flex-direction: column-reverse; }
-.chap .yrs { margin: var(--space-sm) 0 0; }
-.chap > .w > header { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-lg) var(--space-2xl); align-items: end; padding-bottom: var(--space-xl); border-bottom: var(--rule-head) solid var(--color-ink); }
-.chap .yrs { font: var(--serif-small) var(--text-lg)/1.3 var(--font-display); font-style: italic; color: var(--color-accent); margin-bottom: var(--space-xs); }
-.chap h2 { font-size: var(--text-display-s); letter-spacing: var(--tracking-statement); }
-.chap header p { color: var(--color-ink-2); max-width: 46ch; }
-.era { margin: var(--space-2xl) 0 var(--space-lg); padding: var(--space-xl) var(--space-2xl); }
-.era h3 { font-size: var(--text-2xl); margin-bottom: var(--space-md); position: relative; }
-.era p { max-width: 68ch; position: relative; }
-.era p + p { margin-top: var(--space-md); }
-.era figure { margin: var(--space-xl) 0 0; max-width: 820px; position: relative; }
-@media (max-width: 48rem) { .chap > .w > header { grid-template-columns: minmax(0, 1fr); } .era { padding: var(--space-lg); } }
-
-.stop { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 var(--space-lg); padding-block: var(--space-2xl); border-bottom: var(--rule-hair) solid var(--color-rule); scroll-margin-top: var(--space-3xl); transition: background-color var(--dur-long) var(--ease-out); }
-.stop .n { width: 52px; height: 52px; border-radius: 50%; border: var(--rule-hair) solid var(--color-ink); display: grid; place-items: center; font: var(--serif-small) var(--text-xl)/1 var(--font-display); color: var(--color-ink); background: var(--color-paper); position: sticky; top: var(--space-3xl); font-variant-numeric: lining-nums; }
-#stop-0 { grid-template-columns: minmax(0, 1fr); }
-.stop.home .n { background: var(--color-ink); color: var(--color-paper); }
-.stop.hl { background: color-mix(in oklab, var(--color-accent) 7%, transparent); }
-.stop h3 { font-size: var(--text-3xl); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); }
-.meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) 0; margin: var(--space-sm) 0 var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
-.meta > span:not(.walk) + span::before, .meta > span + a::before { content: ""; display: inline-block; width: 1px; height: 0.9em; background: var(--color-rule); margin: 0 var(--space-sm); vertical-align: -0.1em; }
-.meta a { color: var(--color-ink); cursor: pointer; text-decoration: underline; text-decoration-color: var(--color-accent); }
-.meta a[data-q] { display: none; }
-.stop h3 { line-height: 1; }
-.stop h3 + .meta { margin-top: 0 !important; line-height: 1.3; }
-.walk { display: inline-flex; align-items: center; min-height: 24px; padding: 0 var(--space-xs); margin-right: var(--space-sm); border: var(--rule-hair) solid var(--color-accent); border-radius: var(--radius-pill); color: var(--color-accent); font-size: var(--text-xs); }
-.fam { font: var(--serif-small) var(--text-xl)/1.4 var(--font-display); font-style: italic; color: var(--color-ink); max-width: 44ch; margin: 0 0 var(--space-xl); }
-.body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-md) var(--space-2xl); align-items: start; }
-.body.one { grid-template-columns: minmax(0, 1fr); }
-.txt p { max-width: 66ch; }
-.txt > * + * { margin-top: var(--space-md); }
-.txt h5 { font: var(--serif-small) var(--text-xl)/1.25 var(--font-display); color: var(--color-ink); margin-top: var(--space-xl); }
-figure { margin: 0 0 var(--space-xl); }
-figure img { width: 100%; background: var(--color-paper-2); filter: sepia(0.22) saturate(0.85) contrast(0.96); box-shadow: var(--shadow-card); }
-figcaption { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-sm); line-height: 1.5; max-width: 60ch; }
-figcaption b { color: var(--color-ink); font-weight: 400; }
-.port { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--space-md); align-items: end; }
-.port figcaption { margin: 0; }
-
-.adr { margin: 0 0 var(--space-xl); padding: var(--space-xl) var(--space-xl) var(--space-lg); position: relative; border-radius: 2px; background: var(--fibre) 0 0 / 220px, linear-gradient(160deg, var(--card-lit), var(--color-card) 55%, var(--card-shade)); box-shadow: var(--shadow-card), inset 1px 1px 0 var(--lit); text-shadow: 0 1px 0 var(--lit); }
-.adr::before { content: ""; position: absolute; inset: 0.875rem; border: var(--rule-hair) solid var(--color-card-edge); pointer-events: none; }
-.adr > * { position: relative; }
-.adr dt, .adr dd { border-top-color: var(--color-card-edge) !important; }
-@media (max-width: 40rem) { .adr { padding: var(--space-lg) var(--space-lg) var(--space-md); } }
-.adr h4, .arch h4 { margin: 0 0 var(--space-sm); font: var(--serif-small) var(--text-lg)/1.3 var(--font-display); color: var(--color-ink); }
-.arch h4 span { display: block; font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-accent); margin-top: var(--space-2xs); }
-.adr dl { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: 0; margin: 0; font-size: var(--text-sm); }
-.adr dt, .adr dd { padding-block: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); }
-.adr dt:first-of-type, .adr dd:first-of-type { border-top: 0; }
-.adr dt { color: var(--color-ink); font-weight: 600; padding-right: var(--space-md); }
-.adr dd { margin: 0; color: var(--color-ink-2); }
-@media (max-width: 32rem) { .adr dl { grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr); } .adr dt { padding-right: var(--space-sm); } }
-.arch { margin: var(--space-xl) 0; padding: var(--space-xl); }
-.arch > * { position: relative; }
-.arch p + p { margin-top: var(--space-sm); }
-.arch .lk { margin-top: var(--space-lg); color: var(--color-ink); }
-.arch .lk b { font-weight: 400; }
-.arch ul { margin: var(--space-xs) 0 0; padding: 0; list-style: none; }
-.arch li { padding: var(--space-xs) 0 var(--space-xs) var(--space-lg); border-top: var(--rule-hair) solid var(--color-card-edge); font-size: var(--text-sm); }
-.arch li::before { content: ""; position: absolute; margin-left: calc(var(--space-lg) * -1); margin-top: 0.6em; width: var(--space-sm); height: 1px; background: var(--color-accent); }
-@media (max-width: 60rem) { .body { grid-template-columns: minmax(0, 1fr); } .stop { grid-template-columns: 44px minmax(0, 1fr); gap: 0 var(--space-md); } .stop .n { width: 40px; height: 40px; font-size: var(--text-lg); } .arch { padding: var(--space-lg); } }
-</style>
 <!-- START -->
 <section class="chap" id="start"><div class="w">
 <article class="stop home" id="stop-0">
@@ -347,58 +138,6 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 </article>
 </div></section>
 <!-- ØSTERBRO -->
-<style>
-.chap { padding-block: 0; }
-.chap-hero { position: relative; isolation: isolate; overflow: hidden; min-height: max(30rem, min(88svh, 52rem)); display: grid; align-items: end; background: var(--color-ink); color: var(--color-paper); margin-bottom: var(--space-2xl); }
-.ch-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); z-index: -2; filter: grayscale(1) sepia(0.28) contrast(1.06) brightness(0.92); transform-origin: 50% 50%; will-change: transform; }
-.chap-hero.color .ch-img { filter: sepia(0.18) saturate(0.95) contrast(1.02); }
-.chap-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in oklab, var(--color-ink) 92%, transparent) 0%, color-mix(in oklab, var(--color-ink) 55%, transparent) 38%, color-mix(in oklab, var(--color-ink) 8%, transparent) 72%), var(--grain); background-size: auto, 180px; }
-@media (prefers-reduced-motion: no-preference) { .ch-img { animation: kenburns 42s var(--ease-in-out) infinite alternate; } }
-@keyframes kenburns { from { transform: scale(1.04) translate(0, 0); } to { transform: scale(1.16) translate(var(--kx, -2%), var(--ky, -2%)); } }
-.ch-text { padding-block: var(--space-3xl) var(--space-2xl); }
-#haven .ch-text { padding-bottom: var(--space-md); }
-.ch-credit { display: none !important; }
-.ch-text .w > div:first-child { display: flex; flex-direction: column-reverse; }
-.chap .chap-hero h2 { color: var(--color-paper); font-size: var(--text-display); letter-spacing: var(--tracking-statement); max-width: 14ch; }
-.chap .chap-hero .yrs { font: italic var(--serif-small) var(--text-lg)/1.3 var(--font-display); color: var(--color-paper-3); margin-top: var(--space-sm); }
-.chap .chap-hero p { color: var(--color-paper-2); max-width: 52ch; margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.5; }
-.ch-film { display: inline-flex; align-items: center; min-height: 48px; margin-top: var(--space-lg); padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-paper); border-radius: var(--radius-pill); color: var(--color-paper); text-decoration: none; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
-.ch-film:hover { background: var(--color-paper); color: var(--color-ink); }
-.ch-film:active { background: var(--color-paper-2); color: var(--color-ink); }
-.ch-credit { position: absolute; right: var(--gutter); bottom: var(--space-sm); margin: 0; font-size: var(--text-xs); color: var(--color-paper-3); opacity: 0.8; max-width: 40ch; text-align: right; }
-.chap .chap-hero .ch-credit { font-size: var(--text-xs); line-height: 1.4; margin: 0; max-width: 46ch; color: var(--color-paper-3); }
-@media (max-width: 48rem) { .chap-hero { min-height: max(26rem, 72svh); } .ch-credit { position: static; text-align: left; padding: 0 var(--gutter) var(--space-sm); grid-row: 2; } }
-</style>
-<style>
-.lead { margin: var(--space-md) 0 var(--space-xl); }
-.lead img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--color-paper-2); filter: sepia(0.2) saturate(0.9) contrast(0.97); box-shadow: var(--shadow-card); }
-.lead.family img { aspect-ratio: auto; filter: none; }
-.lead figcaption { margin-top: var(--space-xs); font-size: var(--text-xs); }
-.sv { margin: calc(var(--space-lg) * -1) 0 var(--space-xl); font-size: var(--text-sm); }
-.sv .link { white-space: normal; }
-.js .reveal { opacity: 0; transform: translateY(var(--space-lg)) scale(0.985); transition: opacity var(--dur-long) var(--ease-out), transform 900ms var(--ease-out); }
-.js .reveal.in { opacity: 1; transform: none; }
-.mapcard { position: relative; }
-.maptip { position: absolute; z-index: var(--z-tooltip); width: max-content; max-width: 16rem; background: var(--color-paper); border: var(--rule-hair) solid var(--color-ink); pointer-events: none; }
-.js .maptip { opacity: 0; transform: translateY(6px); transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
-.js .maptip.on { opacity: 1; transform: none; }
-.maptip img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; filter: sepia(0.2) saturate(0.9); }
-.maptip div { padding: var(--space-xs) var(--space-sm) var(--space-sm); }
-.maptip b { display: block; font: var(--serif-small) var(--text-lg)/1.2 var(--font-display); color: var(--color-ink); }
-.maptip span { display: block; font-size: var(--text-sm); color: var(--color-ink-2); margin-top: var(--space-3xs); }
-.mast { --prog: 0; }
-.mast::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--color-accent); transform: scaleX(var(--prog)); transform-origin: 0 50%; }
-.mast nav a.done { color: var(--color-muted); }
-.mast nav a[aria-current="true"] { color: var(--color-ink); background: var(--color-paper-2); }
-</style>
-<style>
-.chap-hero video.ch-img { animation: none; filter: sepia(0.15) saturate(0.95) contrast(1.04); }
-.film { margin: 0 0 var(--space-xl); scroll-margin-top: var(--space-3xl); }
-.film video { width: 100%; aspect-ratio: 512 / 352; background: var(--color-ink); box-shadow: var(--shadow-card); display: block; }
-.film figcaption { margin-top: var(--space-xs); }
-.chap:has(> .chap-hero) .stop { grid-template-columns: minmax(0, 1fr); }
-.chap:has(> .chap-hero) .stop > .n { display: none; }
-</style>
 <section class="chap" id="oesterbro">
 <header class="chap-hero" style="--pos:50% 70%;--kx:-3%;--ky:-2%">
 <video aria-hidden="true" autoplay="" class="ch-img ch-vid" loop="" muted="" playsinline="" poster="film/oesterbro-poster.jpg" preload="metadata"><source src="film/oesterbro-loop.mp4" type="video/mp4"/></video>
@@ -418,7 +157,7 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 <div>
 <h3 data-ek="t25">Thomas Laubs Gade 10</h3>
 <div class="meta"><span class="walk" data-ek="mstop-1-1">Gåtur starter</span><span data-ek="mstop-1-2">Hjemmet 1950 til ca. 1959</span><a data-q="Thomas Laubs Gade 10, 2100 København Ø">Vis på kort</a></div>
-<div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="To børn på fortovet ved et gadehjørne på Østerbro i 1950’erne, med en kolonialhandel og en parfumeforretning i baggrunden" loading="lazy" src="img/fam-thomas-laubs-gade.jpg"/><figcaption data-ek="t26">En kælen ung drillo i tidens mode, med Bibi og farmor i Thomas Laubs Gade, i ca 1954.</figcaption></figure><figure>
+<div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="To børn på fortovet ved et gadehjørne på Østerbro i 1950’erne, med en kolonialhandel og en parfumeforretning i baggrunden" loading="lazy" src="img/fam-thomas-laubs-gade.jpg"/><figcaption data-ek="t26">En kælen ung drillo i tidens trend, med Bibi og farmor i Thomas Laubs Gade, i ca 1954.</figcaption></figure><figure>
 <img alt="Thomas Laubs Gade i dag med ejendomme i røde mursten over en hvid stueetage" loading="lazy" src="img/thomas-laubs-gade-i-dag.jpg"/>
 <figcaption data-ek="t53">Thomas Laubs Gade i dag.</figcaption>
 </figure><figure><img alt="Luftfoto over Kildevældsparken, Sankt Kjelds Plads og Østerbro i 1953" loading="lazy" src="img/kildevaeldsparken-luftfoto-1953.jpg"/><figcaption data-ek="ny1"><b>Kildevældsparken fra luften, 21. april 1953.</b> Med Sankt Kjelds Plads og Østerbro, mens du boede i Thomas Laubs Gade.</figcaption></figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
@@ -434,8 +173,8 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 <p data-ek="t41">Nr. 10 er en klassisk københavnsk ejendom med forhus ud til gaden, en port og et baghus. Forhuset er fra 1906 og baghuset fra 1910, og mellem dem ligger den gård I legede i.</p>
 <p data-ek="t42">Da huset blev bygget, hed gaden Mariegade. Den fik først sit nuværende navn i 1930, så da du blev født, havde den kun heddet Thomas Laubs Gade i 20 år. Thomas Laub (1852 til 1927) var organist og komponist og skrev især kirkemusik, sange og folkeviser.</p>
 <h5 data-ek="tl1">Hvem var Thomas Laub?</h5>
-<figure class="port"><img alt="Portræt af organisten Thomas Laub med briller og stort overskæg, omkring 1900" loading="lazy" src="img/thomas-laub.jpg"/><figcaption data-ek="tl3"><b>Thomas Laub</b><br/>1852 til 1927<br/>Organist og komponist</figcaption></figure>
 <p data-ek="tl2">Thomas Laub blev født på Fyn i 1852 og var først organist i Helligåndskirken og fra 1891 i Holmens Kirke i over 30 år. Han ville have kirkesangen tilbage til de gamle, enkle salmemelodier og blev en af de store fornyere af dansk kirkemusik. Sammen med Carl Nielsen udgav han sangsamlingen En Snes danske Viser i 1915 og 1917.</p>
+<figure class="port"><img alt="Portræt af organisten Thomas Laub med briller og stort overskæg, omkring 1900" loading="lazy" src="img/thomas-laub.jpg"/><figcaption data-ek="tl3"><b>Thomas Laub</b><br/>1852 til 1927<br/>Organist og komponist</figcaption></figure>
 </div>
 <div>
 </div>
@@ -451,15 +190,15 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 <p class="fam" data-ek="t56">Du gik i småbørnsstuen i Otto Mallings Gade... og ELSKEDE det :) </p>
 <div class="body">
 <div class="txt">
+<p data-ek="t64">Gaden er en af de yngste i kvarteret. Den blev anlagt i midten af 1920’erne, da området ved Lyngbyvej og Bryggervangen blev bebygget i årene efter 1. verdenskrig. Befolkningen voksede så hurtigt, at kvarteret fik brug for sin egen kirke, og det blev Kildevældskirken.</p>
 <div class="adr"><h4 data-ek="t57">Adressens historie</h4><dl>
 <dt data-ek="t58">Gaden anlagt</dt><dd data-ek="t59">Midten af 1920’erne</dd>
 <dt data-ek="t60">Opkaldt efter</dt><dd data-ek="t61">Otto Malling (1848 til 1915), komponist og organist ved flere københavnske kirker</dd>
 <dt data-ek="t62">Kvarteret</dt><dd data-ek="t63">Bygget ud i 1920’erne og 30’erne mellem Lyngbyvej og Kildevæld</dd>
 <dt data-ek="bs2a">Byggestil</dt><dd data-ek="bs2b"><b>Nyklassicisme.</b> Rolige murstensblokke fra 1920’erne med vinduerne i faste akser og få, præcise detaljer</dd></dl></div>
 <h5 data-ek="om1">Hvem var Otto Malling?</h5>
-<figure class="port"><img alt="Portræt af komponisten Otto Malling som ældre mand med hvidt fuldskæg" loading="lazy" src="img/otto-malling.jpg"/><figcaption data-ek="om3"><b>Otto Malling</b><br/>1848 til 1915<br/>Organist og komponist</figcaption></figure>
 <p data-ek="om2">Otto Malling blev født i København i 1848 og lærte musik hos J.P.E. Hartmann og Niels W. Gade. Han var komponist, men mest kendt som organist og beundret for sine improvisationer. I 1900 overtog han orglet i Vor Frue Kirke efter Hartmann, og fra 1899 til sin død i 1915 var han direktør for Musikkonservatoriet.</p>
-<p data-ek="t64">Gaden er en af de yngste i kvarteret. Den blev anlagt i midten af 1920’erne, da området ved Lyngbyvej og Bryggervangen blev bebygget i årene efter 1. verdenskrig. Befolkningen voksede så hurtigt, at kvarteret fik brug for sin egen kirke, og det blev Kildevældskirken.</p>
+<figure class="port"><img alt="Portræt af komponisten Otto Malling som ældre mand med hvidt fuldskæg" loading="lazy" src="img/otto-malling.jpg"/><figcaption data-ek="om3"><b>Otto Malling</b><br/>1848 til 1915<br/>Organist og komponist</figcaption></figure>
 </div>
 <div>
 </div>
@@ -621,7 +360,7 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 <div>
 <h3 data-ek="bk0">Brønshøj Boldklub</h3>
 <div class="meta"><span data-ek="bk2">Rådvadsvej i mosen og Tingbjerg</span></div>
-<div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="Mål med gult net foran tribunen på Tingbjerg Idrætspark" loading="lazy" src="img/tingbjerg-idraetspark.jpg"/><figcaption data-ek="bk3">Tingbjerg Grounds</figcaption></figure><figure><img alt="Den overdækkede tribune med gule og sorte sæder på Tingbjerg Idrætspark" loading="lazy" src="img/tingbjerg-tribune.jpg"/><figcaption data-ek="bk4">Tribunen i Tingbjerg, 2005.</figcaption></figure><figure><img alt="Holdene hilser på hinanden på midten af banen i Tingbjerg i forårssol, set fra tribunen" loading="lazy" src="img/bk-tingbjerg-2019.jpg"/><figcaption data-ek="bk21">Kampstart i Tingbjerg, april 2019.</figcaption></figure><figure><img alt="To smilende på tribunen med kampprogrammet til Brønshøj mod IF Lyseng" loading="lazy" src="img/bk-kampprogram-2025.jpg" style="object-position:50% calc(75% + 60px)"/><figcaption data-ek="bk22">Brønshøj mod IF Lyseng, 27. september 2025.</figcaption></figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
+<div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="Mål med gult net foran tribunen på Tingbjerg Idrætspark" loading="lazy" src="img/tingbjerg-idraetspark.jpg"/><figcaption data-ek="bk3">Tingbjerg Grounds</figcaption></figure><figure><img alt="Den overdækkede tribune med gule og sorte sæder på Tingbjerg Idrætspark" loading="lazy" src="img/tingbjerg-tribune.jpg"/><figcaption data-ek="bk4">Tribunen i Tingbjerg, 2005.</figcaption></figure><figure><img alt="Holdene hilser på hinanden på midten af banen i Tingbjerg i forårssol, set fra tribunen" loading="lazy" src="img/bk-tingbjerg-2019.jpg"/><figcaption data-ek="bk21">Kampstart i Tingbjerg, april 2019.</figcaption></figure><figure><img alt="To smilende på tribunen med kampprogrammet til Brønshøj mod IF Lyseng" class="pos-low" loading="lazy" src="img/bk-kampprogram-2025.jpg"/><figcaption data-ek="bk22">Brønshøj mod IF Lyseng, 27. september 2025.</figcaption></figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
 <p class="fam" data-ek="bk5">Kun når vi skider...<br/></p>
 <div class="body one"><div class="txt read">
 <div class="adr"><h4 data-ek="bk6">Klubbens baner</h4><dl>
@@ -762,7 +501,7 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 <div>
 <h3 data-ek="t270">Onsbjerg Allé 37</h3>
 <div class="meta"><span data-ek="mstop-11-1">Hjem igen, ca. 8,5 km</span><a data-q="Onsbjerg Allé 37, 2860 Søborg">Vis på kort</a></div>
-<div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="Luftfoto af Onsbjerg Allé med nr. 37 markeret, et hus med rødt tegltag og lang have bagved" loading="lazy" src="img/onsbjerg-alle-luftfoto.jpg"/><figcaption data-ek="oa1">Onsbjerg Allé 37 fra luften i dag, markeret med den røde nål.</figcaption></figure><figure><img alt="Luftfoto over Mørkhøj i 1957" loading="lazy" src="img/moerkhoej-luftfoto-1957-kb.jpg"/><figcaption data-ek="t271">Mørkhøj fra luften, 1957.</figcaption></figure><figure><img alt="Smilende pige med påklistrede bryn, og morfar i haven bagved" loading="lazy" src="img/oa-02.jpg"/><figcaption data-ek="oa2">I haven, 2017.</figcaption></figure><figure><img alt="To unge i sofaen med en stor dåse Quality Street" loading="lazy" src="img/oa-03.jpg"/><figcaption data-ek="oa3">Quality Street i sofaen, 2019.</figcaption></figure><figure><img alt="Bord i solen med pandekager, jordbær, hindbær og vindruer set oppefra" loading="lazy" src="img/oa-04.jpg"/><figcaption data-ek="oa4">Pandekager på terrassen, 2020.</figcaption></figure><figure><img alt="To piger i et grønt badehåndklæde på terrassen" loading="lazy" src="img/oa-05.jpg"/><figcaption data-ek="oa5">Efter badet, sommer 2020.</figcaption></figure><figure><img alt="Pige der laver vaniljekranse ved spisebordet en vinteraften" loading="lazy" src="img/oa-06.jpg"/><figcaption data-ek="oa6">Vaniljekranse, november 2020.</figcaption></figure><figure><img alt="Pige i grøn skjortekjole på terrassen med haven og den røde ahorn bagved" loading="lazy" src="img/oa-07.jpg"/><figcaption data-ek="oa7">På terrassen, juli 2021.</figcaption></figure><figure><img alt="Spisebordet dækket op med rejer, brød og artiskokker" loading="lazy" src="img/oa-08.jpg"/><figcaption data-ek="oa8">Dækket bord i stuen, oktober 2021.</figcaption></figure><figure><img alt="To kvinder i havestole under den røde ahorn" loading="lazy" src="img/oa-01.jpg"/><figcaption data-ek="oa9">Under ahornen, 2026.</figcaption></figure><figure><video controls="" playsinline="" poster="film/onsbjerg-regn-poster.jpg" preload="none" src="film/onsbjerg-regn.mp4" style="display:block;width:100%;height:clamp(15rem,56vw,34rem);object-fit:contain;background:var(--color-paper-2)"></video><figcaption data-ek="oa10">Regndans på terrassen, juli 2025.</figcaption></figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
+<div class="carousel reveal"><div aria-label="Billeder" class="ctrack" tabindex="0"><figure><img alt="Luftfoto af Onsbjerg Allé med nr. 37 markeret, et hus med rødt tegltag og lang have bagved" loading="lazy" src="img/onsbjerg-alle-luftfoto.jpg"/><figcaption data-ek="oa1">Onsbjerg Allé 37 fra luften i dag, markeret med den røde nål.</figcaption></figure><figure><img alt="Luftfoto over Mørkhøj i 1957" loading="lazy" src="img/moerkhoej-luftfoto-1957-kb.jpg"/><figcaption data-ek="t271">Mørkhøj fra luften, 1957.</figcaption></figure><figure><img alt="Smilende pige med påklistrede bryn, og morfar i haven bagved" loading="lazy" src="img/oa-02.jpg"/><figcaption data-ek="oa2">I haven, 2017.</figcaption></figure><figure><img alt="To unge i sofaen med en stor dåse Quality Street" loading="lazy" src="img/oa-03.jpg"/><figcaption data-ek="oa3">Quality Street i sofaen, 2019.</figcaption></figure><figure><img alt="Bord i solen med pandekager, jordbær, hindbær og vindruer set oppefra" loading="lazy" src="img/oa-04.jpg"/><figcaption data-ek="oa4">Pandekager på terrassen, 2020.</figcaption></figure><figure><img alt="To piger i et grønt badehåndklæde på terrassen" loading="lazy" src="img/oa-05.jpg"/><figcaption data-ek="oa5">Efter badet, sommer 2020.</figcaption></figure><figure><img alt="Pige der laver vaniljekranse ved spisebordet en vinteraften" loading="lazy" src="img/oa-06.jpg"/><figcaption data-ek="oa6">Vaniljekranse, november 2020.</figcaption></figure><figure><img alt="Pige i grøn skjortekjole på terrassen med haven og den røde ahorn bagved" loading="lazy" src="img/oa-07.jpg"/><figcaption data-ek="oa7">På terrassen, juli 2021.</figcaption></figure><figure><img alt="Spisebordet dækket op med rejer, brød og artiskokker" loading="lazy" src="img/oa-08.jpg"/><figcaption data-ek="oa8">Dækket bord i stuen, oktober 2021.</figcaption></figure><figure><img alt="To kvinder i havestole under den røde ahorn" loading="lazy" src="img/oa-01.jpg"/><figcaption data-ek="oa9">Under ahornen, 2026.</figcaption></figure><figure><video controls="" playsinline="" poster="film/onsbjerg-regn-poster.jpg" preload="none" src="film/onsbjerg-regn.mp4"></video><figcaption data-ek="oa10">Regndans på terrassen, juli 2025.</figcaption></figure></div><div class="cnav"><button aria-label="Forrige billede" class="cprev" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button><span class="ccount"></span><button aria-label="Næste billede" class="cnext" type="button"><svg aria-hidden="true" height="20" viewbox="0 0 24 24" width="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"></path></svg></button></div></div>
 <div class="body one"><div class="txt read">
 <div class="adr"><h4 data-ek="t273">Adressens historie</h4><dl>
 <dt data-ek="t274">Vejnavnet</dt><dd data-ek="t275">Godkendt i oktober 1931, efter landsbyen Onsbjerg nord for Tranebjerg på Samsø. ”Ons” betyder Odins, og ”bjerg” betyder bakke.</dd>
@@ -776,23 +515,6 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 </div>
 </article>
 </div></section>
-<style>
-.tl { padding-block: var(--space-3xl); margin-top: var(--space-2xl); background: var(--color-paper-2); border-top: var(--rule-head) solid var(--color-ink); }
-.tl h2 { margin-bottom: var(--space-md); }
-.tl > .w > p { color: var(--color-muted); margin-bottom: var(--space-2xl); }
-.tl ol { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-ink); max-width: 880px; }
-.tl li { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: var(--space-lg); padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); }
-.tl li b { font: var(--serif-small) var(--text-lg)/1.3 var(--font-display); color: var(--color-muted); font-variant-numeric: tabular-nums; }
-.tl li.me { color: var(--color-ink); }
-.tl li.me b { color: var(--color-accent); }
-.credits { padding-block: var(--space-3xl) var(--space-2xl); font-size: var(--text-sm); color: var(--color-muted); }
-.credits h2 { font-size: var(--text-2xl); margin-bottom: var(--space-lg); }
-.credits ul { list-style: none; padding: 0; margin: 0 0 var(--space-xl); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0 var(--space-xl); }
-.credits li { padding-block: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); }
-.credits li b { display: block; font-weight: 400; color: var(--color-ink); }
-.credits p { max-width: 72ch; }
-.colophon { padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); font: italic var(--serif-small) var(--text-lg)/1.4 var(--font-display); color: var(--color-ink-2); }
-</style>
 <section class="gaden-sec" id="gaden"><div class="wrap">
 <figure class="street stock">
 <div id="stage" tabindex="0"></div>
@@ -1867,19 +1589,6 @@ hairline({
   addEventListener("resize", update); update();
 }
 </script>
-<style>
-.edit-bar { position: fixed; right: var(--space-lg); bottom: var(--space-lg); z-index: var(--z-toast); display: flex; gap: var(--space-xs); align-items: center; padding: var(--space-xs); background: var(--color-paper); border: var(--rule-hair) solid var(--color-ink); box-shadow: var(--shadow-card); }
-.edit-bar[hidden] { display: none; }
-.edit-bar button { min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); cursor: pointer; }
-.edit-bar button:hover { background: var(--color-paper-2); }
-.edit-bar button:active { background: var(--color-paper-3); }
-.edit-bar button:disabled { background: var(--color-paper-2); color: var(--color-muted); border-color: var(--color-rule); cursor: default; }
-.edit-bar button.primary { background: var(--color-ink); color: var(--color-paper); }
-.edit-bar span { font-size: var(--text-sm); color: var(--color-muted); padding: 0 var(--space-xs); }
-.editing [data-ek] { outline: 1px dashed color-mix(in oklab, var(--color-accent) 55%, transparent); outline-offset: 3px; cursor: text; }
-.editing [data-ek]:focus { outline: 2px solid var(--color-accent); background: color-mix(in oklab, var(--color-accent) 6%, transparent); }
-.editing .chap-hero [data-ek] { outline-color: color-mix(in oklab, var(--color-paper) 70%, transparent); }
-</style>
 
 <script id="text-edits" type="application/json">{}</script>
 <script>
@@ -1942,96 +1651,35 @@ hairline({
   // header films: still for readers who asked for less motion, and paused when out of view
   const vids = [...document.querySelectorAll("video.ch-vid")];
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const io = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting && !still.matches) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }), { threshold: 0.1 });
-  vids.forEach((v) => { if (still.matches) { v.removeAttribute("autoplay"); v.pause(); } io.observe(v); });
+  // if the phone will not start a film by itself (power saving, data saver or reduced motion), offer a button to start it
+  const offer = (v) => {
+    const hero = v.closest(".chap-hero");
+    if (!hero || hero.querySelector(".ch-play")) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "ch-play"; b.textContent = "▶ Afspil film";
+    b.addEventListener("click", () => { v.muted = true; v.dataset.go = "1"; const p = v.play(); if (p) p.catch(() => {}); });
+    hero.append(b);
+  };
+  const start = (v) => { v.muted = true; const p = v.play(); if (p) p.catch(() => offer(v)); };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting && (!still.matches || v.dataset.go)) start(v); else if (!e.isIntersecting) v.pause(); }), { threshold: 0.1 });
+  vids.forEach((v) => {
+    v.addEventListener("playing", () => v.closest(".chap-hero")?.querySelector(".ch-play")?.remove());
+    if (still.matches) { v.removeAttribute("autoplay"); v.pause(); offer(v); }
+    io.observe(v);
+  });
 }
 </script>
-<style>
-.stop { grid-template-columns: minmax(0, 1fr); gap: 0; }
-.stop .n { position: static; width: 44px; height: 44px; font-size: var(--text-lg); margin-bottom: var(--space-sm); }
-@media (max-width: 60rem) { .stop { grid-template-columns: minmax(0, 1fr); } .stop .n { width: 40px; height: 40px; } }
-.hbox p { white-space: pre-line; }
-</style>
-<style>
-.body, .body.one { grid-template-columns: minmax(0, 1fr); }
-.carousel { position: relative; margin: var(--space-lg) 0 var(--space-xl); }
-.carousel .ctrack { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: var(--space-sm); overscroll-behavior-x: contain; }
-.carousel .ctrack::-webkit-scrollbar { display: none; }
-.carousel figure { flex: 0 0 100%; scroll-snap-align: start; margin: 0; }
-.carousel img { display: block; width: 100%; height: clamp(15rem, 56vw, 34rem); object-fit: cover; object-position: 50% 35%; background: var(--color-paper-2); }
-.carousel figcaption { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
-.cnav { display: flex; align-items: center; gap: var(--space-sm); margin-top: var(--space-sm); }
-.cnav[hidden] { display: none; }
-.cnav button { display: grid; place-items: center; width: 44px; height: 44px; border: var(--rule-hair) solid var(--color-ink); background: var(--color-paper); color: var(--color-ink); font-size: 1.5rem; line-height: 1; cursor: pointer; }
-.cnav button:hover { background: var(--color-ink); color: var(--color-paper); }
-.cnav button:disabled { background: var(--color-paper-2); color: var(--color-rule); border-color: var(--color-rule); cursor: default; }
-.ccount { font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
-</style>
 <script>
 document.querySelectorAll(".carousel").forEach(c => {
   const t = c.querySelector(".ctrack"), f = [...t.children], nav = c.querySelector(".cnav"), cnt = c.querySelector(".ccount"), pv = c.querySelector(".cprev"), nx = c.querySelector(".cnext");
   if (f.length < 2) { nav.hidden = true; return; }
   const cur = () => Math.round(t.scrollLeft / (t.clientWidth || 1));
-  const show = () => { const i = Math.min(cur(), f.length - 1); cnt.textContent = (i + 1) + " / " + f.length; pv.disabled = i === 0; nx.disabled = i === f.length - 1; };
+  const fit = i => { const h = f[i].offsetHeight; if (h) t.style.height = h + "px"; };
+  addEventListener("resize", () => fit(Math.min(cur(), f.length - 1)));
+  const show = () => { const i = Math.min(cur(), f.length - 1); fit(i); cnt.textContent = (i + 1) + " / " + f.length; pv.disabled = i === 0; nx.disabled = i === f.length - 1; };
   const go = d => t.scrollTo({ left: Math.max(0, Math.min(f.length - 1, cur() + d)) * (f[0].offsetWidth + parseFloat(getComputedStyle(t).columnGap || 0)), behavior: "smooth" });
   pv.addEventListener("click", () => go(-1)); nx.addEventListener("click", () => go(1));
   t.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); } });
   t.addEventListener("scroll", show, { passive: true }); show();
 });
 </script>
-<style>
-.ch-nums { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-md); }
-.ch-nums a { width: 52px; height: 52px; border: var(--rule-hair) solid currentColor; border-radius: 50%; display: grid; place-items: center; font: var(--serif-small) var(--text-xl)/1 var(--font-display); color: inherit; text-decoration: none; font-variant-numeric: lining-nums; }
-.ch-nums a:hover { background: color-mix(in oklab, currentColor 15%, transparent); }
-.stop.solo > .n { display: none; }
-.stop { padding-block: var(--space-lg); }
-.stop .body > :last-child > :last-child, .stop .txt > :last-child { margin-bottom: 0; }
-@media (max-width: 40rem) { .ch-nums a { width: 40px; height: 40px; font-size: var(--text-lg); } }
-</style>
-<style>
-.lgx { margin-top: var(--space-2xl); }
-.lg-quick { position: relative; padding: var(--space-xl); border-radius: 2px; background: var(--fibre) 0 0 / 220px, linear-gradient(160deg, var(--card-lit), var(--color-card) 55%, var(--card-shade)); box-shadow: var(--shadow-card), inset 1px 1px 0 var(--lit); max-width: 52rem; }
-.lg-quick::before, .lg-card::before { content: ""; position: absolute; inset: 0.875rem; border: var(--rule-hair) solid var(--color-card-edge); pointer-events: none; }
-.lg-quick > *, .lg-card > * { position: relative; }
-.lgx h3 { font-size: var(--text-2xl); margin: 0 0 var(--space-sm); }
-.lgx h4 { font: var(--serif-small) var(--text-lg)/1.3 var(--font-display); margin: var(--space-lg) 0 var(--space-xs); color: var(--color-ink); }
-.lg-quick ul, .lg-more ul { list-style: none; margin: var(--space-sm) 0 0; padding: 0; }
-.lg-quick li { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: var(--space-md); padding: var(--space-xs) 0; border-top: var(--rule-hair) solid var(--color-card-edge); color: var(--color-ink-2); }
-.lg-quick li b { font-weight: 500; color: var(--color-ink); }
-.lg-h { margin-top: var(--space-2xl) !important; }
-.lg-note { color: var(--color-muted); font-size: var(--text-sm); margin: 0 0 var(--space-lg); }
-.lg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--space-lg); }
-.lg-card { position: relative; padding: var(--space-xl) var(--space-lg) var(--space-lg); border-radius: 2px; background: var(--fibre) 0 0 / 220px, linear-gradient(160deg, var(--card-lit), var(--color-card) 55%, var(--card-shade)); box-shadow: var(--shadow-card), inset 1px 1px 0 var(--lit); display: flex; flex-direction: column; gap: var(--space-xs); }
-.lg-card h4 { margin: 0; font-size: var(--text-xl); }
-.lg-per { margin: 0; font-size: var(--text-sm); color: var(--color-accent); }
-.lg-ex { margin: calc(var(--space-xs) * -1 + var(--space-2xs)) 0 var(--space-sm); font-style: italic; font-size: var(--text-sm); color: var(--color-ink-2); }
-.lg-card p { margin: 0; line-height: 1.55; }
-.lg-why { margin-top: var(--space-xs) !important; padding: var(--space-sm) var(--space-md); background: color-mix(in oklab, var(--color-accent) 7%, transparent); border-left: 2px solid var(--color-accent); font-size: var(--text-sm); line-height: 1.55; }
-.lg-tur { padding-top: var(--space-xs); border-top: var(--rule-hair) solid var(--color-card-edge); font-size: var(--text-sm); }
-.lg-src { margin-top: auto; padding-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink); }
-.lg-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space-xl); margin-top: var(--space-2xl); }
-.lg-two p { max-width: 60ch; line-height: 1.6; }
-.lg-two p + p { margin-top: var(--space-sm); }
-.lg-more { margin-top: var(--space-xl); }
-.lgx-top { margin: 0 0 var(--space-2xl); }
-.lgx-top .lg-two { margin-top: 0; }
-.lg-more li { padding: var(--space-2xs) 0; }
-@media (max-width: 40rem) { .lg-quick { padding: var(--space-lg); } .lg-quick li { grid-template-columns: minmax(0, 1fr); gap: 0; } }
-</style>
-<style>
-.lg-quick ul.lq-list li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: var(--space-md); align-items: center; }
-.lg-quick ul:not(.lq-list) li { border-top: 0; }
-.lq-style { font: var(--serif-small) var(--text-lg)/1.25 var(--font-display); color: var(--color-accent); }
-.lq-list img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 2px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.15); filter: saturate(0.85); }
-.lq-list li > div { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-md); align-items: center; color: var(--color-ink-2); }
-.lq-list li > div b { font-weight: 500; color: var(--color-ink); font-size: var(--text-lg); }
-.lq-credit { margin-top: var(--space-md) !important; font-size: var(--text-xs, 0.75rem); color: var(--color-muted); }
-.lg-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 2px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.15); filter: saturate(0.85); margin-bottom: 0; }
-@media (max-width: 40rem) { .lg-quick ul.lq-list li { grid-template-columns: minmax(0, 1fr); gap: 0; } .lq-list img { grid-row: span 2; } .lq-style { font-size: var(--text-base, 1rem); align-self: end; } .lq-list li > div { align-self: start; } .lq-list li > div { grid-template-columns: minmax(0, 1fr); gap: 0; } .lq-list li > div b { font-size: var(--text-base, 1rem); } }
-.lq-list li > div { font-size: calc(1rem - 2pt); }
-.lq-list li > div b { font-size: calc(var(--text-lg) - 2pt); }
-@media (max-width: 40rem) { .lq-list li > div b { font-size: calc(1rem - 2pt); } }
-@media (max-width: 40rem) { .lgx .lg-h, .lgx .lg-note { padding-inline: var(--gutter); } }
-</style>
-</body>
-</html>
+</body></html>
