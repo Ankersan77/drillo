@@ -180,7 +180,7 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 .carousel img, .carousel video { display: block; width: 100%; height: clamp(15rem, 56vw, 34rem); object-fit: cover; object-position: 50% 35%; background: var(--color-paper-2); }
 .carousel video { object-fit: contain; }
 .carousel img.fit { object-fit: contain; }
-.carousel img.plain { filter: none; background: var(--color-paper); }
+.carousel img.plain { filter: none; background: #fff; }
 .carousel img.pos-low { object-position: 50% calc(75% + 60px); }
 .cnav { display: flex; align-items: center; gap: var(--space-sm); margin-top: var(--space-sm); }
 .cnav[hidden] { display: none; }
