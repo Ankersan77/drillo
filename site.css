@@ -174,7 +174,7 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 .port { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--space-md); align-items: end; margin: 0; }
 .port figcaption { margin: 0; }
 .carousel { position: relative; margin: 0 0 var(--r-block); }
-.carousel .ctrack { display: flex; align-items: flex-start; gap: var(--space-sm); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; transition: height var(--dur-short) var(--ease-out); }
+.carousel .ctrack { display: flex; align-items: flex-start; gap: var(--space-sm); overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; transition: height var(--dur-short) var(--ease-out); }
 .carousel .ctrack::-webkit-scrollbar { display: none; }
 .carousel figure { flex: 0 0 100%; scroll-snap-align: start; margin: 0; }
 .carousel img, .carousel video { display: block; width: 100%; height: clamp(15rem, 56vw, 34rem); object-fit: cover; object-position: 50% 35%; background: var(--color-paper-2); }
