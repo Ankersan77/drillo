@@ -181,7 +181,7 @@ figcaption b { color: var(--color-ink); font-weight: 400; }
 .carousel video { object-fit: contain; }
 .carousel img.fit { object-fit: contain; }
 .carousel img.plain { filter: none; background: #fff; }
-.carousel img.pos-low { object-position: 50% calc(75% + 60px); }
+.carousel img.pos-low { object-position: 50% calc(75% + 110px); }
 .cnav { display: flex; align-items: center; gap: var(--space-sm); margin-top: var(--space-sm); }
 .cnav[hidden] { display: none; }
 .cnav button { display: grid; place-items: center; width: 44px; height: 44px; border: var(--rule-hair) solid var(--color-ink); background: var(--color-paper); color: var(--color-ink); font-size: 1.5rem; line-height: 1; cursor: pointer; }
