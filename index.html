@@ -1544,7 +1544,19 @@ hairline({
   const secs = links.map((a) => document.querySelector(a.getAttribute("href")));
   let raf = 0, lastCur = -2, lastY = scrollY, hold = 0;
   // a jump to Arkitekturen keeps the menu out of the way, so "Fra hus til hus" lands at the very top
-  nav.addEventListener("click", (e) => { const a = e.target.closest('a[href="#gaden"]'); if (a) { hold = Date.now() + 1500; mast.classList.add("away"); a.blur(); } });
+  nav.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href="#gaden"]'); if (!a) return;
+    e.preventDefault(); a.blur(); mast.classList.add("away");
+    const h = document.querySelector("#gaden h2"), gap = 16;
+    const spot = () => h.getBoundingClientRect().top + scrollY - gap;
+    // pictures above can load while scrolling and push the heading down, so check again when the scroll ends
+    const fix = () => { if (Math.abs(h.getBoundingClientRect().top - gap) > 4) scrollTo({ top: spot(), behavior: "instant" }); };
+    hold = Date.now() + 2500;
+    scrollTo({ top: spot(), behavior: "smooth" });
+    let done = false; const end = () => { if (done) return; done = true; fix(); setTimeout(fix, 400); };
+    addEventListener("scrollend", end, { once: true }); setTimeout(end, 1600);
+    history.replaceState(null, "", "#gaden");
+  });
   const update = () => {
     raf = 0;
     // the menu slides away while scrolling down and comes back as soon as one scrolls up
