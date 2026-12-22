@@ -91,10 +91,10 @@ a:active { color: var(--color-accent); }
 /* ---------- Forside ---------- */
 .air { position: relative; isolation: isolate; background: var(--color-paper) url("img/air.webp") center / cover no-repeat; }
 .air::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); background-size: 180px; opacity: 0.16; mix-blend-mode: multiply; pointer-events: none; z-index: -1; }
-.hero { padding-block: var(--r-section); }
+.hero { padding-block: var(--r-block) var(--r-section); }
 .hero h1 { font-size: var(--text-display); letter-spacing: var(--tracking-statement); line-height: 1.02; max-width: 16ch; }
-.hero .hand { margin-top: var(--space-xs); font: 500 clamp(4rem, 7vw + 1rem, 8rem)/0.9 "Caveat", "Segoe Print", "Bradley Hand", cursive; color: var(--color-accent); transform: rotate(-3deg); transform-origin: 0 50%; }
-.hero .lead { margin-top: var(--r-text); color: var(--color-ink-2); max-width: 30ch; }
+.hero .hand { margin: -0.14em 0 -0.06em; font: 500 clamp(4rem, 7vw + 1rem, 8rem)/0.9 "Caveat", "Segoe Print", "Bradley Hand", cursive; color: var(--color-accent); transform: rotate(-3deg); transform-origin: 0 50%; }
+.hero .lead { margin-top: 0; color: var(--color-ink-2); max-width: 30ch; }
 .hero-route { margin-top: var(--r-block); }
 .hero-route .intro { max-width: 60ch; margin-top: var(--r-block); font-size: var(--text-lead); line-height: 1.5; }
 #map { width: 100%; height: auto; position: relative; }
